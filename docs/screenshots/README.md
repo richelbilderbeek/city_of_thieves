@@ -10,3 +10,9 @@
 ![Desktop version](CityOfThievesDesktop_1_0.png)
 ![Nintendo DS version](CityOfThievesNds_1_0.jpg)
 ![Nintendo DS version on emulator](CityOfThievesNdsEmulator_1_0.png)
+
+## More screenshots
+
+![City of Thieves console](GameCityOfThievesConsole.png)
+
+![City of Thieves desktop](GameCityOfThievesDesktop.png)
