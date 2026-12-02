@@ -1,11 +1,11 @@
 
-# Check links on the 21st day of the month.
-# 21st as the first letter of this repo is the 21st letter in the alphabet.
+# Check links on the 3rd day of the month.
+# 3rd as the first letter of the game name (City of Thieves) is the 3rd letter in the alphabet.
 on:
   push:
   pull_request:
   schedule:
-  - cron: "0 0 21 * *"
+  - cron: "0 0 3 * *"
 
 name: check_links
 
