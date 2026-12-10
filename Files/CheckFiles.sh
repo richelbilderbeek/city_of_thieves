@@ -15,7 +15,7 @@ do
     continue
   fi
 
-  LENGTH=`head -1 $INPUTFILENAME | egrep -v "@" | wc -c`
+  LENGTH=`head -1 $INPUTFILENAME | grep -E -v "@" | wc -c`
 
   if [ $LENGTH -gt 0 ]
   then

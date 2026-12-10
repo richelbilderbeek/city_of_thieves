@@ -4,7 +4,7 @@
 CONSOLE_PRO=CityOfThievesConsole.pro
 DESKTOP_PRO=CityOfThievesDesktop.pro
 
-cd Console
+cd Console || exit
 if [ ! -e $CONSOLE_PRO ]
 then
   echo "ERROR: Cannot find "$CONSOLE_PRO
@@ -14,7 +14,7 @@ i686-w64-mingw32.static-qmake-qt5 $CONSOLE_PRO
 make
 cd ..
 
-cd Desktop
+cd Desktop || exit
 if [ ! -e $DESKTOP_PRO ]
 then
   echo "ERROR: Cannot find "$DESKTOP_PRO
