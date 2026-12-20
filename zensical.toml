@@ -9,6 +9,11 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
+# Retro text adventure theme, inspired by the look of the game itself
+extra_css = [
+  "stylesheets/text_adventure.css",
+]
+
 nav = [
   { "Start" = "README.md"},
   { "Play online" = "play.md"},

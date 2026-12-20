@@ -1,0 +1,264 @@
+/*
+ * Retro text adventure theme,
+ * inspired by the look of the game itself:
+ * green terminal text on black, inside thin green frames,
+ * with bone-coloured highlights like the skull in the game.
+ */
+
+:root,
+[data-md-color-scheme="default"] {
+  --phosphor_green: #33ff33;
+  --dim_green: #1fa31f;
+  --dark_green: #0b3d0b;
+  --bone: #e8dcc0;
+  --terminal_black: #000000;
+
+  --md-default-bg-color: var(--terminal_black);
+  --md-default-bg-color--light: #050f05;
+  --md-default-bg-color--lighter: #0a1a0a;
+  --md-default-bg-color--lightest: #0f240f;
+  --md-default-fg-color: var(--phosphor_green);
+  --md-default-fg-color--light: var(--dim_green);
+  --md-default-fg-color--lighter: #187a18;
+  --md-default-fg-color--lightest: var(--dark_green);
+
+  --md-primary-fg-color: var(--terminal_black);
+  --md-primary-fg-color--light: var(--terminal_black);
+  --md-primary-fg-color--dark: var(--terminal_black);
+  --md-primary-bg-color: var(--phosphor_green);
+  --md-primary-bg-color--light: var(--dim_green);
+
+  --md-accent-fg-color: var(--bone);
+  --md-accent-fg-color--transparent: rgba(232, 220, 192, 0.1);
+  --md-accent-bg-color: var(--terminal_black);
+
+  --md-typeset-color: var(--phosphor_green);
+  --md-typeset-a-color: var(--bone);
+  --md-typeset-mark-color: rgba(51, 255, 51, 0.3);
+
+  --md-code-fg-color: var(--phosphor_green);
+  --md-code-bg-color: #061206;
+  --md-code-hl-color: rgba(51, 255, 51, 0.15);
+
+  --md-footer-fg-color: var(--phosphor_green);
+  --md-footer-fg-color--light: var(--dim_green);
+  --md-footer-fg-color--lighter: #187a18;
+  --md-footer-bg-color: var(--terminal_black);
+  --md-footer-bg-color--dark: var(--terminal_black);
+
+  --md-admonition-fg-color: var(--phosphor_green);
+  --md-admonition-bg-color: var(--terminal_black);
+
+  --md-text-font: "DejaVu Sans Mono";
+  --md-code-font: "DejaVu Sans Mono";
+  --md-text-font-family: "DejaVu Sans Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+  --md-code-font-family: "DejaVu Sans Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+
+  color-scheme: dark;
+}
+
+body,
+input,
+.md-typeset,
+.md-nav,
+.md-header,
+.md-footer {
+  font-family: var(--md-text-font-family);
+}
+
+/* Faint glow, like an old monitor */
+.md-typeset,
+.md-nav__link,
+.md-header__title {
+  text-shadow: 0 0 2px rgba(51, 255, 51, 0.6);
+}
+
+/* Faint scanlines over the whole page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.18) 3px
+  );
+}
+
+/* Header: a thin green frame, like the game panels */
+.md-header {
+  background-color: var(--terminal_black);
+  color: var(--phosphor_green);
+  border-bottom: 1px solid var(--dim_green);
+  box-shadow: none;
+}
+
+.md-header--shadow {
+  box-shadow: none;
+}
+
+.md-header__button.md-logo img {
+  filter: drop-shadow(0 0 3px rgba(232, 220, 192, 0.5));
+}
+
+/* Main text sits in a framed panel, like the story panel in the game */
+.md-content__inner {
+  border: 1px solid var(--dim_green);
+  padding: 1rem 1.2rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.md-content__inner::before {
+  display: none;
+}
+
+/* Sidebar navigation sits in a framed panel, like the stats panel in the game */
+.md-sidebar--primary .md-sidebar__scrollwrap {
+  border: 1px solid var(--dim_green);
+}
+
+@media screen and (max-width: 76.2344em) {
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    border: none;
+  }
+  .md-nav--primary .md-nav__title,
+  .md-nav--primary .md-nav__title[for="__drawer"] {
+    background-color: var(--terminal_black);
+    color: var(--phosphor_green);
+  }
+}
+
+/* Navigation items read like the game's choices, counting from zero: [0], [1], [2], ... */
+.md-nav--primary > .md-nav__list {
+  counter-reset: choice -1;
+}
+
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link::before {
+  counter-increment: choice;
+  content: "[" counter(choice) "] ";
+  white-space: pre;
+}
+
+.md-nav__link:hover,
+.md-nav__link:focus,
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--bone);
+}
+
+/* Headings in capitals, with a blinking cursor after the page title */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  color: var(--phosphor_green);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.md-typeset h1::after {
+  content: "_";
+  margin-left: 0.15em;
+  animation: blink_cursor 1s steps(1) infinite;
+}
+
+@keyframes blink_cursor {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset h1::after {
+    animation: none;
+  }
+}
+
+/* Links: bone coloured, like the skull */
+.md-typeset a {
+  color: var(--bone);
+  text-decoration: underline dotted;
+}
+
+.md-typeset a:hover,
+.md-typeset a:focus {
+  color: var(--terminal_black);
+  background-color: var(--bone);
+  text-shadow: none;
+}
+
+/* Lists use a prompt instead of a bullet */
+.md-typeset ul:not([class]) > li {
+  list-style: none;
+}
+
+.md-typeset ul:not([class]) > li::before {
+  content: "> ";
+  margin-left: -1.2em;
+  white-space: pre;
+}
+
+/* Images get a green frame */
+.md-typeset img {
+  border: 1px solid var(--dim_green);
+}
+
+/* Code, tables and admonitions: green frames on black */
+.md-typeset code,
+.md-typeset pre > code {
+  border: 1px solid var(--dark_green);
+}
+
+.md-typeset table:not([class]) {
+  border: 1px solid var(--dim_green);
+  background-color: var(--terminal_black);
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--dark_green);
+  color: var(--phosphor_green);
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border: 1px solid var(--dim_green);
+  background-color: var(--terminal_black);
+}
+
+/* Search box */
+.md-search__form {
+  background-color: var(--terminal_black);
+  border: 1px solid var(--dim_green);
+}
+
+.md-search__input::placeholder {
+  color: var(--dim_green);
+}
+
+.md-search__output,
+.md-search-result__meta {
+  background-color: var(--terminal_black);
+  color: var(--phosphor_green);
+}
+
+/* Footer */
+.md-footer,
+.md-footer-meta {
+  background-color: var(--terminal_black);
+  border-top: 1px solid var(--dim_green);
+}
+
+.md-top {
+  background-color: var(--terminal_black);
+  color: var(--phosphor_green);
+  border: 1px solid var(--dim_green);
+}
+
+/* Selected text inverts, like a terminal */
+::selection {
+  background-color: var(--phosphor_green);
+  color: var(--terminal_black);
+}
