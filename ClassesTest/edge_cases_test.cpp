@@ -233,4 +233,27 @@ BOOST_AUTO_TEST_CASE(fight_a_fire_breathing_monster)
   }
 }
 
+BOOST_AUTO_TEST_CASE(first_of_two_monsters_hurts_in_auto_combat)
+{
+  const Chapter chapter(326);
+  const std::string name{
+    Helper().ToPretty(chapter.GetFighting().GetMonsters()[0].GetName())
+  };
+  bool has_been_hit{false};
+  for (int seed = 0; seed != 10; ++seed)
+  {
+    Dice::Get()->SetSeed(seed);
+    ScriptedObserver observer({}, seed);
+    chapter.SetObserver(&observer);
+    Character c(1, 100, 12, Item::luck_potion, true);
+    c.SetObserver(&observer);
+    chapter.Do(c);
+    if (observer.m_text.find("The " + name + " hit you with") != std::string::npos)
+    {
+      has_been_hit = true;
+    }
+  }
+  BOOST_CHECK(has_been_hit);
+}
+
 #pragma GCC diagnostic pop

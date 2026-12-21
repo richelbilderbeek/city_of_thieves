@@ -15,12 +15,12 @@
 struct ScriptedObserver : Observer
 {
   explicit ScriptedObserver(const std::vector<std::string>& script, const int seed = 42)
-    : m_script{script}, m_index{0}, m_rng(seed), m_n_character_changes{0}
+    : m_script{script}, m_index{0}, m_rng(seed), m_n_character_changes{0}, m_text{}
   {
   }
   void CharacterChanged(const Character&) override { ++m_n_character_changes; }
   int GetNumberOfCharsPerLine() const noexcept override { return 80; }
-  void ShowText(const std::string&) override {}
+  void ShowText(const std::string& text) override { m_text += text; }
   void Wait() override {}
   Option RequestOption(const std::vector<Option>& options) override
   {
@@ -43,6 +43,7 @@ struct ScriptedObserver : Observer
   std::size_t m_index;
   std::mt19937 m_rng;
   int m_n_character_changes;
+  std::string m_text; ///All text shown
 };
 
 #endif // SCRIPTEDOBSERVER_H
