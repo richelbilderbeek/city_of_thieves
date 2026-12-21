@@ -24,12 +24,13 @@ jobs:
       - name: Run CityOfThievesConsoleTest
         run: ./Console/CityOfThievesConsoleTest
 
-      - name: Measure code coverage
+      - name: Measure code coverage, fail if below 100%
         run: |
           pip install gcovr
-          gcovr --root . --filter 'Classes/' --print-summary --xml coverage.xml
+          gcovr --root . --filter 'Classes/' --exclude-noncode-lines --print-summary --xml coverage.xml --fail-under-line 100
 
       - name: Upload code coverage to Codecov
+        if: always()
         uses: codecov/codecov-action@v5
         with:
           files: coverage.xml

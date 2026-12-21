@@ -88,10 +88,4 @@ Item ToItem(const std::string& item_name);
 bool IsItem(const std::string& item_name);
 bool IsSilver(const Item item);
 
-//Is magic and non-cursed
-bool IsMagic(const Item item);
-std::ostream& operator<<(std::ostream& os, const Item item);
-
-Item ReadItem(std::stringstream& s);
-
 #endif // ITEM_H

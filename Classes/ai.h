@@ -30,9 +30,7 @@ struct Ai final : public Observer
   //Chapter of current sequence
   const Keys& GetChapters() const noexcept { return m_keys; }
 
-
   //Payoff for each chapter
-  const PayoffPairs& GetPayoffs() const noexcept { return m_payoffs; }
 
   int GetNumberOfCharsPerLine() const noexcept override { return 80; }
 
@@ -42,7 +40,9 @@ struct Ai final : public Observer
 
   void SetFinalPayoff(const Payoff& final_payoff);
 
-  void Start();
+  /// Play at most max_n_games games, until a game is won,
+  /// then create a graph of the payoffs
+  void Start(const int max_n_games);
 
   private:
 
@@ -57,8 +57,6 @@ struct Ai final : public Observer
   //Payoff for each key
   mutable PayoffPairs m_payoffs;
 
-  bool m_silent;
-
   mutable std::map<Item,double> m_tally;
 
   void CharacterChanged(const Character&) override {} //Ignore
@@ -68,8 +66,7 @@ struct Ai final : public Observer
 
 };
 
-void SolveGame();
-
-std::ostream& operator<<(std::ostream& os, const Ai& ai);
+/// Let an AI try to solve the game in at most max_n_games games
+void SolveGame(const int max_n_games);
 
 #endif // AI_H

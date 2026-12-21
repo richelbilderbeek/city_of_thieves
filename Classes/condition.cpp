@@ -140,11 +140,7 @@ Condition ParseCondition(std::stringstream& s)
   Condition condition;
   const std::string what{h.ReadString(s)};
 
-  if (what.empty())
-  {
-    assert(false);
-  }
-  else if (what == "fought" || what == "has_fought")
+  if (what == "fought" || what == "has_fought")
   {
     const std::string monster_name{h.ReadString(s)};
     condition.AddFought(monster_name);
@@ -157,22 +153,14 @@ Condition ParseCondition(std::stringstream& s)
   else if (what == "has")
   {
     const std::string item{h.ReadString(s)};
-    if (!IsItem(item))
-    {
-      std::cerr << "Unknown item " << item << std::endl;
-      assert(false);
-    }
+    assert(IsItem(item));
     const Item item_needed{ToItem(item)};
     condition.AddItemNeeded(item_needed);
   }
   else if (what == "has_not" || what == "hasnot")
   {
     const std::string item{h.ReadString(s)};
-    if (!IsItem(item))
-    {
-      std::cerr << "Unknown item " << item << std::endl;
-      assert(false);
-    }
+    assert(IsItem(item));
     const Item item_not_needed{ToItem(item)};
     condition.AddItemNotNeeded(item_not_needed);
   }
@@ -186,34 +174,12 @@ Condition ParseCondition(std::stringstream& s)
     const std::string monster_name{h.ReadString(s)};
     condition.AddNotFought(monster_name);
   }
-  else if (what == "provisions" || what == "provision")
-  {
-    const int number_of_provisions{h.ReadInt(s)};
-    condition.SetProvisionsNeeded(number_of_provisions);
-  }
   else
   {
-    std::cerr << "Unknown option after if: " << what << std::endl;
-    assert(false);
+    assert(what == "provisions" || what == "provision");
+    const int number_of_provisions{h.ReadInt(s)};
+    condition.SetProvisionsNeeded(number_of_provisions);
   }
   return condition;
 }
 
-std::ostream& operator<<(std::ostream& os, const Condition& condition)
-{
-  os
-    << "gold needed: " << condition.GetGoldNeeded()
-    << ", items needed: {"
-  ;
-  for (const auto& item: condition.GetItemsNeeded())
-  {
-    os << ToStr(item) << ", ";
-  }
-  os << "}, items not_needed: {";
-  for (const auto& item: condition.GetItemsNotNeeded())
-  {
-    os << ToStr(item) << ", ";
-  }
-  os << "}";
-  return os;
-}

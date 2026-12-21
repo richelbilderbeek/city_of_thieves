@@ -100,22 +100,6 @@ bool IsItem(const std::string& item_name)
   ) != std::end(m);
 }
 
-bool IsMagic(const Item item)
-{
-  return
-       item == Item::magic_elven_boots
-    || item == Item::magic_helmet
-    || item == Item::silver_scorpion_brooch
-    || item == Item::golden_scorpion_brooch
-    || item == Item::copper_scorpion_brooch
-    || item == Item::invisibility_ring
-    || item == Item::ring_of_fire
-    || item == Item::ring_of_ice
-    || item == Item::ring_of_the_golden_eye
-    || item == Item::silver_insect_bracelet
-  ;
-}
-
 bool IsSilver(const Item item)
 {
   return
@@ -128,15 +112,6 @@ bool IsSilver(const Item item)
     || item == Item::silver_spoon
     || item == Item::two_silver_goblets
   ;
-}
-
-Item ReadItem(std::stringstream& s)
-{
-  int number = -1;
-  s >> number;
-  assert(number > -1);
-  const Item item = static_cast<Item>(number);
-  return item;
 }
 
 Item ToItem(const std::string& item_name)
@@ -171,8 +146,3 @@ std::string ToStr(const Item item)
   return iter->second;
 }
 
-std::ostream& operator<<(std::ostream& os, const Item item)
-{
-  os << ToStr(item);
-  return os;
-}

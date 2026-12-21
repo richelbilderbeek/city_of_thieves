@@ -222,11 +222,7 @@ Consequence ParseConsequence(std::stringstream &s)
   if (what == "add")
   {
     const std::string item_name{h.ReadString(s)};
-    if (!IsItem(item_name))
-    {
-      std::cerr << "Unknown item: " << item_name << std::endl;
-      assert(!"Should not get here");
-    }
+    assert(IsItem(item_name));
     const Item item{ToItem(item_name)};
     consequence.AddItemToAdd(item);
   }
@@ -238,13 +234,10 @@ Consequence ParseConsequence(std::stringstream &s)
       const int n_arrows{Dice::Get()->Throw()};
       consequence.SetChangeArrows(n_arrows);
     }
-    else if (value == "remove_all")
-    {
-      consequence.SetChangeArrows(-6);
-    }
     else
     {
-      assert(!"Should not get here");
+      assert(value == "remove_all");
+      consequence.SetChangeArrows(-6);
     }
   }
   else if (what == "skill" || what == "dexterity")
@@ -270,16 +263,13 @@ Consequence ParseConsequence(std::stringstream &s)
   else if (what == "remove")
   {
     const std::string item_name{h.ReadString(s)};
-    if (!IsItem(item_name))
-    {
-      std::cerr << "Unknown item: " << item_name << std::endl;
-      assert(!"Should not get here");
-    }
+    assert(IsItem(item_name));
     const Item item{ToItem(item_name)};
     consequence.AddItemToRemove(item);
   }
-  else if (what == "condition" || what == "stamina")
+  else
   {
+    assert(what == "condition" || what == "stamina");
     const std::string value{h.ReadString(s)};
     if (h.IsInt(value))
     {
@@ -290,11 +280,6 @@ Consequence ParseConsequence(std::stringstream &s)
       assert(value == "random[1-6]");
       consequence.SetChangeCondition(Dice::Get()->Throw());
     }
-  }
-  else
-  {
-    std::cerr << "Unknown what: " << what << std::endl;
-    assert(!"Should not get here");
   }
   return consequence;
 }

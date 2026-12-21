@@ -56,33 +56,4 @@ int Game::GetCurrentChapterNumber() const noexcept
   return GetCurrentChapter(m_character);
 }
 
-#ifndef NDEBUG
-void Game::SetChapter(const int chapter)
-{
-  this->m_character.SetChapter(chapter);
-}
-#endif
 
-void Game::SlotCharacterChanged(const Character& character)
-{
-  assert(m_observer);
-  m_observer->CharacterChanged(character);
-}
-
-Option Game::SlotRequestOption(const std::vector<Option>& valid_options)
-{
-  assert(m_observer);
-  return m_observer->RequestOption(valid_options);
-}
-
-void Game::SlotShowText(const std::string& text)
-{
-  assert(m_observer);
-  m_observer->ShowText(text);
-}
-
-void Game::SlotWait()
-{
-  assert(m_observer);
-  m_observer->Wait();
-}

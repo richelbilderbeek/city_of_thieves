@@ -105,14 +105,3 @@ std::string ToStr(const std::vector<Monster>& ms) noexcept
   return t;
 }
 
-std::ostream& operator<<(std::ostream& os, const Monster& monster) noexcept
-{
-  os << ToStr(monster);
-  return os;
-}
-
-std::ostream& operator<<(std::ostream& os, const std::vector<Monster>& monsters) noexcept
-{
-  os << ToStr(monsters);
-  return os;
-}

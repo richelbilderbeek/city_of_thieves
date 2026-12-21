@@ -123,13 +123,6 @@ void Helper::CreateGraph() const
       {
         f << i << "->" << chapter.GetNextChapter() << ";\n";
       }
-      else if (!chapter.GetFighting().GetMonsters().empty())
-      {
-        if (chapter.GetFighting().GetEscapeToChapter() != -1)
-        {
-          f << i << "->" << chapter.GetFighting().GetEscapeToChapter() << " [ label=\"Escape\"];\n";
-        }
-      }
       else if (!chapter.GetLuck().GetLuckText().empty())
       {
         f << i << "->" << chapter.GetLuck().GetLuckChapter() << " [ label=\"Luck\"];\n";
@@ -160,10 +153,6 @@ void Helper::CreateGraph() const
     catch (const std::logic_error& )
     {
       //f << i << ": FAIL" << std::endl;
-    }
-    catch (const std::runtime_error&)
-    {
-      //f << i << ": not present" << std::endl;
     }
   }
   f << "}\n";
@@ -199,32 +188,14 @@ bool Helper::IsInt(const std::string& s) const noexcept
   return true;
 }
 
-
+#ifdef USE_TEXT_FILES_FOR_INPUT
 bool Helper::IsRegularFile(const std::string& filename) const
 {
   std::fstream f;
   f.open(filename.c_str(),std::ios::in);
   return f.is_open();
 }
-
-void Helper::Parse(std::stringstream& s, const char expected_char) const
-{
-  const char c = ReadChar(s);
-  if (c != expected_char) { std::cerr << "WARNING: expected character" << std::endl; }
-  assert(c == expected_char);
-}
-
-char Helper::ReadChar(std::stringstream& s) const
-{
-  char c = '\0';
-  assert(!s.eof());
-  s >> c;
-  assert(!s.eof());
-  while (!s.eof() && (c == '\n' || c == ' ' || c == '\0')) { s >> c; }
-  assert(!s.eof());
-  return c;
-}
-
+#endif // USE_TEXT_FILES_FOR_INPUT
 
 int Helper::ReadInt(std::stringstream& s) const
 {
@@ -266,7 +237,6 @@ std::string Helper::ReadText(std::stringstream& s) const
   text = Trim(text); //Remove the space between text and @
   return text;
 }
-
 
 std::vector<std::string> Helper::StripFirstChar(std::vector<std::string> v) const
 {

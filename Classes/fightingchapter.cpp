@@ -4,7 +4,6 @@
 #include <sstream>
 #include <iostream>
 
-
 #include "character.h"
 #include "chapter.h"
 #include "dice.h"
@@ -179,7 +178,6 @@ void FightingChapter::DoFightTwoMonsters(std::vector<Monster> monsters,Character
               || selected_option.GetConsequence().GetType() == ConsequenceType::no
             );
 
-
             if (selected_option.GetConsequence().GetType() == ConsequenceType::yes)
             {
               const bool has_luck{character.TestLuck()};
@@ -217,7 +215,6 @@ void FightingChapter::DoFightTwoMonsters(std::vector<Monster> monsters,Character
   //Fight the remaining monster normally
   DoFight(monsters[1],character);
 }
-
 
 void FightingChapter::DoFight(Monster monster,Character& character) const
 {
@@ -391,7 +388,3 @@ void FightingChapter::SetRoundsToEscape(const int rounds_to_escape)
   assert(m_rounds_to_escape >= 0);
 }
 
-void FightingChapter::SetVerbose(const bool verbose) const noexcept
-{
-  m_verbose = verbose;
-}

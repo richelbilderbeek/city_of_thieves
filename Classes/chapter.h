@@ -4,8 +4,6 @@
 #include <string>
 #include <vector>
 
-
-
 #include "chaptertype.h"
 #include "character.h"
 #include "fightingchapter.h"
@@ -61,9 +59,6 @@ struct Chapter
   const SkillChapter& GetSkill() const noexcept { return m_skill_chapter; }
   SkillChapter& GetSkill() noexcept { return m_skill_chapter; }
 
-  /// The main text in a chapter
-  std::string GetText() const noexcept { return m_text; }
-
   /// Get the type of chapter
   ChapterType GetType() const noexcept { return m_chapter_type; }
 
@@ -116,12 +111,9 @@ struct Chapter
 
   mutable bool m_verbose;
 
-  void CharacterChanged(const Character& character) const;
 };
 
 /// Summarize a normal chapter in a few words
 std::string SummarizeChapter(const int chapter_number);
-
-std::ostream& operator<<(std::ostream& os, const Chapter& chapter);
 
 #endif // CHAPTER_H

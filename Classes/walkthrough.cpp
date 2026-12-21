@@ -1,5 +1,6 @@
 #include "walkthrough.h"
 
+#include <algorithm>
 #include <cassert>
 #include <iostream>
 
@@ -108,21 +109,18 @@ Option Walkthrough::RequestOption(const std::vector<Option>& options)
   }
 
 
-  if (m_route[static_cast<size_t>(chapter_number)] == 0)
-  {
-    std::cerr << "Do not know where to go from chapter " << chapter_number << std::endl;
-  }
-  assert(m_route[static_cast<size_t>(chapter_number)] != 0);
   const int target_chapter{m_route[static_cast<size_t>(chapter_number)]};
-  for (const auto& option: options)
-  {
-    if (option.GetConsequence().GetNextChapter() == target_chapter)
+  assert(target_chapter != 0); //Must know where to go
+  const auto iter = std::find_if(
+    std::begin(options),
+    std::end(options),
+    [target_chapter](const Option& option)
     {
-      return option;
+      return option.GetConsequence().GetNextChapter() == target_chapter;
     }
-  }
-  assert(!"Should never get here");
-  return options[1];
+  );
+  assert(iter != std::end(options));
+  return *iter;
 }
 
 void Walkthrough::ShowText(const std::string& text)

@@ -34,7 +34,6 @@ Character::Character(const Character& other)
   if (m_verbose) { std::clog << __func__ << std::endl; }
 }
 
-
 Character::Character(
   const int skill,
   const int condition,
@@ -77,14 +76,7 @@ void Character::AddHasFought(const std::string& monster_name)
 
 void Character::AddItem(const Item item)
 {
-  if (HasItem(*this, item))
-  {
-    #ifndef NDEBUG
-    std::cerr << "WARNING: adding item " << item << " for the second time!" << std::endl;
-    std::cerr << ShowInventory() << std::endl;
-    #endif
-    assert(!"Should not get here");
-  }
+  assert(!HasItem(*this, item)); // Must not be added a second time
   m_items.push_back(item);
   if (m_observer) { m_observer->CharacterChanged(*this); }
 
@@ -109,18 +101,13 @@ int Character::CalcAttackStrength() const noexcept
 void Character::ChangeArrows(const int change)
 {
   m_arrows += change;
-  if (m_arrows < 0)
-  {
-    std::cerr << "WARNING: Character's number of arrows in his/her body is negative" << std::endl;
-    assert(m_arrows >= 0);
-  }
+  assert(m_arrows >= 0);
   if (change != 0)
   {
     m_observer->CharacterChanged(*this);
 
   }
 }
-
 
 void Character::ChangeSkill(const int change)
 {
@@ -208,15 +195,12 @@ void Character::DrinkPotion()
     m_condition = m_initial_condition;
     RemoveItem(Item::stamina_potion);
   }
-  else if (HasItem(*this, Item::luck_potion))
+  else
   {
+    assert(HasItem(*this, Item::luck_potion));
     ++m_initial_luck;
     m_luck = m_initial_luck;
     RemoveItem(Item::luck_potion);
-  }
-  else
-  {
-    assert(!"Should not get here");
   }
 }
 
@@ -234,7 +218,6 @@ Character GetBestCharacter(
   );
 }
 
-
 int GetCurrentChapter(const Character& c) noexcept
 {
   return c.GetChapters().back();
@@ -247,7 +230,6 @@ int Character::GetSkill() const noexcept
   else if (HasItem(*this, Item::shield_with_unicorn_crest)) { shield_value = 3; }
   else if (HasItem(*this, Item::magnificent_shield)) { shield_value = 2; }
   else if (HasItem(*this, Item::shield)) { shield_value = 1; }
-
 
   int sword_value = 0;
   if (HasItem(*this, Item::ordinary_sword)) { sword_value = 1; }
@@ -282,20 +264,6 @@ int Character::GetLuckBase() const noexcept
   return m_luck;
 }
 
-Character GetWorstCharacter(
-  const Item initial_potion,
-  const bool auto_attack
-) noexcept
-{
-  const int skill{GetWorstInitialSkill()};
-  const int condition{GetWorstInitialCondition()};
-  const int luck{GetWorstInitialLuck()};
-  return Character(
-    skill, condition, luck,
-    initial_potion, auto_attack
-  );
-}
-
 bool Character::HasFought(const std::string& monster_name) const noexcept
 {
   return std::count(
@@ -328,7 +296,6 @@ bool HasItem(const Character& c, const Item item) noexcept
   return n;
 }
 
-
 bool Character::HasPotion() const noexcept
 {
   return HasItem(*this, Item::stamina_potion)
@@ -345,42 +312,12 @@ bool IsDead(const Character& c) noexcept
 void Character::RemoveItem(Item item)
 {
   if (m_items.empty()) return;
-  if (item == Item::two_random_items)
-  {
-    auto items = m_items;
-    if (items.empty()) { return; }
-    std::shuffle(std::begin(items),std::end(items),Dice::Get()->GetEngine());
-    RemoveItem(items.front());
-    if (items.empty()) { return; }
-    std::shuffle(std::begin(items),std::end(items),Dice::Get()->GetEngine());
-    RemoveItem(items.front());
-  }
-  else if (item == Item::all_silver_items)
-  {
-    const auto silver_items = {
-      Item::silver_arrow,
-      Item::silver_chalice,
-      Item::silver_flute,
-      Item::silver_insect_bracelet,
-      Item::silver_scorpion_brooch,
-      Item::silver_spoon
-    };
-    for (const auto& silver_item: silver_items)
-    {
-      if (HasItem(*this, silver_item)) RemoveItem(silver_item);
-    }
-    return;
-  }
+  // Removing special items is done by Consequence::Apply
+  assert(item != Item::two_random_items);
+  assert(item != Item::all_silver_items);
 
   const auto iter = std::find(std::begin(m_items),std::end(m_items),item);
-  if (iter == std::end(m_items))
-  {
-    std::stringstream error;
-    error << "Attempted to remove item " << ToStr(item) << " which is not possessed\n";
-    std::cerr << error.str();
-    assert(!"Should not get here");
-  }
-  assert(iter != std::end(m_items));
+  assert(iter != std::end(m_items)); // Must possess the item
   std::swap(*iter,m_items.back());
   m_items.pop_back();
 
@@ -388,44 +325,24 @@ void Character::RemoveItem(Item item)
 
 }
 
+[[maybe_unused]] static bool CanEnterChapter(
+  const std::vector<int>& visited_chapters,
+  const int chapter
+)
+{
+  //These chapters can be legally visited more often
+  const std::vector<int> revisitable_chapters{
+    65, 96, 122, 197, 231, 232, 234, 284, 314, 319, 383
+  };
+  return std::find(std::begin(visited_chapters), std::end(visited_chapters), chapter) == std::end(visited_chapters)
+    || std::find(std::begin(revisitable_chapters), std::end(revisitable_chapters), chapter) != std::end(revisitable_chapters)
+  ;
+}
+
 void Character::SetChapter(const int chapter)
 {
-  if (chapter == -1)
-  {
-    std::cerr << "ERROR: cannot go to chapter -1" << std::endl;
-    assert(!"Should not get here");
-  }
-  if (
-    std::find(std::begin(m_chapters),std::end(m_chapters),chapter) != std::end(m_chapters)
-  )
-  {
-    //These chapters can be legally visited more often
-    if (
-         chapter != 96
-      && chapter != 65
-      && chapter != 122
-      && chapter != 197
-      && chapter != 231
-      && chapter != 232
-      && chapter != 234
-      && chapter != 284
-      && chapter != 314
-      && chapter != 319
-      && chapter != 383
-    )
-    {
-      #ifndef NDEBUG
-      std::cerr << "WARNING: entering chapter " << chapter << " for the second time!" << std::endl;
-      std::cerr << ShowInventory() << std::endl;
-      #endif
-      const auto v = GetChapters();
-      std::cerr << "Path taken: ";
-      std::copy(std::begin(v),std::end(v),std::ostream_iterator<int>(std::cerr," "));
-      std::cerr << std::endl;
-      assert(!"Should not get here");
-    }
-  }
-
+  assert(chapter != -1);
+  assert(CanEnterChapter(m_chapters, chapter));
   //assert(std::find(std::begin(m_chapters),std::end(m_chapters),chapter) == std::end(m_chapters));
   m_chapters.push_back(chapter);
   m_observer->CharacterChanged(*this);

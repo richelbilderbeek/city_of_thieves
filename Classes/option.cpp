@@ -12,11 +12,7 @@ Option::Option(
     m_text{text}
 {
   assert(!text.empty());
-  if (GetNextChapter() == 1)
-  {
-    std::cerr << "WARNING: next chapter is 1" << std::endl;
-    assert(!"Should not get here");
-  }
+  assert(GetNextChapter() != 1);
 }
 
 bool Option::CanChoose(const Character& character) const
@@ -33,16 +29,6 @@ void Option::DoChoose(Character& character) const
 void Option::SetCondition(const Condition& condition)
 {
   m_condition = condition;
-}
-
-std::ostream& operator<<(std::ostream& os, const Option& option)
-{
-  os
-    << "Condition: " << option.GetCondition() << '\n'
-    << "m_next_chapter: " << option.GetNextChapter() << '\n'
-    << "m_text: " << option.GetText() << '\n'
-  ;
-  return os;
 }
 
 std::vector<Option> CreateInitialPotionOptions()
@@ -81,7 +67,6 @@ Option CreateEatProvisionOption()
   return option;
 }
 
-
 Option CreateLeaveOption()
 {
   Option option("Leave",CreateLeaveConsequence());
@@ -105,7 +90,6 @@ Option CreateNoOption()
   Option option("No",CreateNoConsequence());
   return option;
 }
-
 
 std::vector<Option> CreateYesNoOptions()
 {

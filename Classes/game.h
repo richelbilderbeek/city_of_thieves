@@ -1,8 +1,6 @@
 #ifndef GAME_H
 #define GAME_H
 
-
-
 #include "character.h"
 #include "option.h"
 
@@ -23,10 +21,6 @@ struct Game
   bool HasWon() const noexcept { return m_has_won; }
   int GetCurrentChapterNumber() const noexcept;
 
-  #ifndef NDEBUG
-  void SetChapter(const int chapter);
-  #endif
-
   void SetObserver(Observer * const observer) const { m_observer = observer; }
 
   private:
@@ -38,10 +32,6 @@ struct Game
 
   static const bool m_verbose{false};
 
-  void SlotCharacterChanged(const Character& character);
-  Option SlotRequestOption(const std::vector<Option>& valid_inputs);
-  void SlotShowText(const std::string& text);
-  void SlotWait();
 };
 
 #endif // GAME_H

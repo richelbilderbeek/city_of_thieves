@@ -11,6 +11,8 @@ struct MenuDialog
 
   void Execute();
 
+  /// Set the maximum number of games the AI may play to solve the game
+  void SetMaxNumberOfSolveGames(const int n) { m_max_n_solve_games = n; }
   void SetObserver(Observer * const observer) { m_observer = observer; }
   void ShowAbout();
   void ShowIntroduction();
@@ -20,6 +22,7 @@ struct MenuDialog
 
   private:
 
+  int m_max_n_solve_games;
   Observer * m_observer;
 
   static const bool m_verbose{false};
@@ -37,11 +40,8 @@ struct MenuDialog
   std::string GetStartGameText() const noexcept { return "Start game"; }
   std::string GetTeaserText() const noexcept { return "Teaser"; }
 
-
-  void CharacterChanged(const Character& character) const;
   Option RequestOption(const std::vector<Option>& valid_inputs) const;
   void ShowText(const std::string& text) const;
-  void Wait() const;
 
   void StartGame();
 };

@@ -44,12 +44,7 @@ bool IsChapterType(const std::string& item_name)
 ChapterType ReadChapterType(std::stringstream& s)
 {
   const std::string t{Helper().ReadString(s)};
-  if (!IsChapterType(t))
-  {
-    std::stringstream error;
-    error << "Cannot read chapter type '" << t << "'";
-    throw std::runtime_error(error.str());
-  }
+  assert(IsChapterType(t));
   return ToChapterType(t);
 }
 
@@ -65,26 +60,3 @@ ChapterType ToChapterType(const std::string& item_name)
   )->first;
 }
 
-std::string ToPrettyStr(const ChapterType item)
-{
-  return Helper().ToPretty(ToStr(item));
-}
-
-std::string ToStr(const ChapterType item)
-{
-  using Pair = std::pair<ChapterType,std::string>;
-  const auto m = CreateChapterTypeBimap();
-  const auto iter = std::find_if(
-    std::begin(m),
-    std::end(m),
-    [item](const Pair& p) { return p.first == item; }
-  );
-  assert(iter != std::end(m));
-  return iter->second;
-}
-
-std::ostream& operator<<(std::ostream& os, const ChapterType item)
-{
-  os << ToStr(item);
-  return os;
-}

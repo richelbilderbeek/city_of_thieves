@@ -1,5 +1,7 @@
 #include "menudialog.h"
 
+#include <limits>
+
 #include <cassert>
 #include <string>
 #include <ctime>
@@ -18,7 +20,8 @@
 #include "walkthrough.h"
 
 MenuDialog::MenuDialog()
-  : m_observer{nullptr}
+  : m_max_n_solve_games{std::numeric_limits<int>::max()},
+    m_observer{nullptr}
 {
   if (m_verbose) { std::clog << __func__ << std::endl; }
   if (m_verbose) { std::clog << "Finished " << __func__ << std::endl; }
@@ -106,7 +109,7 @@ void MenuDialog::Execute()
     else if (chosen.GetText() == GetHintsText()) { ShowHints(); }
     else if (chosen.GetText() == GetAboutText()) { ShowAbout(); }
     else if (chosen.GetText() == GetCreateGraphText()) { Helper().CreateGraph(); }
-    else if (chosen.GetText() == GetSolveGameText()) { SolveGame(); }
+    else if (chosen.GetText() == GetSolveGameText()) { SolveGame(m_max_n_solve_games); }
     else if (chosen.GetText() == GetQuitText()) { return; }
     ShowText("\n");
   }
@@ -217,14 +220,3 @@ void MenuDialog::ShowText(const std::string& text) const
   m_observer->ShowText(text);
 }
 
-void MenuDialog::CharacterChanged(const Character& character) const
-{
-  assert(m_observer);
-  m_observer->CharacterChanged(character);
-}
-
-void MenuDialog::Wait() const
-{
-  assert(m_observer);
-  m_observer->Wait();
-}

@@ -20,13 +20,12 @@ struct Helper
 
   bool IsInt(const std::string& s) const noexcept;
 
+  #ifdef USE_TEXT_FILES_FOR_INPUT
   ///Determines if a filename is a regular file
   ///From http://www.richelbilderbeek.nl/CppIsRegularFile.htm
   bool IsRegularFile(const std::string& filename) const;
+  #endif
 
-  void Parse(std::stringstream& s, const char expected_char) const;
-
-  char ReadChar(std::stringstream& s) const;
   int ReadInt(std::stringstream& s) const;
   std::string ReadString(std::stringstream& s) const;
 

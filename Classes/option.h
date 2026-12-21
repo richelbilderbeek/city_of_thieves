@@ -43,7 +43,6 @@ struct Option
   std::string m_text;
 };
 
-std::ostream& operator<<(std::ostream& os, const Option& option);
 
 Option CreateDrinkPotionOption();
 Option CreateEatProvisionOption();

@@ -20,16 +20,10 @@ void ShopChapter::AddItem(const Item item, const int price)
 
 void ShopChapter::Do(Character& character) const
 {
-  //Must be a copy, as the copy can get cleared
-  std::vector<std::pair<Item,int>> items = this->GetItems();
+  const std::vector<std::pair<Item,int>>& items = this->GetItems();
 
   while (1)
   {
-    if (items.empty())
-    {
-      m_chapter->ShowText("There are no more items to buy, so you leave the shop.\n");
-      break;
-    }
     std::vector<Option> options;
     options.push_back(CreateLeaveOption());
 
@@ -50,6 +44,12 @@ void ShopChapter::Do(Character& character) const
       options.push_back(option);
     }
 
+    if (options.size() == 1)
+    {
+      m_chapter->ShowText("There are no more items you can buy, so you leave the shop.\n");
+      break;
+    }
+
     //Shop
     const Option chosen{m_chapter->RequestOption(options)};
     if (chosen.GetConsequence().GetType() == ConsequenceType::leave) { break; }
@@ -57,7 +57,7 @@ void ShopChapter::Do(Character& character) const
     assert(!chosen.GetConsequence().GetItemsToAdd().empty());
     const Item item_bought{chosen.GetConsequence().GetItemsToAdd()[0]};
 
-    m_chapter->ShowText("You bough " + ToPrettyStr(item_bought) + "\n");
+    m_chapter->ShowText("You bought " + ToPrettyStr(item_bought) + "\n");
     chosen.GetConsequence().Apply(character);
   }
 }

@@ -35,8 +35,6 @@ struct FightingChapter
 
   void SetRoundsToEscape(const int rounds_to_escape);
 
-  void SetVerbose(const bool verbose) const noexcept;
-
   private:
 
   Chapter& m_chapter;
@@ -57,6 +55,5 @@ struct FightingChapter
   void DoFight(Monster monster,Character& character) const;
   void DoFightTwoMonsters(std::vector<Monster> monsters,Character& character) const;
 };
-
 
 #endif // FIGHTINGCHAPTER_H

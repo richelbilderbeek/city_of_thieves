@@ -15,7 +15,6 @@ struct Terminal final : public Observer
   Terminal();
 
   void ConnectTo(const Chapter& chapter);
-  void ConnectTo(const Game& chapter);
 
   int GetNumberOfCharsPerLine() const noexcept override;
 
@@ -24,10 +23,6 @@ struct Terminal final : public Observer
 
   /// When input is requested, this slot is called
   int SlotRequestInput(const std::vector<int>& valid_inputs);
-
-  /// Speak the text out loud
-  void SpeakText(const std::string& text);
-
 
   void CharacterChanged(const Character& character) override;
   Option RequestOption(const std::vector<Option>& valid_inputs) override;

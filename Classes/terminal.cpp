@@ -50,11 +50,6 @@ void Terminal::ConnectTo(const Chapter& chapter)
   chapter.SetObserver(this);
 }
 
-void Terminal::ConnectTo(const Game& game)
-{
-  game.SetObserver(this);
-}
-
 void Terminal::CharacterChanged(const Character& /* character */)
 {
   #ifndef NDEBUG
@@ -144,16 +139,6 @@ void Terminal::ShowText(const std::string& text)
     Helper().Cout(c); // Flushes on NDS
     Helper().Wait(m_wait_character_msec);
   }
-}
-
-void Terminal::SpeakText(const std::string& text)
-{
-  std::ofstream f("espeak.txt");
-  f << text;
-  f.close();
-  const int error{std::system("espeak -f espeak.txt")};
-  assert(!error);
-  if (error) {;}
 }
 
 void Terminal::Wait()

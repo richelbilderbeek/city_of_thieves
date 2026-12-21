@@ -21,7 +21,6 @@ Ai::Ai()
     m_game{nullptr},
     m_keys{},
     m_payoffs{},
-    m_silent{true},
     m_tally{}
 {
   m_tally[Item::black_pearls] = 0;
@@ -30,7 +29,6 @@ Ai::Ai()
   m_tally[Item::silver_arrow] = 0;
   m_tally[Item::tattoo] = 0;
 }
-
 
 void Ai::CreateGraph() const noexcept
 {
@@ -85,14 +83,6 @@ void Ai::CreateGraph() const noexcept
       {
         f << i << "->" << chapter.GetNextChapter() << ";\n";
       }
-      else if (!chapter.GetFighting().GetMonsters().empty())
-      {
-
-        if (chapter.GetFighting().GetEscapeToChapter() != -1)
-        {
-          f << i << "->" << chapter.GetFighting().GetEscapeToChapter() << " [ label = \"Escape\"];\n";
-        }
-      }
       else if (!chapter.GetLuck().GetLuckText().empty())
       {
         f << i << "->" << chapter.GetLuck().GetLuckChapter() << " [ label = \"Luck\"];\n";
@@ -125,10 +115,6 @@ void Ai::CreateGraph() const noexcept
     catch (const std::logic_error&)
     {
       //f << i << ": FAIL" << std::endl;
-    }
-    catch (const std::runtime_error&)
-    {
-      //f << i << ": not present" << std::endl;
     }
   }
   f << "}\n";
@@ -232,7 +218,6 @@ double Ai::GetPayoff(const std::string& option_text) const noexcept
   return iter->second;
 }
 
-
 void Ai::SetFinalPayoff(const Payoff& final_payoff)
 {
   const bool verbose{false};
@@ -278,20 +263,12 @@ void Ai::SetPayoff(const Key& key, const Payoff& payoff)
   iter->second = payoff;
 }
 
-void Ai::Start()
+void Ai::Start(const int max_n_games)
 {
   Helper().CoutNl("SOLVING THE GAME");
 
-  for (int i=1; ; ++i)
+  for (int i=0; i!=max_n_games; ++i)
   {
-    //if i equals 1,10,100,1000,etc...
-    if (i % 10000 == 0)
-    //if (static_cast<int>(std::log10(i)) != static_cast<int>(std::log10(i-1)))
-    {
-      { std::stringstream s; s << "i: " << i << std::endl; Helper().CoutNl(s.str()); }
-      this->CreateGraph();
-      Helper().CoutNl("DONE");
-    }
 
     const int skill = 3 + Dice::Get()->Throw();
     const int condition = Dice::Get()->Throw() + Dice::Get()->Throw();
@@ -315,18 +292,8 @@ void Ai::Start()
     if (game.HasWon()) { break; }
   }
   m_game = nullptr;
-  std::cout << "FINISHED THE GAME, CREATING GRAPH" << '\n';
+  Helper().CoutNl("FINISHED SOLVING THE GAME, CREATING GRAPH");
   this->CreateGraph();
-}
-
-std::ostream& operator<<(std::ostream& os, const Ai& ai)
-{
-  const auto payoffs = ai.GetPayoffs();
-  for (const auto& payoff: payoffs)
-  {
-    os << "(" << payoff.first << "," << payoff.second << ")\n";
-  }
-  return os;
 }
 
 Option Ai::RequestOption(const std::vector<Option>& options)
@@ -397,21 +364,9 @@ Option Ai::RequestOption(const std::vector<Option>& options)
   return options[best_option];
 }
 
-void Ai::ShowText(const std::string& text)
+void Ai::ShowText(const std::string& /* text */)
 {
-  if (m_silent) { return; }
-
-  const int n_chars{60};
-  int pos = 0;
-  for (const char c: text)
-  {
-    if (c == '\n') pos = -1;
-    else if (c == ' ' && pos > n_chars) { pos = 0; std::cout << '\n'; continue; }
-    else if (c == ' ' && pos == 0) { continue; }
-    std::cout << c;
-    ++pos;
-    std::cout.flush();
-  }
+  //The AI does not read the text
 }
 
 void Ai::Wait()
@@ -419,9 +374,8 @@ void Ai::Wait()
   //Continue
 }
 
-
-void SolveGame()
+void SolveGame(const int max_n_games)
 {
   Ai ai;
-  ai.Start();
+  ai.Start(max_n_games);
 }

@@ -50,6 +50,5 @@ struct Condition
 };
 
 Condition ParseCondition(std::stringstream& s);
-std::ostream& operator<<(std::ostream& os, const Condition& condition);
 
 #endif // CONDITION_H

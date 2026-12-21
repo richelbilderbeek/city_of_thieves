@@ -148,17 +148,14 @@ Chapter::Chapter(const int chapter_number)
       {
         consequence.SetNextChapter(h.ReadInt(s));
       }
-      else if (then_str == "change")
+      else
       {
+        assert(then_str == "change");
         consequence = ParseConsequence(s);
         //Also read goto
         const std::string goto_str{h.ReadString(s)};
         assert(goto_str == "goto");
         consequence.SetNextChapter(h.ReadInt(s));
-      }
-      else
-      {
-        assert(!"Should not get here");
       }
       GetSkill().SetNoSkillConsequence(consequence);
     }
@@ -176,17 +173,14 @@ Chapter::Chapter(const int chapter_number)
         {
           consequence.SetNextChapter(h.ReadInt(s));
         }
-        else if (then_str == "change")
+        else
         {
+          assert(then_str == "change");
           consequence = ParseConsequence(s);
           //Also read goto
           const std::string goto_str{h.ReadString(s)};
           assert(goto_str == "goto");
           consequence.SetNextChapter(h.ReadInt(s));
-        }
-        else
-        {
-          assert(!"Should not get here");
         }
         Option option(option_text,consequence);
         option.SetCondition(condition);
@@ -196,16 +190,8 @@ Chapter::Chapter(const int chapter_number)
       {
         Condition condition;
         const std::string what{h.ReadString(s)};
-        if (IsItem(what))
-        {
-          const Item item_not_needed{ToItem(what)};
-          condition.AddItemNotNeeded(item_not_needed);
-        }
-        else
-        {
-          std::cerr << "Unknown item " << what << " in chapter " << chapter_number << std::endl;
-          assert(!"Should not get here");
-        }
+        assert(IsItem(what));
+        condition.AddItemNotNeeded(ToItem(what));
         const std::string str_goto{h.ReadString(s)};
         assert(str_goto == "goto");
         Consequence consequence;
@@ -214,26 +200,13 @@ Chapter::Chapter(const int chapter_number)
         option.SetCondition(condition);
         GetOptions().AddOption(option);
       }
-      else if (t == "goto")
+      else
       {
+        assert(t == "goto");
         Consequence consequence;
         consequence.SetNextChapter(h.ReadInt(s));
         const Option option(option_text,consequence);
         GetOptions().AddOption(option);
-      }
-      else if (h.IsInt(t))
-      {
-        std::clog << "WARNING: goto omitted in chapter " << chapter_number << std::endl;
-        //If no goto, just parse the number
-        Consequence consequence;
-        consequence.SetNextChapter(h.ToInt(t));
-        const Option option(option_text,consequence);
-        GetOptions().AddOption(option);
-      }
-      else
-      {
-        std::cerr << "Unknown option " << t << " in chapter " << chapter_number <<std::endl;
-        assert(!"Should not get here");
       }
     }
     else if (str == "Random_monsters" || str == "random_monsters")
@@ -258,8 +231,9 @@ Chapter::Chapter(const int chapter_number)
       //m_chapter_type = ChapterType::shop;
       m_shop_chapter = ParseShopChapter(s,this);
     }
-    else if (str == "Skill" || str == "skill")
+    else
     {
+      assert(str == "Skill" || str == "skill");
       assert(this->m_chapter_type == ChapterType::test_your_skill);
       this->m_chapter_type = ChapterType::test_your_skill;
       //Parse(s,' '); //You expect a space after a word
@@ -267,34 +241,10 @@ Chapter::Chapter(const int chapter_number)
       assert(!skill_text.empty());
       GetSkill().SetSkillText(skill_text);
       const std::string then_str{h.ReadString(s)};
+      assert(then_str == "goto");
       Consequence consequence;
-      if (then_str == "goto")
-      {
-        consequence.SetNextChapter(h.ReadInt(s));
-      }
-      else if (then_str == "change")
-      {
-        consequence = ParseConsequence(s);
-        //Also read goto
-        const std::string goto_str{h.ReadString(s)};
-        assert(goto_str == "goto");
-        consequence.SetNextChapter(h.ReadInt(s));
-      }
-      else
-      {
-        assert(!"Should not get here");
-      }
+      consequence.SetNextChapter(h.ReadInt(s));
       GetSkill().SetSkillConsequence(consequence);
-
-    }
-
-    else
-    {
-      std::cerr
-        << "Chapter cannot parse chapter " << chapter_number  << '\n'
-        << "Unknown string: " << str << '\n'
-      ;
-      assert(!"Should not get here");
     }
   }
 
@@ -320,7 +270,6 @@ void Chapter::Do(Character& character) const
   ShowText(m_text + "\n");
 
   if (m_verbose) { std::clog << "The first text has been" << std::endl; }
-
 
   if (GetType() == ChapterType::game_lost)
   {
@@ -354,15 +303,7 @@ void Chapter::Do(Character& character) const
   //Options
   else if (!GetOptions().GetOptions().empty())
   {
-    if (GetOptions().GetValidOptions(character).empty())
-    {
-      std::cerr
-        << "ERROR: no valid options in chapter " << GetCurrentChapter(character)
-        << std::endl
-        << "Options:\n"
-      ;
-      assert(GetOptions().GetOptions().size() == 2);
-    }
+    assert(!GetOptions().GetValidOptions(character).empty());
     while (1)
     {
       if (m_verbose) { std::clog << "Let the use choose a valid option" << std::endl; }
@@ -460,14 +401,10 @@ void Chapter::Do(Character& character) const
     GetPawnShop().Do(character);
     m_consequence.Apply(character);
   }
-  else if (GetType() == ChapterType::normal)
-  {
-    //Nothing
-    m_consequence.Apply(character);
-  }
   else
   {
-    assert(!"Should not get here");
+    assert(GetType() == ChapterType::normal);
+    m_consequence.Apply(character);
   }
 
   if (IsDead(character))
@@ -478,7 +415,6 @@ void Chapter::Do(Character& character) const
 
   ShowText(m_bye_text);
 }
-
 
 Option Chapter::RequestOption(const std::vector<Option>& options) const
 {
@@ -847,38 +783,12 @@ std::string SummarizeChapter(const int chapter_number)
     case 413: return "May listen to musician";
     case 417: return "May buy tattoo";
     case 423: return "Retrieved sword again";
-    case 424: return "";
     case 425: return "No ring of fire";
     case 432: return "May see magic candle";
     case 433: return "Give second item to silversmith";
     case 434: return "Unconscious";
-    case 435: return "";
-    case 436: return "";
-    case 437: return "";
-    case 438: return "";
-    case 439: return "";
-    case 440: return "";
-    case 441: return "";
-    case 442: return "";
-    case 443: return "";
-    case 444: return "";
-    case 445: return "";
-    case 446: return "";
-    case 447: return "";
-    case 448: return "";
-    case 449: return "";
-    case 450: return "";
-    default:
-      std::cerr << "No description for chapter" << chapter_number;
-      assert(!"Should not get here");
-      return "";
+    default: return ""; //No description
   }
-}
-
-void Chapter::CharacterChanged(const Character& character) const
-{
-  assert(m_observer);
-  m_observer->CharacterChanged(character);
 }
 
 void Chapter::Wait() const
@@ -887,18 +797,3 @@ void Chapter::Wait() const
   m_observer->Wait();
 }
 
-std::ostream& operator<<(std::ostream& os, const Chapter& chapter)
-{
-  os
-    << "text: " << chapter.GetText() << '\n'
-    << "# monsters: " << chapter.GetFighting().GetMonsters().size() << '\n'
-  ;
-  for (const auto& monster: chapter.GetFighting().GetMonsters())
-  {
-    os << monster << '\n';
-  }
-  os
-    << "next_chapter: " << chapter.GetNextChapter() << '\n'
-  ;
-  return os;
-}
