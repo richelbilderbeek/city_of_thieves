@@ -91,7 +91,7 @@ Status effect                                 |Name in the code                |
 ----------------------------------------------|--------------------------------|--------------------------------
 Having followed the sewer to the north        |`followed_sewer_north`          |You cannot walk north in this sewer again (174). Starts when meeting the giant rats (356)
 Having followed the sewer to the south        |`followed_sewer_south`          |You cannot walk south in this sewer again (104). Starts when meeting the giant centipede (118)
-Having inspected the suit of armor            |`has_inspected_suit_of_armor`   |You cannot inspect the suit of armor again (197) and fewer options are shown on the fourth floor (96, 231). Starts at 301
+Having inspected the suit of armor            |`has_inspected_suit_of_armor`   |You cannot inspect the suit of armor again (197). Starts at 301
 Having lifted goblet A                        |`lifted_goblet_a`               |You cannot lift goblet A, with the scorpion, again (43, 209). Starts at 204 or 373
 Having lifted goblet B                        |`lifted_goblet_b`               |You cannot lift goblet B, with the 12 gold, again (43, 204, 373). Starts at 209
 Having lifted goblet C                        |`lifted_goblet_c`               |You cannot lift goblet C, which burns your hand, again (204, 209, 373). Starts at 43
@@ -101,6 +101,6 @@ Having picked up the golden scorpion          |`picked_up_golden_scorpion`     |
 Having picked up the silver scorpion          |`picked_up_silver_scorpion`     |You cannot pick up the silver scorpion again (273). Starts at 13
 Having seen the mummy                         |`seen_mummy`                    |You cannot open the white door to the room of the mummy again (65, 96). Starts when opening the sarcophagus (352)
 Having arrows stuck in your body              |`arrows`                        |Each arrow costs 3 condition when it hits you (137). An old man can remove the arrows, which restores 2 condition per arrow (126)
-Having fought a monster                       |`fought`                        |The game remembers all monsters you have fought. For example, you only find the golden owl after having fought the ape man (138).
+Having fought a monster                       |`fought`                        |The game remembers which and how many monsters you have defeated. For example, you only find the golden owl after having fought the ape man (138).
 
 <!-- markdownlint-enable MD013 -->

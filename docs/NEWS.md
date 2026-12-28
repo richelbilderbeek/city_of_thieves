@@ -15,6 +15,9 @@
   the console version can play by itself, using choices from a file.
   See [the documentation](misc/simulation.md)
 - Website: describe [all items and status effects](misc/items.md)
+- The inventory shows how many monsters are fought
+- Fix: monsters with the same name can be fought more than once
+- Fix: can always walk back to the stairs on the fourth floor of the tower
 - Can eat, drink and see the inventory at the start of each chapter
 - Can use luck when escaping from a fight
 - Fix: removing an arrow restores 2 condition

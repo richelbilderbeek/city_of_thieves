@@ -43,6 +43,9 @@ struct Character
   int GetCondition() const noexcept { return m_condition; }
   //int GetCurrentChapter() const noexcept { return m_chapters.back(); }
   const auto& GetFought() const noexcept { return m_fought; }
+
+  ///The number of monsters defeated, where monsters with the same name are counted each time
+  int GetNumberOfMonstersFought() const noexcept { return static_cast<int>(m_fought.size()); }
   int GetGold() const noexcept { return m_gold; }
   const Items& GetItems() const noexcept { return m_items; }
   int GetInitialSkill() const noexcept { return m_initial_skill; }

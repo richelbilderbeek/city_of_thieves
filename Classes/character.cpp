@@ -69,7 +69,7 @@ Character::Character(
 
 void Character::AddHasFought(const std::string& monster_name)
 {
-  assert(!HasFought(monster_name));
+  //The same name can occur more than once, for example, when fighting city guards
   m_fought.push_back(monster_name);
   m_observer->CharacterChanged(*this);
 }
@@ -440,14 +440,10 @@ std::string Character::ShowInventory()
     }
   }
 
-  s << "monsters fought: \n";
+  s << "monsters fought: " << GetNumberOfMonstersFought() << '\n';
   for (const auto& monster_name: m_fought)
   {
     s << " * " << Helper().ToPretty(monster_name) << '\n';
-  }
-  if (m_fought.empty())
-  {
-    s << " * (none yet)\n";
   }
 
   return s.str();
