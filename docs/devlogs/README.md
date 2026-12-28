@@ -2,8 +2,6 @@
 
 There is one devlog for each version of the game at
 [itch.io](https://richelbilderbeek.itch.io/city-of-thieves).
-The devlogs can be read
-[there](https://richelbilderbeek.itch.io/city-of-thieves/devlog) too.
 All changes are listed at [NEWS](../NEWS.md).
 
 | Date | Devlog | Version |
