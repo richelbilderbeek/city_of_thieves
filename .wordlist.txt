@@ -195,3 +195,5 @@ dwarves
 docstring
 Salamonis
 Salamons
+candlemaker
+jeweller

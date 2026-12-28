@@ -14,6 +14,7 @@
 - Add [#28](https://github.com/richelbilderbeek/city_of_thieves/issues/28):
   the console version can play by itself, using choices from a file.
   See [the documentation](misc/simulation.md)
+- Website: describe [all items and status effects](misc/items.md)
 - Can eat, drink and see the inventory at the start of each chapter
 - Can use luck when escaping from a fight
 - Fix: removing an arrow restores 2 condition
