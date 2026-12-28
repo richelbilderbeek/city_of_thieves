@@ -298,16 +298,16 @@ BOOST_AUTO_TEST_CASE(being_unlucky_has_a_penalty)
   BOOST_CHECK_EQUAL(GetCurrentChapter(lucky), 74);
 }
 
-/// R10.5: using luck after wounding a monster does more damage
-/// with luck and less damage without luck,
-/// also for the first of two monsters
+/// R10.5: Using luck after wounding a monster:
+/// with luck the monster loses 2 extra condition points, without luck 1 less.
+/// Here tested for the first of two monsters
 BOOST_AUTO_TEST_CASE(luck_helps_against_the_first_of_two_monsters)
 {
   const Chapter chapter(326);
   const std::string name{
     Helper().ToPretty(chapter.GetFighting().GetMonsters()[0].GetName())
   };
-  const std::string more_damage{"You did the " + name + " 3 points of damage"};
+  const std::string more_damage{"You did the " + name + " 4 points of damage"};
   const std::string less_damage{"You did the " + name + " 1 points of damage"};
   for (const bool is_lucky: { true, false })
   {
@@ -369,6 +369,34 @@ BOOST_AUTO_TEST_CASE(a_penalty_can_kill)
   chapter.Do(c);
   BOOST_CHECK(IsDead(c));
   BOOST_CHECK(observer.m_text.find("GAME OVER") != std::string::npos);
+}
+
+/// R10.5: Using luck after wounding a monster:
+/// with luck the monster loses 2 extra condition points, without luck 1 less.
+/// Here tested for a single monster
+BOOST_AUTO_TEST_CASE(luck_helps_against_a_single_monster)
+{
+  const Chapter chapter(392);
+  const std::string name{
+    Helper().ToPretty(chapter.GetFighting().GetMonsters()[0].GetName())
+  };
+  const std::string more_damage{"You did the " + name + " 4 points of damage"};
+  const std::string less_damage{"You did the " + name + " 1 points of damage"};
+  for (const bool is_lucky: { true, false })
+  {
+    // Always use luck and escape
+    ScriptedObserver observer(std::vector<std::string>(100, "Yes"));
+    chapter.SetObserver(&observer);
+    Dice::Get()->SetSeed(42);
+    // Too strong to be hit
+    Character c(100, 100, is_lucky ? 1000 : 0, Item::luck_potion, false);
+    c.SetObserver(&observer);
+    chapter.Do(c);
+    const bool has_more_damage{observer.m_text.find(more_damage) != std::string::npos};
+    const bool has_less_damage{observer.m_text.find(less_damage) != std::string::npos};
+    BOOST_CHECK_EQUAL(has_more_damage, is_lucky);
+    BOOST_CHECK_EQUAL(has_less_damage, !is_lucky);
+  }
 }
 
 #pragma GCC diagnostic pop
