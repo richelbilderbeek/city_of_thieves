@@ -136,7 +136,7 @@ BOOST_AUTO_TEST_CASE(character_shows_inventory_with_all_shields_and_swords)
   c.AddItem(Item::shield_with_unicorn_crest);
   BOOST_CHECK(c.ShowInventory().find(unicorn_crest + ": +3 (equipped)") != std::string::npos);
   c.AddItem(Item::shield_with_tower_crest);
-  BOOST_CHECK(c.ShowInventory().find(tower_crest + ": -1 (equipped, cursed)") != std::string::npos);
+  BOOST_CHECK(c.ShowInventory().find(tower_crest + ": +0 (equipped, cursed)") != std::string::npos);
   BOOST_CHECK(c.ShowInventory().find(unicorn_crest + ": +3\n") != std::string::npos);
   BOOST_CHECK(c.ShowInventory().find(magnificent + ": +2\n") != std::string::npos);
 }
@@ -465,6 +465,23 @@ BOOST_AUTO_TEST_CASE(pictures_of_zanbar_bone_are_present)
   {
     BOOST_CHECK(!GetFile(name).empty());
   }
+}
+
+/// R7.3: Only the best shield and the best sword count, unless a shield is
+/// cursed: then the cursed shield is used, which adds no skill
+BOOST_AUTO_TEST_CASE(cursed_shield_adds_no_skill)
+{
+  ScriptedObserver observer({});
+  Character c(7, 20, 12, Item::luck_potion);
+  c.SetObserver(&observer);
+  // The initial shield adds 1 skill, hence the cursed shield costs 1
+  const int skill_with_initial_shield{c.GetSkill()};
+  c.AddItem(Item::shield_with_tower_crest);
+  const int skill_with_cursed_shield{c.GetSkill()};
+  BOOST_CHECK_EQUAL(skill_with_cursed_shield, skill_with_initial_shield - 1);
+  // A better shield does not help
+  c.AddItem(Item::magnificent_shield);
+  BOOST_CHECK_EQUAL(c.GetSkill(), skill_with_cursed_shield);
 }
 
 #pragma GCC diagnostic pop
