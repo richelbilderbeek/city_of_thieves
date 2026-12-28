@@ -115,7 +115,7 @@ The three scores of the player.
 | R7.7 | The player is dead when the condition is zero | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L259) |
 | R7.8 | The shields add this much skill: the cursed shield 0, the initial shield 1, the magnificent shield 2 and the unicorn shield 3. Each shield is better than the one before, to match the effect in the book when a shield replaces another | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L565) |
 | R7.9 | The magnificent shield and the unicorn shield also add 1 to the attack strength (chapters 340 and 374 of the book) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L567) |
-| R7.10 | This equipment adds to the skill: Carralif's sword 2 (chapter 152 of the book), the ordinary sword 1 (chapter 126 of the book, where exchanging Carralif's sword for it costs 1 skill) and the chainmail coat 2 (chapter 46 of the book) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L522) |
+| R7.10 | This equipment adds to the skill: Carralif's sword 2 (with this and the initial shield, the initial skill is 6 plus one dice roll, as in the book), the ordinary sword 1 (chapter 126 of the book, where exchanging Carralif's sword for it costs 1 skill) and the chainmail coat 2 (chapter 46 of the book) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L522) |
 
 ## 8. Provisions and potions
 
@@ -171,11 +171,11 @@ Where the player spends and wins gold.
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
 | R11.1 | A shop only offers items that the player can afford and does not have yet | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L347) |
-| R11.2 | A pawn shop only offers to buy items that the player has | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L576) |
+| R11.2 | A pawn shop only offers to buy items that the player has | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L571) |
 | R11.3 | The player can always leave a shop | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L348) |
 | R11.4 | Ball game: the player and the man take turns in rolling a die. Whoever first rolls a one, pays the other 5 gold pieces | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L443) |
 | R11.5 | Dice game: the player and three dwarves each roll two dice. The player wins 6 gold pieces with the highest total and loses 2 gold pieces if any dwarf has a higher total. It can be played at most four times | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L412) |
-| R11.6 | Pill game: the player dies with a chance of one in six, else gets 20 gold pieces | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L591) |
+| R11.6 | Pill game: the player dies with a chance of one in six, else gets 20 gold pieces | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L586) |
 
 ## 12. Story
 
@@ -184,14 +184,14 @@ How the story is told.
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
 | R12.1 | Each chapter of the story is in its own text file, in the `Files` folder | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L385) |
-| R12.2 | A chapter can be visited only once, except for a few that are allowed to be revisited | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L609) |
-| R12.3 | The story can change the skill, condition, luck, gold, provisions, items and arrows of the player | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L623) |
-| R12.4 | Each arrow that hits the player costs 3 condition points, of which 2 are restored when it is removed | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L646) |
-| R12.5 | To slay Zanbar Bone, the player needs the tattoo, lotus flower, black pearls, hag's hair and silver arrow | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L659) |
-| R12.6 | The game is won at chapter 400 | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L676) |
+| R12.2 | A chapter can be visited only once, except for a few that are allowed to be revisited | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L604) |
+| R12.3 | The story can change the skill, condition, luck, gold, provisions, items and arrows of the player | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L618) |
+| R12.4 | Each arrow that hits the player costs 3 condition points, of which 2 are restored when it is removed | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L641) |
+| R12.5 | To slay Zanbar Bone, the player needs the tattoo, lotus flower, black pearls, hag's hair and silver arrow | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L654) |
+| R12.6 | The game is won at chapter 400 | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L671) |
 | R12.7 | The game is lost when the player dies | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L369) |
 | R12.8 | Differences with the book are described in the manual | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L453) |
-| R12.9 | When the pirate surprises the player (chapter 152), the player fights without a sword, and gets the sword back after winning | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L542) |
+| R12.9 | When the pirate surprises the player (chapter 152 of the book), 2 points are deducted from the attack strength of the player during each attack round, whatever sword the player has | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L542) |
 | R12.10 | The places that can be visited more than once are the fourth and fifth floor of Zanbar Bone's tower, the sewers and the pirate ship. No street can be visited twice | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L399) |
 
 ## 13. Technical
@@ -220,11 +220,11 @@ unless the book itself proves these wrong.
 | --- | --- | --- | --- |
 | R14.1 | The bite of the serpent queen costs 4 condition and 1 skill when it comes as a surprise, before the fight. In the fight, a wound costs the usual 2 condition. The wiki calls this an error, but both are correct: an unprepared player gets more damage | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L532) |
 | R14.2 | The player starts with a shield, as written at page 15 of the book. The wiki incorrectly states that this is not the case | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L494) |
-| R14.3 | The magnificent shield increases the attack strength by 1, as written in chapter 340 of the book. The skill it adds is that of [R7.8](#7-skill-condition-and-luck) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L690) |
+| R14.3 | The magnificent shield increases the attack strength by 1, as written in chapter 340 of the book. The skill it adds is that of [R7.8](#7-skill-condition-and-luck) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L685) |
 | R14.4 | The lowest possible initial luck is 7. The player starts with 10 provisions. The pre-generated characters that some editions have, which break this rule, are not used | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L185) |
-| R14.5 | The player can eat provisions without being instructed to by the story | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L703) |
+| R14.5 | The player can eat provisions without being instructed to by the story | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L698) |
 | R14.6 | The player starts with one dose of the chosen potion, not two | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L284) |
-| R14.7 | The player does not start with a lantern | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L713) |
+| R14.7 | The player does not start with a lantern | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L708) |
 | R14.8 | The city Salamonis is spelled as such, where the map in one edition has 'Salamons' | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L500) |
 | R14.9 | The key that the innkeeper gives in the introduction is called a room key, as it is not the iron key that can be used later | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L556) |
 

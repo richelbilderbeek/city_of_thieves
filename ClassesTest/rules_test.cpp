@@ -539,37 +539,32 @@ BOOST_AUTO_TEST_CASE(swords_and_chainmail_coat_add_skill)
   BOOST_CHECK_EQUAL(c.GetSkill(), 7 + 2);
 }
 
-/// Tests R12.9: When the pirate surprises the player (chapter 152), the player fights without a sword,
-/// and gets the sword back after winning
-BOOST_AUTO_TEST_CASE(surprised_by_the_pirate_the_player_fights_without_a_sword)
+/// Tests R12.9: When the pirate surprises the player (chapter 152), 2 points are deducted from the
+/// attack strength of the player during each attack round
+BOOST_AUTO_TEST_CASE(surprised_by_the_pirate_two_attack_strength_is_deducted)
 {
-  for (const auto& swords: std::vector<std::vector<Item>>{
-    { Item::carralifs_sword }, { Item::ordinary_sword }, {} }
-  )
+  for (const Item sword: { Item::carralifs_sword, Item::ordinary_sword })
   {
-    ScriptedObserver observer({});
-    // Too strong to be hit
-    Character c(100, 20, 12, Item::luck_potion, true);
-    c.SetObserver(&observer);
-    c.RemoveItem(Item::shield);
-    c.RemoveItem(Item::carralifs_sword);
-    for (const Item sword: swords) { c.AddItem(sword); }
-    const int skill_before{c.GetSkill()};
-    int n_fights{0};
-    c.SetChapter(152);
-    while (c.GetChapters().back() != 20)
+    // The attack strengths of the player in the first two rounds, with the same dice rolls
+    const auto get_strengths = [&](const Chapter& chapter, const int next_chapter)
     {
-      const Chapter chapter(c.GetChapters().back());
-      if (chapter.GetType() == ChapterType::fight)
-      {
-        BOOST_CHECK_EQUAL(c.GetSkill(), 100);
-        ++n_fights;
-      }
+      ScriptedObserver observer({});
+      // Too strong to be hit
+      Character c(100, 20, 12, Item::luck_potion, true);
+      c.SetObserver(&observer);
+      c.RemoveItem(Item::carralifs_sword);
+      c.AddItem(sword);
+      Dice::Get()->SetSeed(42);
       Do(chapter, c, observer);
-    }
-    BOOST_CHECK_EQUAL(n_fights, 1);
-    BOOST_CHECK_EQUAL(c.GetSkill(), skill_before);
-    for (const Item sword: swords) { BOOST_CHECK(HasItem(c, sword)); }
+      BOOST_CHECK_EQUAL(c.GetChapters().back(), next_chapter);
+      BOOST_CHECK(HasItem(c, sword));
+      return GetNumbersAfter(observer.m_text, "You attack with strength ");
+    };
+    const auto normal = get_strengths(Chapter(1000, "@ fight monster pirate 7 5 2 goto 2"), 2);
+    const auto surprised = get_strengths(Chapter(152), 20);
+    BOOST_REQUIRE_EQUAL(normal.size(), 3);
+    BOOST_REQUIRE_EQUAL(surprised.size(), 3);
+    for (int i = 0; i != 3; ++i) { BOOST_CHECK_EQUAL(surprised[i], normal[i] - 2); }
   }
 }
 
