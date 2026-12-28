@@ -55,7 +55,7 @@ BOOST_AUTO_TEST_CASE(TestGetBestCharacter)
   // Best character has highest stats
   {
     const Character c{GetBestCharacter()};
-    assert(c.GetInitialCondition() == 12);
+    BOOST_CHECK_EQUAL(c.GetInitialCondition(), 12 + 12); // R6.2
     assert(c.GetInitialLuck() == 6 + 6);
     assert(c.GetInitialSkill() == 3 + 6);
   }
