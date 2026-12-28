@@ -1,0 +1,4 @@
+A troll attacks you. @
+fight
+monster first_troll 8 10 2
+goto 11

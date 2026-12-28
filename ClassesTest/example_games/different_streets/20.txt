@@ -1,0 +1,4 @@
+The Night Prince awaits you. @
+normal
+option Use the black pearls @ if has black_pearls goto 400
+option You do not have black pearls @ ifnot black_pearls goto 3

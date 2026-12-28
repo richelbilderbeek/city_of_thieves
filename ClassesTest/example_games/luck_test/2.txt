@@ -1,0 +1,4 @@
+You cross a shaky bridge. @
+test_your_luck
+no_luck You fall down. @ goto 3
+luck You get to the other side. @ goto 400

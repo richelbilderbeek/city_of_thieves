@@ -1,0 +1,5 @@
+You see three streets. @
+normal
+option Go west down Key Street @ goto 95
+option Head north along Market Street @ goto 116
+option Go east down Clock Street @ goto 17

@@ -1,0 +1,4 @@
+question,chapter,monster_index,monster_condition,n_rounds_until_escape,condition,initial_condition,skill,initial_skill,luck,initial_luck,gold,provisions,potion,items,choice
+chapter,1,,,,14,14,4,4,7,7,30,10,health,carralifs_sword shield,go_on
+chapter,74,,,,14,14,4,4,7,7,30,10,health,carralifs_sword shield,95
+chapter,95,,,,14,14,4,4,7,7,30,10,health,carralifs_sword shield,go_on

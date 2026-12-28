@@ -1,0 +1,4 @@
+You walk down Clock Street and find black pearls. @
+normal
+change add black_pearls
+goto 20
