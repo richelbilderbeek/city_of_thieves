@@ -9,4 +9,5 @@
 - [NEWS](../NEWS.md)
 - [Requirements](requirements.md)
 - [Running](../run.md)
+- [Simulation](simulation.md)
 - [Videos](../videos.md)

@@ -11,6 +11,9 @@
   Replacing the initial shield by it hence costs 1 skill
 - Fix [#26](https://github.com/richelbilderbeek/city_of_thieves/issues/26):
   when testing skill, a dice roll equal to the skill score succeeds
+- Add [#28](https://github.com/richelbilderbeek/city_of_thieves/issues/28):
+  the console version can play by itself, using choices from a file.
+  See [the documentation](misc/simulation.md)
 - Can eat, drink and see the inventory at the start of each chapter
 - Can use luck when escaping from a fight
 - Fix: can use luck when this saves the player from a wound of 4

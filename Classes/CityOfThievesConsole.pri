@@ -29,6 +29,7 @@ SOURCES += \
     $$PWD/playercondition.cpp \
     $$PWD/route.cpp \
     $$PWD/shopchapter.cpp \
+    $$PWD/simulation.cpp \
     $$PWD/skill.cpp \
     $$PWD/skillchapter.cpp \
     $$PWD/terminal.cpp \
@@ -64,6 +65,7 @@ HEADERS += \
     $$PWD/playercondition.h \
     $$PWD/route.h \
     $$PWD/shopchapter.h \
+    $$PWD/simulation.h \
     $$PWD/skill.h \
     $$PWD/skillchapter.h \
     $$PWD/terminal.h \

@@ -204,6 +204,25 @@ R14.7|The player does not start with a lantern|[Wiki](https://fightingfantasy.fa
 R14.8|The city Salamonis is spelled as such, where the map in one edition has 'Salamons'|[Wiki](https://fightingfantasy.fandom.com/wiki/City_of_Thieves_%28book%29#Errors)
 R14.9|The key that the innkeeper gives in the introduction is called a room key, as it is not the iron key that can be used later|[Wiki](https://fightingfantasy.fandom.com/wiki/City_of_Thieves_%28book%29#Errors)
 
+## R15. Simulation
+
+How the game plays by itself, for the article.
+
+ID|Requirement|Source
+---|---|---
+R15.1|The console version can play by itself, using choices from a file. This is described at [the page about the simulation](simulation.md)|[Issue 28](https://github.com/richelbilderbeek/city_of_thieves/issues/28)
+R15.2|The simulation can read the chapter files from any folder|[Issue 28](https://github.com/richelbilderbeek/city_of_thieves/issues/28)
+R15.3|The simulation plays a given number of games for each character in a file|[Issue 28](https://github.com/richelbilderbeek/city_of_thieves/issues/28)
+R15.4|The simulation makes each choice using a strategy file. If a situation is not in that file, it stops with an error: it never guesses|[Issue 28](https://github.com/richelbilderbeek/city_of_thieves/issues/28)
+R15.5|The simulation uses the same code for the rules as the normal game|[Issue 28](https://github.com/richelbilderbeek/city_of_thieves/issues/28)
+R15.6|The simulation sets the seed of the random number generator per character, so that the results are reproducible|[Issue 28](https://github.com/richelbilderbeek/city_of_thieves/issues/28)
+R15.7|The simulation does not show text and does not wait|[Issue 28](https://github.com/richelbilderbeek/city_of_thieves/issues/28)
+R15.8|The simulation saves the number of games played and won per character to a file|[Issue 28](https://github.com/richelbilderbeek/city_of_thieves/issues/28)
+R15.9|The fraction of games won in the example games of the article matches the calculated chance to win|[Issue 28](https://github.com/richelbilderbeek/city_of_thieves/issues/28)
+R15.10|The actual game cannot be simulated until the article is written, as its author must not know the results before that|[Issue 28](https://github.com/richelbilderbeek/city_of_thieves/issues/28)
+R15.11|If a chapter uses a feature that cannot be simulated yet, the simulation stops with an error|[Issue 28](https://github.com/richelbilderbeek/city_of_thieves/issues/28)
+R15.12|If a file or argument is incorrect, the simulation stops with an error|[Issue 28](https://github.com/richelbilderbeek/city_of_thieves/issues/28)
+
 ## Contradictions
 
 Places where the sources disagree are listed here.
