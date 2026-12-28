@@ -1,5 +1,7 @@
 #include <algorithm>
+#include <fstream>
 #include <iostream>
+#include <set>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -568,6 +570,92 @@ BOOST_AUTO_TEST_CASE(magnificent_shield_adds_attack_strength)
   const int attack_strength_before{before.CalcAttackStrength()};
   Dice::Get()->SetSeed(42);
   BOOST_CHECK_EQUAL(after.CalcAttackStrength(), attack_strength_before + 1);
+}
+
+/// R10.4: After each wound, the player can use luck, unless auto combat is used.
+/// Here tested for two monsters at the same time
+BOOST_AUTO_TEST_CASE(auto_combat_does_not_ask_to_use_luck)
+{
+  const Chapter chapter(326);
+  for (int seed = 0; seed != 10; ++seed)
+  {
+    ScriptedObserver observer({}, seed);
+    chapter.SetObserver(&observer);
+    Dice::Get()->SetSeed(seed);
+    Character c(7, 100, 12, Item::luck_potion, true);
+    c.SetObserver(&observer);
+    chapter.Do(c);
+    BOOST_CHECK(observer.m_text.find("Do you want to use luck?") == std::string::npos);
+    BOOST_CHECK_EQUAL(c.GetLuck(), 12);
+  }
+}
+
+/// R8.6: The player can eat and drink at any time, except in a battle.
+/// Here tested for a chapter in which only one option can be chosen
+BOOST_AUTO_TEST_CASE(can_eat_and_drink_when_there_is_one_option)
+{
+  const Chapter chapter(11);
+  Character c(7, 20, 12, Item::stamina_potion);
+  ScriptedObserver observer(
+    { "Eat provision", "Drink potion", "Inventory",
+      "You are forced to leave your shield behind to be able to climb up the tree quickly "
+    }
+  );
+  chapter.SetObserver(&observer);
+  c.SetObserver(&observer);
+  BOOST_REQUIRE_EQUAL(chapter.GetOptions().GetValidOptions(c).size(), 1);
+  c.ChangeCondition(-10);
+  chapter.Do(c);
+  BOOST_CHECK_EQUAL(c.GetProvisions(), 9);
+  BOOST_CHECK_EQUAL(c.GetCondition(), 20);
+  BOOST_CHECK(!c.HasPotion());
+  BOOST_CHECK_EQUAL(GetCurrentChapter(c), 408);
+}
+
+/// R9.7: When the player loses a random item, any item can be lost,
+/// including the sword
+BOOST_AUTO_TEST_CASE(losing_two_random_items_uses_the_dice)
+{
+  Consequence consequence;
+  consequence.AddItemToRemove(Item::two_random_items);
+  std::set<Item> lost_items;
+  for (int seed = 0; seed != 50; ++seed)
+  {
+    std::vector<std::vector<Item>> items_left;
+    for (int i = 0; i != 2; ++i)
+    {
+      Dice::Get()->SetSeed(seed);
+      Character c(7, 20, 12, Item::luck_potion);
+      const auto items_before = c.GetItems();
+      consequence.Apply(c);
+      BOOST_CHECK_EQUAL(c.GetItems().size() + 2, items_before.size());
+      items_left.push_back(c.GetItems());
+      for (const Item item: items_before)
+      {
+        if (!HasItem(c, item)) lost_items.insert(item);
+      }
+    }
+    // The same dice give the same loss
+    BOOST_CHECK(items_left[0] == items_left[1]);
+  }
+  // Any item can be lost
+  BOOST_CHECK_EQUAL(lost_items.size(), 3);
+}
+
+/// R4.4: The about text shows the version, the author and the original author
+BOOST_AUTO_TEST_CASE(about_shows_the_newest_version)
+{
+  const std::string about{GetFile("About")};
+  BOOST_CHECK(about.find("Richel Bilderbeek") != std::string::npos);
+  BOOST_CHECK(about.find("Ian Livingstone") != std::string::npos);
+  // The newest version is the first in the news
+  std::ifstream news("docs/NEWS.md");
+  BOOST_REQUIRE_MESSAGE(news.is_open(), "Run the tests from the root folder");
+  const std::string label{"Version "};
+  std::string line;
+  while (std::getline(news, line) && line.find(label) == std::string::npos) {}
+  const std::string version{line.substr(line.find(label) + label.size())};
+  BOOST_CHECK(about.find("version " + version + "\n") != std::string::npos);
 }
 
 #pragma GCC diagnostic pop
