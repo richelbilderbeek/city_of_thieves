@@ -484,6 +484,41 @@ BOOST_AUTO_TEST_CASE(counts_monsters_fought)
   BOOST_CHECK(Contains(c.ShowInventory(), "monsters fought: 5"));
 }
 
+/// Tests R10.13: The story can have a maximum number of rounds for a fight. When the player wins later
+/// than that, the story continues at another chapter
+BOOST_AUTO_TEST_CASE(winning_a_fight_too_late_leads_to_another_chapter)
+{
+  // Each round, the player does two damage
+  for (const int n_rounds: { 1, 5, 6, 7, 8 })
+  {
+    ScriptedObserver observer({});
+    // Too strong to be hit
+    Character c(100, 20, 12, Item::stamina_potion, true);
+    const std::string condition{std::to_string(2 * n_rounds)};
+    Do(Chapter(1000, "@ fight monster rat 1 " + condition + " 2 max_rounds 6 3 goto 2"), c, observer);
+    BOOST_CHECK_EQUAL(c.GetChapters().back(), n_rounds <= 6 ? 2 : 3);
+  }
+}
+
+/// Helps to test R10.13: the noise of a fight of more than six rounds at the gate attracts more guards
+BOOST_AUTO_TEST_CASE(a_long_fight_at_the_gate_attracts_more_guards)
+{
+  Dice::Get()->SetSeed(42);
+  int n_in_time{0};
+  const int n_fights{100};
+  for (int i = 0; i != n_fights; ++i)
+  {
+    ScriptedObserver observer({});
+    Character c(5, 1000, 12, Item::stamina_potion, true);
+    Do(Chapter(10), c, observer);
+    const bool is_in_time{Count(observer.m_text, "Fight round #") <= 6};
+    BOOST_CHECK_EQUAL(c.GetChapters().back(), is_in_time ? 212 : 130);
+    if (is_in_time) { ++n_in_time; }
+  }
+  BOOST_CHECK(n_in_time > 0);
+  BOOST_CHECK(n_in_time < n_fights);
+}
+
 /// Tests R11.2: A pawn shop only offers to buy items that the player has
 BOOST_AUTO_TEST_CASE(pawn_shop_buys_what_the_player_has)
 {
