@@ -73,7 +73,7 @@ How a game starts.
 ID|Requirement|Source
 ---|---|---
 R6.1|The initial skill is 3 plus one dice roll|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/menudialog.cpp#L43), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L7)
-R6.2|The initial condition is the sum of two dice rolls|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/menudialog.cpp#L44), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L9)
+R6.2|The player's initial condition is 12 plus the sum of two dice rolls. This is written down in the start of the book, which is considered canon. The manual, however, incorrectly states that this is the sum of two dice rolls only|Richel Bilderbeek, [1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L9)
 R6.3|The initial luck is 6 plus one dice roll|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/menudialog.cpp#L45), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L11)
 R6.4|The player sees how difficult the game will be with this character, as a percentage|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/menudialog.cpp#L56)
 R6.5|The player can reject a character as often as wanted, after which a new character is rolled|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/menudialog.cpp#L58)
@@ -184,10 +184,12 @@ R13.6|A CI script deploys the website, including the online version of the game|
 ## Contradictions
 
 Places where the sources disagree.
-The requirements above follow the manual and the story, not the code.
+The requirements above follow the book, which is considered canon,
+then the manual and the story, not the code.
 
 Requirement|Contradiction|Source
 ---|---|---
+R6.2|The code and the manual use the sum of two dice rolls, without adding 12. The manual has a correction that points this out|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/menudialog.cpp#L44), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L9)
 R10.5|The code gives 1 extra point of damage with luck, instead of 2|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/fightingchapter.cpp#L272)
 R10.4|When fighting two monsters at the same time, the player is asked to use luck after wounding the first monster, also with auto combat|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/fightingchapter.cpp#L106)
 R10.8|According to the manual, luck can be used when escaping, but it marks this as a to-do. The code does not do this|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L34)
