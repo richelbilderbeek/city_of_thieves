@@ -140,7 +140,7 @@ What the player carries.
 | R9.4 | The inventory does not show that the copper scorpion brooch decreases luck | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L317) |
 | R9.5 | An item can be carried only once | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L328) |
 | R9.6 | Gold and provisions never become negative | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L801) |
-| R9.7 | When the player loses a random item, any item can be lost, including the sword | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L636) |
+| R9.7 | When the player loses a random item, any item can be lost, including the sword. Events in the story cannot be lost | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L636) |
 
 ## 10. Battles
 
@@ -155,7 +155,7 @@ How the player fights.
 | R10.5 | Using luck after wounding a monster: with luck the monster loses 2 extra condition points, without luck 1 less | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L311) |
 | R10.6 | Using luck after being wounded: with luck the player loses 1 condition point less, without luck 1 more | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L339) |
 | R10.7 | The player is not asked to use luck when it cannot change the outcome of the battle | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L742) |
-| R10.8 | The player can only escape when the story allows it. Escaping costs 2 condition points. The player can use luck on this wound: with luck it costs 1 point less, without luck 1 more | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L765) |
+| R10.8 | The player can only escape when the story allows it. Escaping costs 2 condition points. The player can use luck on this wound: with luck it costs 1 point less, without luck 1 more. The player is only asked to escape if it can be survived | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L765) |
 | R10.9 | Multiple monsters are fought one after another, or at the same time. In the latter case, all monsters attack in each round, yet the player can wound only one | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L397) |
 | R10.10 | A monster with a fiery breath does 2 extra damage per round, with a chance of one half | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L419) |
 | R10.11 | The silver scorpion brooch restores 1 condition point after each battle, yet does not resurrect the player | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L435) |
@@ -182,7 +182,7 @@ How the story is told.
 | R12.1 | Each chapter of the story is in its own text file, in the `Files` folder | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L328) |
 | R12.2 | A chapter can be visited only once, except for a few that are allowed to be revisited | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L485) |
 | R12.3 | The story can change the skill, condition, luck, gold, provisions, items and arrows of the player | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L499) |
-| R12.4 | Each arrow that hits the player costs 3 condition points | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L522) |
+| R12.4 | Each arrow that hits the player costs 3 condition points, of which 2 are restored when it is removed | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L522) |
 | R12.5 | To slay Zanbar Bone, the player needs the tattoo, lotus flower, black pearls, hag's hair and silver arrow | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L535) |
 | R12.6 | The game is won at chapter 400 | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L552) |
 | R12.7 | The game is lost when the player dies | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L369) |

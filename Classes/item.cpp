@@ -100,6 +100,11 @@ bool IsItem(const std::string& item_name)
   ) != std::end(m);
 }
 
+bool IsConcrete(const Item item)
+{
+  return static_cast<int>(item) < 70;
+}
+
 bool IsSilver(const Item item)
 {
   return

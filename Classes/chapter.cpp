@@ -233,7 +233,7 @@ Chapter::Chapter(const int chapter_number, const std::string& chapter_text)
       assert(which_monster_index >= 0);
       assert(which_monster_index < static_cast<int>(monsters.size()));
       const Monster monster{monsters[which_monster_index]};
-      m_fighting_chapter.AddMonster(monster);
+      m_fighting_chapter.SetRandomMonster(monster, which_monster_index);
     }
     else if (str == "Sell_items" || str == "sell_items")
     {

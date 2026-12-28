@@ -16,6 +16,10 @@
   See [the documentation](misc/simulation.md)
 - Can eat, drink and see the inventory at the start of each chapter
 - Can use luck when escaping from a fight
+- Fix: removing an arrow restores 2 condition
+- Fix: events in the story cannot be lost as if these are items
+- Fix: no questions are asked to a dead player when fighting two monsters
+- Fix: can escape with 2 condition, as luck can save the player
 - Fix: can use luck when this saves the player from a wound of 4
 - Fix: auto combat does not ask to use luck when fighting two monsters at once
 - Fix: can eat, drink and see the inventory when the story has only one option

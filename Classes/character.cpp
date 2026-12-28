@@ -434,7 +434,7 @@ std::string Character::ShowInventory()
   s << "items: \n";
   for (const Item item: GetItems())
   {
-    if (static_cast<int>(item) < 70) //Only concrete objects
+    if (IsConcrete(item))
     {
       s << " * " << ToPrettyStr(item) << '\n';
     }

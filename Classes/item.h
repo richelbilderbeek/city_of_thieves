@@ -86,6 +86,9 @@ std::string ToStr(const Item item);
 
 Item ToItem(const std::string& item_name);
 bool IsItem(const std::string& item_name);
+
+///Is it an object, instead of an event in the story?
+bool IsConcrete(const Item item);
 bool IsSilver(const Item item);
 
 #endif // ITEM_H

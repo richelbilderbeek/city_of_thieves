@@ -8,6 +8,21 @@
 #include "dice.h"
 #include "helper.h"
 
+namespace {
+
+///Events in the story are remembered as items, but these cannot be lost
+std::vector<Item> GetItemsThatCanBeLost(const Character& character)
+{
+  std::vector<Item> items;
+  for (const Item item: character.GetItems())
+  {
+    if (IsConcrete(item)) { items.push_back(item); }
+  }
+  return items;
+}
+
+} //~namespace
+
 Consequence::Consequence()
   :
     m_add_items{},
@@ -81,8 +96,8 @@ void Consequence::Apply(Character& character) const
     else if (change_arrows < 0)
     {
       if (verbose) { std::clog << "Changing arrows by " << character.GetArrows() << std::endl; }
-      character.ChangeArrows(-character.GetArrows());
       const int delta_condition{2 * character.GetArrows()}; //Each arrow is healed by two condition
+      character.ChangeArrows(-character.GetArrows());
       if (verbose) { std::clog << "Changing condition due to arrows by " << delta_condition << std::endl; }
       character.ChangeCondition(delta_condition);
     }
@@ -154,9 +169,8 @@ void Consequence::Apply(Character& character) const
     if (item == Item::random_item_or_one_gold)
     {
       //if (verbose) { std::clog << "Removing random item or 1 gold" << std::endl; }
-      auto items = character.GetItems();
+      auto items = GetItemsThatCanBeLost(character);
       const int n_items{static_cast<int>(items.size())};
-      if (n_items == 0) continue;
       if (n_items == 0 || Dice::Get()->Throw() <= 3)
       {
         if (character.GetGold() > 0)
@@ -182,7 +196,7 @@ void Consequence::Apply(Character& character) const
       //if (verbose) { std::clog << "Removing two random items" << std::endl; }
       for (int i=0; i!=2; ++i)
       {
-        const auto items = character.GetItems();
+        const auto items = GetItemsThatCanBeLost(character);
         const int n_items{static_cast<int>(items.size())};
         if (n_items == 0) continue;
         std::uniform_int_distribution<int> distribution(0, n_items - 1);

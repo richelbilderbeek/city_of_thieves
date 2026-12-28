@@ -34,6 +34,9 @@ struct FightingChapter
 
   void SetFightSequentially(const bool fight_sequentially) { m_fight_sequentially = fight_sequentially; }
 
+  ///Set the monster that is picked at random, with its index in the list it is picked from
+  void SetRandomMonster(const Monster& monster, const int monster_index);
+
   void SetRoundsToEscape(const int rounds_to_escape);
 
   private:
@@ -42,6 +45,9 @@ struct FightingChapter
 
   ///If the player escapes a monster fight, to which chapter?
   int m_escape_chapter;
+
+  ///The index of the first monster, which is not zero if it is picked at random
+  int m_first_monster_index;
 
   ///Is the fight sequentially (one after one) or are the monster fought both at the same time?
   bool m_fight_sequentially;
@@ -60,8 +66,27 @@ struct FightingChapter
 
   void DoFightTwoMonsters(std::vector<Monster> monsters,Character& character) const;
 
-  ///Flee from the fight, which costs some condition. The player can use luck
-  void Escape(Character& character, Question question) const;
+  ///Describe the situation in the fight.
+  ///'other_monster' is the other monster when fighting two at the same time
+  Question CreateQuestion(
+    const int monster_index, const Monster& monster,
+    const Monster * const other_monster, const int round
+  ) const;
+
+  ///The damage done to a monster that is hit. The player can use luck
+  int GetDamageToMonster(
+    const Monster& monster, Character& character, Question question
+  ) const;
+
+  ///The damage done to a player that is hit. The player can use luck
+  int GetDamageToPlayer(
+    const Monster& monster, Character& character, Question question
+  ) const;
+
+  ///Let the player flee from the fight, if this is possible and wanted.
+  ///This costs some condition. The player can use luck.
+  ///Returns true if the player has fled
+  bool Escapes(Character& character, Question question) const;
 };
 
 #endif // FIGHTINGCHAPTER_H

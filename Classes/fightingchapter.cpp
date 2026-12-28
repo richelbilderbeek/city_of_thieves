@@ -13,6 +13,7 @@
 FightingChapter::FightingChapter(Chapter& chapter)
   : m_chapter{chapter},
     m_escape_chapter{-1},
+    m_first_monster_index{0},
     m_fight_sequentially{true},
     m_monsters{},
     m_rounds_to_escape{1000},
@@ -70,7 +71,7 @@ void FightingChapter::DoFightTwoMonsters(std::vector<Monster> monsters,Character
   assert(monsters.size() == 2);
   const std::string monster_name_0{h.ToPretty(monsters[0].GetName())};
   const std::string monster_name_1{h.ToPretty(monsters[1].GetName())};
-  for (int round=0; ; ++round)
+  for (int round=1; ; ++round)
   {
     if (IsDead(character)) { return; }
     if (monsters[0].IsDead())
@@ -80,6 +81,7 @@ void FightingChapter::DoFightTwoMonsters(std::vector<Monster> monsters,Character
       break;
     }
 
+    if (m_chapter.ShowsText())
     {
       std::stringstream s;
       s
@@ -96,34 +98,19 @@ void FightingChapter::DoFightTwoMonsters(std::vector<Monster> monsters,Character
         << monsters[1].GetSkill() << " "
         << monsters[1].GetCondition() << "/"
         << monsters[1].GetInitialCondition() << '\n'
-        << "Fight round #" << round
-        << '\n'
       ;
       m_chapter.ShowText(s.str());
     }
 
+    //First monster
     {
+      const Question question{CreateQuestion(0, monsters[0], &monsters[1], round)};
       const int monster_attack{monsters[0].CalcAttackStrength()};
       const int player_attack{character.CalcAttackStrength()};
       if (player_attack > monster_attack)
       {
         m_chapter.ShowText("You hit the " + monster_name_0 + ".\n");
-        int damage{2};
-        if (!character.GetAutoAttack())
-        {
-          m_chapter.ShowText("Do you want to use luck?\n");
-
-          const auto options = CreateYesNoOptions();
-          const Option selected_option{m_chapter.RequestOption(options)};
-          assert(selected_option.GetConsequence().GetType() == ConsequenceType::yes
-            || selected_option.GetConsequence().GetType() == ConsequenceType::no
-          );
-          if (selected_option.GetConsequence().GetType() == ConsequenceType::yes)
-          {
-            const bool has_luck{character.TestLuck()};
-            damage += (has_luck ? 2 : -1);
-          }
-        }
+        const int damage{GetDamageToMonster(monsters[0], character, question)};
         monsters[0].ChangeCondition(-damage);
         m_chapter.ShowText(
           "You did the " + monster_name_0
@@ -133,22 +120,7 @@ void FightingChapter::DoFightTwoMonsters(std::vector<Monster> monsters,Character
       else if (player_attack < monster_attack)
       {
         m_chapter.ShowText("You were hit by the " + monster_name_0 + ".\n");
-        int damage{monsters[0].GetAttackDamage()};
-        if(character.GetAutoAttack()==false)
-        {
-            m_chapter.ShowText("Do you want to use luck?\n");
-
-            const auto options = CreateYesNoOptions();
-            const Option selected_option{m_chapter.RequestOption(options)};
-            assert(selected_option.GetConsequence().GetType() == ConsequenceType::yes
-              || selected_option.GetConsequence().GetType() == ConsequenceType::no
-            );
-            if (selected_option.GetConsequence().GetType() == ConsequenceType::yes)
-            {
-              const bool has_luck{character.TestLuck()};
-              damage -= ( (damage/2) * (has_luck ? 1 : -1) );
-            }
-        }
+        const int damage{GetDamageToPlayer(monsters[0], character, question)};
         character.ChangeCondition(-damage);
         m_chapter.ShowText(
           "The " + monster_name_0
@@ -160,34 +132,21 @@ void FightingChapter::DoFightTwoMonsters(std::vector<Monster> monsters,Character
         m_chapter.ShowText("No damage was dealt.\n");
       }
     }
+    if (IsDead(character)) { return; }
+
     //Second monster
     {
+      const Question question{CreateQuestion(1, monsters[1], &monsters[0], round)};
       const int monster_attack{monsters[1].CalcAttackStrength()};
       const int player_attack{character.CalcAttackStrength()};
       if (player_attack >= monster_attack)
       {
         m_chapter.ShowText("You resisted the " + monster_name_1 + ".\n");
       }
-      else if (player_attack < monster_attack)
+      else
       {
-        int damage{monsters[1].GetAttackDamage()};
-        if(character.GetAutoAttack()==false)
-        {
-            m_chapter.ShowText("You were hit by the " + monster_name_1 + ".\n");
-            m_chapter.ShowText("Do you want to use luck?\n");
-
-            const auto options = CreateYesNoOptions();
-            const Option selected_option{m_chapter.RequestOption(options)};
-            assert(selected_option.GetConsequence().GetType() == ConsequenceType::yes
-              || selected_option.GetConsequence().GetType() == ConsequenceType::no
-            );
-
-            if (selected_option.GetConsequence().GetType() == ConsequenceType::yes)
-            {
-              const bool has_luck{character.TestLuck()};
-              damage += ( (damage/2) * (has_luck ? -1 : 1) );
-            }
-         }
+        m_chapter.ShowText("You were hit by the " + monster_name_1 + ".\n");
+        const int damage{GetDamageToPlayer(monsters[1], character, question)};
         character.ChangeCondition(-damage);
         m_chapter.ShowText(
           "The " + monster_name_1
@@ -197,20 +156,7 @@ void FightingChapter::DoFightTwoMonsters(std::vector<Monster> monsters,Character
     }
     m_chapter.Wait();
 
-    if (round >= this->m_rounds_to_escape)
-    {
-      m_chapter.ShowText("Do you want to escape?\n");
-      const auto options = CreateYesNoOptions();
-      const Option selected_option{m_chapter.RequestOption(options)};
-      assert(selected_option.GetConsequence().GetType() == ConsequenceType::yes
-        || selected_option.GetConsequence().GetType() == ConsequenceType::no
-      );
-      if (selected_option.GetConsequence().GetType() == ConsequenceType::yes)
-      {
-        Escape(character, Question());
-        return;
-      }
-    }
+    if (Escapes(character, CreateQuestion(0, monsters[0], &monsters[1], round))) { return; }
   }
 
   //Fight the remaining monster normally
@@ -239,13 +185,7 @@ void FightingChapter::DoFight(
   {
     if (IsDead(character)) break;
     if (monster.IsDead()) break;
-    Question question;
-    question.monster_index = monster_index;
-    question.monster_condition = monster.GetCondition();
-    if (m_escape_chapter != -1)
-    {
-      question.n_rounds_until_escape = std::max(0, m_rounds_to_escape - round);
-    }
+    const Question question{CreateQuestion(monster_index, monster, nullptr, round)};
 
     if (m_chapter.ShowsText())
     {
@@ -280,15 +220,7 @@ void FightingChapter::DoFight(
     if (player_attack > monster_attack)
     {
       m_chapter.ShowText("You hit the " + monster_name + ".\n");
-      int damage{2};
-      if (monster.GetCondition() > damage && !character.GetAutoAttack())
-      {
-        question.type = QuestionType::use_luck_after_hit;
-        if (Ask("Do you want to use luck?", question))
-        {
-          damage += (character.TestLuck() ? 2 : -1);
-        }
-      }
+      const int damage{GetDamageToMonster(monster, character, question)};
       monster.ChangeCondition(-damage);
       m_chapter.ShowText("You did the " + monster_name
         + " " + h.ToStr(damage) + " points of damage \n"
@@ -297,16 +229,7 @@ void FightingChapter::DoFight(
     else if (player_attack < monster_attack)
     {
       m_chapter.ShowText("You were hit by the " + monster_name + ".\n");
-      int damage{monster.GetAttackDamage()};
-      //Only ask if luck can save the player
-      if (character.GetCondition() > damage - (damage / 2) && !character.GetAutoAttack())
-      {
-        question.type = QuestionType::use_luck_after_being_hit;
-        if (Ask("Do you want to use luck?", question))
-        {
-          damage += (damage / 2) * (character.TestLuck() ? -1 : 1);
-        }
-      }
+      const int damage{GetDamageToPlayer(monster, character, question)};
       character.ChangeCondition(-damage);
       m_chapter.ShowText("The " + monster_name
         + " did " + h.ToStr(damage) + " points of damage \n"
@@ -343,40 +266,83 @@ void FightingChapter::DoFight(
     if (IsDead(character)) break;
     if (monster.IsDead()) break;
 
-    if (round >= this->m_rounds_to_escape && character.GetCondition() > 2)
-    {
-      question.type = QuestionType::escape;
-      question.monster_condition = monster.GetCondition();
-      if (Ask("Do you want to escape?", question)) { break; }
-    }
+    if (Escapes(character, CreateQuestion(monster_index, monster, nullptr, round))) { return; }
   }
 
   if (IsDead(character))
   {
     m_chapter.ShowText("The " + monster_name + " defeated you.\n");
   }
-  else if (monster.IsDead())
+  else
   {
+    assert(monster.IsDead());
     character.AddHasFought(monster.GetName());
     assert(character.HasFought(monster.GetName()));
     m_chapter.ShowText("You defeated the " + monster_name + "!\n");
   }
-  else
-  {
-    assert(character.GetCondition() > 2);
-    Question question;
-    question.monster_index = monster_index;
-    question.monster_condition = monster.GetCondition();
-    question.n_rounds_until_escape = 0;
-    Escape(character, question);
-    return;
-  }
   m_chapter.Wait();
 }
 
-void FightingChapter::Escape(Character& character, Question question) const
+Question FightingChapter::CreateQuestion(
+  const int monster_index,
+  const Monster& monster,
+  const Monster * const other_monster,
+  const int round
+) const
 {
-  assert(m_escape_chapter > -1);
+  Question question;
+  question.monster_index = m_first_monster_index + monster_index;
+  question.monster_condition = std::max(0, monster.GetCondition());
+  if (other_monster)
+  {
+    question.other_monster_condition = std::max(0, other_monster->GetCondition());
+  }
+  if (m_escape_chapter != -1)
+  {
+    question.n_rounds_until_escape = std::max(0, m_rounds_to_escape - round);
+  }
+  return question;
+}
+
+int FightingChapter::GetDamageToMonster(
+  const Monster& monster, Character& character, Question question
+) const
+{
+  const int damage{2};
+  //Only ask if luck can make a difference
+  if (character.GetAutoAttack() || monster.GetCondition() <= damage) { return damage; }
+  question.type = QuestionType::use_luck_after_hit;
+  if (!Ask("Do you want to use luck?", question)) { return damage; }
+  return character.TestLuck() ? damage + 2 : damage - 1;
+}
+
+int FightingChapter::GetDamageToPlayer(
+  const Monster& monster, Character& character, Question question
+) const
+{
+  const int damage{monster.GetAttackDamage()};
+  const int damage_when_lucky{damage - (damage / 2)};
+  //Only ask if luck can save the player
+  if (character.GetAutoAttack() || character.GetCondition() <= damage_when_lucky)
+  {
+    return damage;
+  }
+  question.type = QuestionType::use_luck_after_being_hit;
+  if (!Ask("Do you want to use luck?", question)) { return damage; }
+  return character.TestLuck() ? damage_when_lucky : damage + (damage / 2);
+}
+
+bool FightingChapter::Escapes(Character& character, Question question) const
+{
+  if (question.n_rounds_until_escape != 0) { return false; }
+
+  //Only ask if the player can survive being wounded when fleeing
+  const int damage_when_lucky{character.GetAutoAttack() ? 2 : 1};
+  if (character.GetCondition() <= damage_when_lucky) { return false; }
+
+  question.type = QuestionType::escape;
+  if (!Ask("Do you want to escape?", question)) { return false; }
+
   m_chapter.ShowText("You are wounded as you flee.\n");
   int damage{2};
   if (!character.GetAutoAttack())
@@ -390,6 +356,14 @@ void FightingChapter::Escape(Character& character, Question question) const
   character.ChangeCondition(-damage);
   m_chapter.ShowText("You escaped and took " + Helper().ToStr(damage) + " damage.\n");
   character.SetChapter(m_escape_chapter);
+  return true;
+}
+
+void FightingChapter::SetRandomMonster(const Monster& monster, const int monster_index)
+{
+  assert(m_monsters.empty());
+  AddMonster(monster);
+  m_first_monster_index = monster_index;
 }
 
 void FightingChapter::SetEscapeToChapter(const int escape_to_chapter)

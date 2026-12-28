@@ -29,9 +29,17 @@ struct Question
   ///The condition of that monster, before it is changed by this choice
   int monster_condition{-1};
 
+  ///The condition of the other monster when fighting two monsters at the same
+  ///time, 0 if it has just been defeated, -1 if there is no other monster
+  int other_monster_condition{-1};
+
   ///The number of rounds until the player can escape, 0 if this is possible now,
   ///-1 if the player cannot escape
   int n_rounds_until_escape{-1};
+
+  ///The number of rounds that can still be played in the dice game,
+  ///-1 when not playing it
+  int n_dice_rounds_left{-1};
 };
 
 struct Observer
