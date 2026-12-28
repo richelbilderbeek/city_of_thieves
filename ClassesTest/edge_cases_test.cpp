@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -396,6 +397,37 @@ BOOST_AUTO_TEST_CASE(luck_helps_against_a_single_monster)
     const bool has_less_damage{observer.m_text.find(less_damage) != std::string::npos};
     BOOST_CHECK_EQUAL(has_more_damage, is_lucky);
     BOOST_CHECK_EQUAL(has_less_damage, !is_lucky);
+  }
+}
+
+/// R11.5: Dice game: the player and three dwarves each roll two dice
+BOOST_AUTO_TEST_CASE(dice_game_uses_two_dice_each)
+{
+  const Chapter chapter(206);
+  // Always play another round
+  std::string text;
+  for (int seed = 0; seed != 100; ++seed)
+  {
+    Dice::Get()->SetSeed(seed);
+    ScriptedObserver observer(std::vector<std::string>(4, "Yes"));
+    chapter.SetObserver(&observer);
+    Character c{CreateRichCharacter()};
+    c.SetObserver(&observer);
+    chapter.Do(c);
+    text += observer.m_text;
+  }
+  for (const std::string label: {
+    "You throw: ", "Dwarf 1 throws: ", "Dwarf 2 throws: ", "Dwarf 3 throws: " }
+  )
+  {
+    std::vector<int> totals;
+    for (auto i = text.find(label); i != std::string::npos; i = text.find(label, i + 1))
+    {
+      totals.push_back(std::stoi(text.substr(i + label.size(), 2)));
+    }
+    BOOST_REQUIRE_EQUAL(totals.size(), 400); // 100 games of 4 rounds
+    BOOST_CHECK_EQUAL(*std::min_element(std::begin(totals), std::end(totals)), 2);
+    BOOST_CHECK_EQUAL(*std::max_element(std::begin(totals), std::end(totals)), 12);
   }
 }
 
