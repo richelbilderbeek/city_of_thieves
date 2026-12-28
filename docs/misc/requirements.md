@@ -175,7 +175,7 @@ Requirements about the code.
 ID|Requirement|Source
 ---|---|---
 R13.1|The game is written in C++|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Makefile#L31)
-R13.2|All code of the game is covered by tests|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/.github/workflows/check_build.yaml#L30)
+R13.2|All code of the game is covered by tests, i.e. code coverage is 100%|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/.github/workflows/check_build.yaml#L30)
 R13.3|Games with the same random number generator seed give the same results|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/ClassesTest/game_test.cpp#L30)
 R13.4|A CI script checks that the game can be built and that its tests pass|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/.github/workflows/check_build.yaml#L21)
 R13.5|CI scripts check the Markdown style, the spelling, the links and the Bash style|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/.github/workflows/check_markdown.yaml#L2), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/.github/workflows/check_spelling.yaml#L2), [3](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/.github/workflows/check_links.yaml#L10), [4](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/.github/workflows/check_bash_style.yaml#L1)
