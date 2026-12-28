@@ -521,4 +521,28 @@ BOOST_AUTO_TEST_CASE(initial_equipment)
   BOOST_CHECK(c.ShowInventory().find("Carralif's shield") == std::string::npos);
 }
 
+/// R14.1: The bite of the serpent queen costs 4 condition and 1 skill when it
+/// comes as a surprise. In the fight, a wound costs the usual 2 condition
+BOOST_AUTO_TEST_CASE(serpent_queen_does_more_damage_by_surprise)
+{
+  ScriptedObserver observer({});
+  for (const int chapter_number: { 32, 79, 88 })
+  {
+    const Chapter chapter(chapter_number);
+    chapter.SetObserver(&observer);
+    Character c(7, 20, 12, Item::luck_potion);
+    c.SetObserver(&observer);
+    chapter.Do(c);
+    BOOST_CHECK_EQUAL(c.GetCondition(), 20 - 4);
+    BOOST_CHECK_EQUAL(c.GetSkillBase(), 7 - 1);
+  }
+  for (const int chapter_number: { 249, 404, 418 })
+  {
+    const auto monsters = Chapter(chapter_number).GetFighting().GetMonsters();
+    BOOST_REQUIRE_EQUAL(monsters.size(), 1);
+    BOOST_CHECK_EQUAL(monsters[0].GetName(), "serpent_queen");
+    BOOST_CHECK_EQUAL(monsters[0].GetAttackDamage(), 2);
+  }
+}
+
 #pragma GCC diagnostic pop
