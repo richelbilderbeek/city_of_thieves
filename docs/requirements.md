@@ -22,16 +22,16 @@ The requirements of these requirements.
 
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
-| R1.1 | All requirements are kept in [`docs/requirements.md`](https://github.com/richelbilderbeek/city_of_thieves/blob/main/docs/requirements.md), in a table for each section | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L104) |
-| R1.1.1 | A table of requirements has the columns 'ID' (such as `R1.1`), 'Requirement' (its text), 'Status' and 'Proof' | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L105) |
-| R1.1.2 | The status of a requirement is 'Done' or 'To do' | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L145) |
-| R1.1.3 | The 'Proof' column links to one or more pieces of proof that the requirement is done: a test in the code, a screenshot or a GitHub issue that has been closed with success | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L146) |
-| R1.1.4 | The pieces of proof are numbered, e.g. '1, 2, 3' | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L148) |
-| R1.1.5 | The proof for a requirement with the 'To do' status always links to a GitHub issue | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L149) |
-| R1.2 | Each requirement has a number, `Ra.b`, where `a` is its section and `b` its place in the section (and `Ra.b.c` for a part of a requirement) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L182) |
-| R1.2.1 | Each requirement that is done is tested by one minimal test, of which the documentation says which requirement it tests, such as `/// Tests R1.2: ...` | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L184) |
-| R1.3 | The section headings are numbered successively, starting at 1, such as '1. Requirements'. The requirements of a section start with the number of their section, such as `R1.`, and are numbered successively, as are their parts | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L107) |
-| R1.4 | When a requirement mentions another section, such as [the battles](#10-battles), it links to that section | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L210) |
+| R1.1 | All requirements are kept in [`docs/requirements.md`](https://github.com/richelbilderbeek/city_of_thieves/blob/main/docs/requirements.md), in a table for each section | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L105) |
+| R1.1.1 | A table of requirements has the columns 'ID' (such as `R1.1`), 'Requirement' (its text), 'Status' and 'Proof' | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L106) |
+| R1.1.2 | The status of a requirement is 'Done' or 'To do' | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L146) |
+| R1.1.3 | The 'Proof' column links to one or more pieces of proof that the requirement is done: a test in the code, a screenshot or a GitHub issue that has been closed with success | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L147) |
+| R1.1.4 | The pieces of proof are numbered, e.g. '1, 2, 3' | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L149) |
+| R1.1.5 | The proof for a requirement with the 'To do' status always links to a GitHub issue | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L150) |
+| R1.2 | Each requirement has a number, `Ra.b`, where `a` is its section and `b` its place in the section (and `Ra.b.c` for a part of a requirement) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L183) |
+| R1.2.1 | Each requirement that is done is tested by one minimal test, of which the documentation says which requirement it tests, such as `/// Tests R1.2: ...` | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L185) |
+| R1.3 | The section headings are numbered successively, starting at 1, such as '1. Requirements'. The requirements of a section start with the number of their section, such as `R1.`, and are numbered successively, as are their parts | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L108) |
+| R1.4 | When a requirement mentions another section, such as [the battles](#10-battles), it links to that section | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L211) |
 
 ## 2. Goal
 
@@ -39,11 +39,11 @@ What the game is.
 
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
-| R2.1 | The game is a text adventure game after the gamebook City of Thieves by Ian Livingstone | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L241) |
-| R2.2 | The game uses the original text of the book, with permission | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L242) |
+| R2.1 | The game is a text adventure game after the gamebook City of Thieves by Ian Livingstone | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L242) |
+| R2.2 | The game uses the original text of the book, with permission | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L243) |
 | R2.3 | The game can be won: there is a route from the first chapter to the last | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L107) |
 | R2.4 | On that route, any player should be able to win fairly easily, no matter how weak the initial dice rolls | To do | [1](https://github.com/richelbilderbeek/city_of_thieves/issues/20) |
-| R2.5 | The website helps users install, play and understand the game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L251) |
+| R2.5 | The website helps users install, play and understand the game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L252) |
 
 ## 3. Versions
 
@@ -51,18 +51,18 @@ Where the game can be played.
 
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
-| R3.1 | There is a console version | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L262) |
-| R3.2 | There is a desktop version, which starts at full screen | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L263) |
-| R3.3 | There is a Nintendo DS version | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L264) |
-| R3.4 | City of Thieves has two online playable versions: (1) the console version, (2) the desktop version. Both can be played in a browser, without installing anything | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L265) |
-| R3.5 | All versions use the same game code and the same story | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L267) |
-| R3.6 | Text is wrapped at 80 characters per line, or at 32 characters per line on the Nintendo DS | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L342) |
-| R3.7 | Text on the console appears character by character, except in the online console version, where it is shown at once | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L351) |
-| R3.8 | The desktop version always shows the condition, skill, luck, gold, provisions and items of the player | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L362) |
-| R3.9 | The desktop version plays background music in a loop | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L364) |
-| R3.10 | The desktop version is closed by pressing Escape, except online | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L365) |
-| R3.11 | The website describes all items and all status effects. The swords and the armour have their own sections | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L292) |
-| R3.12 | The online console version can also be played at [itch.io](https://richelbilderbeek.itch.io/city-of-thieves). A CI script uploads each new version to there | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L385) |
+| R3.1 | There is a console version | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L263) |
+| R3.2 | There is a desktop version, which starts at full screen | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L264) |
+| R3.3 | There is a Nintendo DS version | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L265) |
+| R3.4 | City of Thieves has two online playable versions: (1) the console version, (2) the desktop version. Both can be played in a browser, without installing anything | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L266) |
+| R3.5 | All versions use the same game code and the same story | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L268) |
+| R3.6 | Text is wrapped at 80 characters per line, or at 32 characters per line on the Nintendo DS. The online console version wraps at the width of the screen instead, if that is narrower | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L343) |
+| R3.7 | Text on the console appears character by character, except in the online console version, where it is shown at once | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L361) |
+| R3.8 | The desktop version always shows the condition, skill, luck, gold, provisions and items of the player | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L372) |
+| R3.9 | The desktop version plays background music in a loop | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L374) |
+| R3.10 | The desktop version is closed by pressing Escape, except online | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L375) |
+| R3.11 | The website describes all items and all status effects. The swords and the armour have their own sections | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L293) |
+| R3.12 | The online console version can also be played at [itch.io](https://richelbilderbeek.itch.io/city-of-thieves). A CI script uploads each new version to there | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L395) |
 
 ## 4. Main menu
 
@@ -184,16 +184,16 @@ How the story is told.
 
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
-| R12.1 | Each chapter of the story is in its own text file, in the `Files` folder | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L398) |
+| R12.1 | Each chapter of the story is in its own text file, in the `Files` folder | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L408) |
 | R12.2 | A chapter can be visited only once, except for a few that are allowed to be revisited | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L604) |
 | R12.3 | The story can change the skill, condition, luck, gold, provisions, items and arrows of the player | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L618) |
 | R12.4 | Each arrow that hits the player costs 3 condition points, of which 2 are restored when it is removed | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L641) |
 | R12.5 | To slay Zanbar Bone, the player needs the tattoo, lotus flower, black pearls, hag's hair and silver arrow | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L654) |
 | R12.6 | The game is won at chapter 400 | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L671) |
 | R12.7 | The game is lost when the player dies | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L369) |
-| R12.8 | Differences with the book are described in the manual | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L466) |
+| R12.8 | Differences with the book are described in the manual | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L476) |
 | R12.9 | When the pirate surprises the player (chapter 152 of the book), 2 points are deducted from the attack strength of the player during each attack round, whatever sword the player has | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L542) |
-| R12.10 | The places that can be visited more than once are the fourth and fifth floor of Zanbar Bone's tower, the sewers and the pirate ship. No street can be visited twice | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L412) |
+| R12.10 | The places that can be visited more than once are the fourth and fifth floor of Zanbar Bone's tower, the sewers and the pirate ship. No street can be visited twice | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L422) |
 
 ## 13. Technical
 
@@ -201,14 +201,14 @@ Requirements about the code.
 
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
-| R13.1 | The game is written in C++ | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L472) |
-| R13.2 | All code of the game is covered by tests, i.e. code coverage is 100% | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L473) |
+| R13.1 | The game is written in C++ | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L482) |
+| R13.2 | All code of the game is covered by tests, i.e. code coverage is 100% | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L483) |
 | R13.3 | Games with the same random number generator seed give the same results | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L122) |
-| R13.4 | A CI script checks that the game can be built and that its tests pass | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L474) |
-| R13.5 | CI scripts check the Markdown style, the spelling, the links and the Bash style | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L475) |
-| R13.6 | A CI script deploys the website, including the online versions of the game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L476) |
-| R13.7 | The game is developed using Test-Driven Development: write a minimal test first, commit, confirm that the code is broken, fix the code, confirm that the code works again, then commit and push | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L501) |
-| R13.8 | All requirements that can be tested by code, are tested by code | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L186) |
+| R13.4 | A CI script checks that the game can be built and that its tests pass | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L484) |
+| R13.5 | CI scripts check the Markdown style, the spelling, the links and the Bash style | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L485) |
+| R13.6 | A CI script deploys the website, including the online versions of the game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L486) |
+| R13.7 | The game is developed using Test-Driven Development: write a minimal test first, commit, confirm that the code is broken, fix the code, confirm that the code works again, then commit and push | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L511) |
+| R13.8 | All requirements that can be tested by code, are tested by code | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L187) |
 
 ## 14. Errors in the book
 
@@ -220,13 +220,13 @@ unless the book itself proves these wrong.
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
 | R14.1 | The bite of the serpent queen costs 4 condition and 1 skill when it comes as a surprise, before the fight. In the fight, a wound costs the usual 2 condition. The wiki calls this an error, but both are correct: an unprepared player gets more damage | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L532) |
-| R14.2 | The player starts with a shield, as written at page 15 of the book. The wiki incorrectly states that this is not the case | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L507) |
+| R14.2 | The player starts with a shield, as written at page 15 of the book. The wiki incorrectly states that this is not the case | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L517) |
 | R14.3 | The magnificent shield increases the attack strength by 1, as written in chapter 340 of the book. The skill it adds is that of [R7.8](#7-skill-condition-and-luck) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L685) |
 | R14.4 | The lowest possible initial luck is 7. The player starts with 10 provisions. The pre-generated characters that some editions have, which break this rule, are not used | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L185) |
 | R14.5 | The player can eat provisions without being instructed to by the story | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L698) |
 | R14.6 | The player starts with one dose of the chosen potion, not two | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L284) |
 | R14.7 | The player does not start with a lantern | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L708) |
-| R14.8 | The city Salamonis is spelled as such, where the map in one edition has 'Salamons' | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L513) |
+| R14.8 | The city Salamonis is spelled as such, where the map in one edition has 'Salamons' | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L523) |
 | R14.9 | The key that the innkeeper gives in the introduction is called a room key, as it is not the iron key that can be used later | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L556) |
 
 ## 15. Simulation
@@ -236,11 +236,11 @@ How the game plays by itself, for
 
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
-| R15.1 | The console version can play by itself, using choices from a file. This is described at [the page about the simulation](misc/simulation.md) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L523) |
+| R15.1 | The console version can play by itself, using choices from a file. This is described at [the page about the simulation](misc/simulation.md) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L533) |
 | R15.2 | The simulation can read the chapter files from any folder | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L175) |
 | R15.3 | The simulation plays a given number of games for each character in a file | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L134) |
 | R15.4 | The simulation makes each choice using a strategy file. If a situation is not in that file, it stops with an error: it never guesses | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L149) |
-| R15.5 | The simulation uses the same code for the rules as the normal game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L524) |
+| R15.5 | The simulation uses the same code for the rules as the normal game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L534) |
 | R15.6 | The simulation sets the seed of the random number generator per character, so that the results are reproducible | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L123) |
 | R15.7 | The simulation does not show text and does not wait | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L112) |
 | R15.8 | The simulation saves the number of games played and won per character to a file | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L135) |

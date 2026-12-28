@@ -6,6 +6,7 @@ Usage, where the website is served at the URL:
   ./scripts/test_web_versions.py http://localhost:8000
 
 Saves screenshots of the desktop version as 'web_desktop_[number].png'
+and of the console version on a phone as 'web_console_phone.png'
 """
 
 import io
@@ -38,6 +39,24 @@ def test_console(page, url):
     page.keyboard.press("Enter")
     wait_until(lambda: page.locator("#output").inner_text().count("Start game") == 2,
                "the console version shows the teaser, then the menu")
+
+
+def test_console_on_phone(page, url):
+    """The console version wraps its text at the width of a phone"""
+    normal_size = page.viewport_size
+    page.set_viewport_size({"width": 360, "height": 640})
+    test_console(page, url)
+    text = page.locator("#output").inner_text()
+    assert max(len(line) for line in text.split("\n")) > 80, \
+        "the game itself breaks the lines of the teaser"
+    assert page.evaluate("""() => {
+        const output = document.getElementById("output");
+        return output.scrollWidth <= output.clientWidth
+          && document.documentElement.scrollWidth <= window.innerWidth;
+    }"""), "the text is wider than the phone"
+    page.screenshot(path="web_console_phone.png")
+    print("OK: the console version wraps its text at the width of a phone")
+    page.set_viewport_size(normal_size)
 
 
 def test_desktop(page, url):
@@ -91,6 +110,7 @@ def main():
         page.on("console", lambda m: print(f"console: {m.text}"))
         try:
             test_console(page, url)
+            test_console_on_phone(page, url)
             test_desktop(page, url)
         finally:
             page.screenshot(path="web_desktop_last.png")

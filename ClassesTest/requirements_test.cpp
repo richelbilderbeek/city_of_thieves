@@ -10,6 +10,7 @@
 
 #include "getfile.h"
 #include "observer.h"
+#include "terminal.h"
 
 // Boost.Test does not play well with -Weffc++
 #pragma GCC diagnostic push
@@ -340,12 +341,21 @@ BOOST_AUTO_TEST_CASE(website_describes_items_and_status_effects)
 }
 
 /// Tests R3.6: Text is wrapped at 80 characters per line, or at 32 characters per line on the Nintendo
-/// DS
+/// DS. The online console version wraps at the width of the screen instead, if that is narrower
 BOOST_AUTO_TEST_CASE(text_is_wrapped)
 {
   BOOST_CHECK_EQUAL(GetDefaultNumberOfCharsPerLine(), 80);
+  BOOST_CHECK_EQUAL(Terminal().GetNumberOfCharsPerLine(), 80);
   const std::regex both("#ifndef ARM9\\s+return 80;\\s+#else\\s+return 32;");
   BOOST_CHECK(std::regex_search(Read("Classes/observer.cpp"), both));
+  // Online, the web page wraps the text
+  const std::regex online(
+    "GetNumberOfCharsPerLine\\(\\) const noexcept\\s+\\{\\s+#ifdef __EMSCRIPTEN__[^#]*return 2000000000;"
+  );
+  BOOST_CHECK(std::regex_search(Read("Classes/terminal.cpp"), online));
+  const std::string web_page{Read("Web/game.html")};
+  BOOST_CHECK(Contains(web_page, "white-space: pre-wrap;"));
+  BOOST_CHECK(Contains(web_page, "max-width: 80ch;"));
 }
 
 /// Tests R3.7: Text on the console appears character by character, except in the online console

@@ -60,7 +60,7 @@ jobs:
         if: always()
         with:
           name: screenshots
-          path: web_desktop_*.png
+          path: web_*.png
 
       - uses: actions/upload-artifact@v4
         with:
