@@ -266,6 +266,28 @@ BOOST_AUTO_TEST_CASE(player_is_dead_without_condition)
   BOOST_CHECK(IsDead(c));
 }
 
+/// Tests R7.11: This equipment also changes the scores: the magic elven boots add 1 skill, the cursed
+/// white silk glove costs 2 skill, the golden scorpion brooch adds 2 luck and the copper scorpion
+/// brooch costs 1 luck
+BOOST_AUTO_TEST_CASE(other_equipment_changes_skill_and_luck)
+{
+  // The effect on skill and on luck
+  const std::map<Item, std::pair<int, int>> expected{
+    { Item::magic_elven_boots, { 1, 0 } },
+    { Item::cursed_white_silk_glove, { -2, 0 } },
+    { Item::golden_scorpion_brooch, { 0, 2 } },
+    { Item::copper_scorpion_brooch, { 0, -1 } }
+  };
+  const Character before(7, 20, 12, Item::luck_potion);
+  for (const auto& p: expected)
+  {
+    Character after(before);
+    after.AddItem(p.first);
+    BOOST_CHECK_EQUAL(after.GetSkill() - before.GetSkill(), p.second.first);
+    BOOST_CHECK_EQUAL(after.GetLuck() - before.GetLuck(), p.second.second);
+  }
+}
+
 /// Tests R8.1: Eating a provision restores 4 condition points
 BOOST_AUTO_TEST_CASE(eating_restores_four_condition)
 {
@@ -612,6 +634,34 @@ BOOST_AUTO_TEST_CASE(chapters_are_visited_once)
   for (const int chapter: final_character.GetChapters())
   {
     BOOST_CHECK(visited.insert(chapter).second || revisitable.count(chapter) == 1);
+  }
+}
+
+/// Helps to test R12.2: the mirror and the ring of ice can each be used once against the spirit
+/// stalker, in any order
+BOOST_AUTO_TEST_CASE(cannot_go_back_and_forth_at_the_spirit_stalker)
+{
+  const std::string ring{"Fire your ring of ice at him"};
+  const std::string mirror{"Reflect his stare in your mirror"};
+  for (const auto& script: { std::vector<std::string>{ mirror, ring }, { ring, mirror } })
+  {
+    Character c(7, 20, 12, Item::luck_potion);
+    c.AddItem(Item::mirror);
+    c.AddItem(Item::ring_of_ice);
+    c.AddItem(Item::silver_arrow);
+    int chapter{35};
+    for (const auto& choice: script)
+    {
+      const auto options = Chapter(chapter).GetOptions().GetValidOptions(c);
+      const auto i = std::find_if(options.begin(), options.end(),
+        [&](const Option& option) { return option.GetText() == choice; }
+      );
+      BOOST_REQUIRE(i != options.end());
+      chapter = i->GetNextChapter();
+    }
+    const auto options = Chapter(chapter).GetOptions().GetValidOptions(c);
+    BOOST_REQUIRE_EQUAL(options.size(), 1);
+    BOOST_CHECK_EQUAL(options[0].GetNextChapter(), 189);
   }
 }
 

@@ -42,7 +42,7 @@ What the game is.
 | R2.1 | The game is a text adventure game after the gamebook City of Thieves by Ian Livingstone | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L242) |
 | R2.2 | The game uses the original text of the book, with permission | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L243) |
 | R2.3 | The game can be won: there is a route from the first chapter to the last | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L107) |
-| R2.4 | On that route, any player should be able to win fairly easily, no matter how weak the initial dice rolls | To do | [1](https://github.com/richelbilderbeek/city_of_thieves/issues/20) |
+| R2.4 | On that route, any player should be able to win fairly easily, no matter how weak the initial dice rolls | To do | [1](https://github.com/richelbilderbeek/city_of_thieves/issues/34) |
 | R2.5 | The website helps users install, play and understand the game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L252) |
 
 ## 3. Versions
@@ -56,13 +56,16 @@ Where the game can be played.
 | R3.3 | There is a Nintendo DS version | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L265) |
 | R3.4 | City of Thieves has two online playable versions: (1) the console version, (2) the desktop version. Both can be played in a browser, without installing anything | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L266) |
 | R3.5 | All versions use the same game code and the same story | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L268) |
-| R3.6 | Text is wrapped at 80 characters per line, or at 32 characters per line on the Nintendo DS. The online console version wraps at the width of the screen instead, if that is narrower | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L343) |
-| R3.7 | Text on the console appears character by character, except in the online console version, where it is shown at once | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L361) |
-| R3.8 | The desktop version always shows the condition, skill, luck, gold, provisions and items of the player | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L372) |
-| R3.9 | The desktop version plays background music in a loop | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L374) |
-| R3.10 | The desktop version is closed by pressing Escape, except online | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L375) |
+| R3.6 | Text is wrapped at 80 characters per line, or at 31 characters per line on the Nintendo DS. The online console version wraps at the width of the screen instead, if that is narrower | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L343) |
+| R3.7 | Text on the console appears character by character, except in the online console version, where it is shown at once | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L364) |
+| R3.8 | The desktop version always shows the condition, skill, luck, gold, provisions and items of the player | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L375) |
+| R3.9 | The desktop version plays background music in a loop | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L377) |
+| R3.10 | The desktop version is closed by pressing Escape, except online | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L378) |
 | R3.11 | The website describes all items and all status effects. The swords and the armour have their own sections | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L293) |
-| R3.12 | The online console version can also be played at [itch.io](https://richelbilderbeek.itch.io/city-of-thieves). A CI script uploads each new version to there | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L395) |
+| R3.12 | The online console version can also be played at [itch.io](https://richelbilderbeek.itch.io/city-of-thieves). A CI script uploads each new version to there | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L398) |
+| R3.13 | Each version of the game at itch.io has a devlog, both [there](https://richelbilderbeek.itch.io/city-of-thieves/devlog) and on [this website](devlogs/README.md) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L411) |
+| R3.14 | The website, the online console version and the page at itch.io have the same theme: green text on a black screen | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L437) |
+| R3.15 | The downloads are the latest version, or the website shows which version these are | To do | [1](https://github.com/richelbilderbeek/city_of_thieves/issues/36) |
 
 ## 4. Main menu
 
@@ -74,6 +77,7 @@ The menu shown when starting the game.
 | R4.2 | Debug versions also have the options to create a graph of all chapters and to let an AI solve the game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L117) |
 | R4.3 | When a game has ended, the player goes back to the main menu | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L129) |
 | R4.4 | The about text shows the version, the author and the original author | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L666) |
+| R4.5 | Each new game has different dice rolls, except in debug versions | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L454) |
 
 ## 5. Choosing
 
@@ -116,7 +120,8 @@ The three scores of the player.
 | R7.7 | The player is dead when the condition is zero | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L259) |
 | R7.8 | The shields add this much skill: the cursed shield 0, the initial shield 1, the magnificent shield 2 and the unicorn shield 3. Each shield is better than the one before, to match the effect in the book when a shield replaces another | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L565) |
 | R7.9 | The magnificent shield and the unicorn shield also add 1 to the attack strength (chapters 340 and 374 of the book) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L567) |
-| R7.10 | This equipment adds to the skill: Carralif's sword 2 (with this and the initial shield, the initial skill is 6 plus one dice roll, as in the book), the ordinary sword 1 (chapter 126 of the book, where exchanging Carralif's sword for it costs 1 skill) and the chainmail coat 2 (chapter 46 of the book) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L522) |
+| R7.10 | This equipment adds to the skill: Carralif's sword 2 (with this and the initial shield, the initial skill is 6 plus one dice roll, as in the book), the ordinary sword 1 (chapter 126 of the book, where exchanging Carralif's sword for it costs 1 skill) and the chainmail coat 2 (chapter 46 of the book) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L544) |
+| R7.11 | This equipment also changes the scores: the magic elven boots add 1 skill, the cursed white silk glove costs 2 skill, the golden scorpion brooch adds 2 luck and the copper scorpion brooch costs 1 luck | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L269) |
 
 ## 8. Provisions and potions
 
@@ -124,12 +129,13 @@ How the player recovers.
 
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
-| R8.1 | Eating a provision restores 4 condition points | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L269) |
-| R8.2 | Drinking the dexterity potion restores the base skill to its initial value | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L279) |
-| R8.3 | Drinking the stamina potion restores the condition to its initial value | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L280) |
-| R8.4 | Drinking the luck potion increases the initial luck by one, then restores the base luck to that value | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L281) |
-| R8.5 | A potion can be used once | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L283) |
+| R8.1 | Eating a provision restores 4 condition points | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L291) |
+| R8.2 | Drinking the dexterity potion restores the base skill to its initial value | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L301) |
+| R8.3 | Drinking the stamina potion restores the condition to its initial value | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L302) |
+| R8.4 | Drinking the luck potion increases the initial luck by one, then restores the base luck to that value | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L303) |
+| R8.5 | A potion can be used once | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L305) |
 | R8.6 | The player can eat and drink at any time, except in a battle: at the start of each chapter, before going on with the story or before the battle starts. When there is no option, the player is only asked to do so if it restores or increases anything | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L615) |
+| R8.7 | The manual uses the same names for the potions as the game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L465) |
 
 ## 9. Inventory
 
@@ -137,11 +143,11 @@ What the player carries.
 
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
-| R9.1 | The player can view the inventory whenever there is a choice between options in the story | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L306) |
-| R9.2 | The inventory shows the scores, gold, provisions, items and monsters fought | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L317) |
+| R9.1 | The player can view the inventory whenever there is a choice between options in the story | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L328) |
+| R9.2 | The inventory shows the scores, gold, provisions, items and monsters fought | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L339) |
 | R9.3 | The inventory shows which equipment is used and its effect on skill | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L128) |
-| R9.4 | The inventory does not show that the copper scorpion brooch decreases luck | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L335) |
-| R9.5 | An item can be carried only once | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L346) |
+| R9.4 | The inventory does not show that the copper scorpion brooch decreases luck | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L357) |
+| R9.5 | An item can be carried only once | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L368) |
 | R9.6 | Gold and provisions never become negative | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L801) |
 | R9.7 | When the player loses a random item, any item can be lost, including the sword. Events in the story cannot be lost | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L636) |
 
@@ -151,19 +157,19 @@ How the player fights.
 
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
-| R10.1 | The attack strength of the player and of a monster is the skill plus two dice rolls. A magic helmet and the better shields add to that of the player | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L366) |
-| R10.2 | The one with the highest attack strength wounds the other. If these are equal, nobody is wounded | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L388) |
-| R10.3 | A wound costs a monster 2 condition points, and costs the player the attack damage of the monster, which is usually 2 | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L390) |
+| R10.1 | The attack strength of the player and of a monster is the skill plus two dice rolls. A magic helmet and the better shields add to that of the player | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L388) |
+| R10.2 | The one with the highest attack strength wounds the other. If these are equal, nobody is wounded | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L410) |
+| R10.3 | A wound costs a monster 2 condition points, and costs the player the attack damage of the monster, which is usually 2 | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L412) |
 | R10.4 | After each wound, the player can use luck, unless auto combat is used | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L596) |
 | R10.5 | Using luck after wounding a monster: with luck the monster loses 2 extra condition points, without luck 1 less | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L311) |
 | R10.6 | Using luck after being wounded: with luck the player loses 1 condition point less, without luck 1 more | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L339) |
 | R10.7 | The player is not asked to use luck when it cannot change the outcome of the battle | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L742) |
 | R10.8 | The player can only escape when the story allows it. Escaping costs 2 condition points. The player can use luck on this wound: with luck it costs 1 point less, without luck 1 more. The player is only asked to escape if it can be survived | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L765) |
-| R10.9 | Multiple monsters are fought one after another, or at the same time. In the latter case, all monsters attack in each round, yet the player can wound only one | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L415) |
-| R10.10 | A monster with a fiery breath does 2 extra damage per round, with a chance of one half | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L437) |
-| R10.11 | The silver scorpion brooch restores 1 condition point after each battle, yet does not resurrect the player | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L453) |
-| R10.12 | The game keeps track of how many monsters are fought | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L470) |
-| R10.13 | The story can have a maximum number of rounds for a fight. When the player wins later than that, the story continues at another chapter. For example, a fight of more than six rounds in chapter 10 attracts more guards | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L487) |
+| R10.9 | Multiple monsters are fought one after another, or at the same time. In the latter case, all monsters attack in each round, yet the player can wound only one | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L437) |
+| R10.10 | A monster with a fiery breath does 2 extra damage per round, with a chance of one half | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L459) |
+| R10.11 | The silver scorpion brooch restores 1 condition point after each battle, yet does not resurrect the player | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L475) |
+| R10.12 | The game keeps track of how many monsters are fought | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L492) |
+| R10.13 | The story can have a maximum number of rounds for a fight. When the player wins later than that, the story continues at another chapter. For example, a fight of more than six rounds in chapter 10 attracts more guards | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L509) |
 
 ## 11. Shops and games
 
@@ -171,12 +177,12 @@ Where the player spends and wins gold.
 
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
-| R11.1 | A shop only offers items that the player can afford and does not have yet | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L347) |
-| R11.2 | A pawn shop only offers to buy items that the player has | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L571) |
-| R11.3 | The player can always leave a shop | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L348) |
+| R11.1 | A shop only offers items that the player can afford and does not have yet | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L369) |
+| R11.2 | A pawn shop only offers to buy items that the player has | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L593) |
+| R11.3 | The player can always leave a shop | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L370) |
 | R11.4 | Ball game: the player and the man take turns in rolling a die. Whoever first rolls a one, pays the other 5 gold pieces | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L443) |
 | R11.5 | Dice game: the player and three dwarves each roll two dice. The player wins 6 gold pieces with the highest total and loses 2 gold pieces if any dwarf has a higher total. It can be played at most four times | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L412) |
-| R11.6 | Pill game: the player dies with a chance of one in six, else gets 20 gold pieces | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L586) |
+| R11.6 | Pill game: the player dies with a chance of one in six, else gets 20 gold pieces | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L608) |
 
 ## 12. Story
 
@@ -184,16 +190,17 @@ How the story is told.
 
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
-| R12.1 | Each chapter of the story is in its own text file, in the `Files` folder | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L408) |
-| R12.2 | A chapter can be visited only once, except for a few that are allowed to be revisited | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L604) |
-| R12.3 | The story can change the skill, condition, luck, gold, provisions, items and arrows of the player | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L618) |
-| R12.4 | Each arrow that hits the player costs 3 condition points, of which 2 are restored when it is removed | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L641) |
-| R12.5 | To slay Zanbar Bone, the player needs the tattoo, lotus flower, black pearls, hag's hair and silver arrow | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L654) |
-| R12.6 | The game is won at chapter 400 | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L671) |
+| R12.1 | Each chapter of the story is in its own text file, in the `Files` folder | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L480) |
+| R12.2 | A chapter can be visited only once, except for a few that are allowed to be revisited | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L626) |
+| R12.3 | The story can change the skill, condition, luck, gold, provisions, items and arrows of the player | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L668) |
+| R12.4 | Each arrow that hits the player costs 3 condition points, of which 2 are restored when it is removed | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L691) |
+| R12.5 | To slay Zanbar Bone, the player needs the tattoo, lotus flower, black pearls, hag's hair and silver arrow | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L704) |
+| R12.6 | The game is won at chapter 400 | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L721) |
 | R12.7 | The game is lost when the player dies | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L369) |
-| R12.8 | Differences with the book are described in the manual | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L476) |
-| R12.9 | When the pirate surprises the player (chapter 152 of the book), 2 points are deducted from the attack strength of the player during each attack round, whatever sword the player has | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L542) |
-| R12.10 | The places that can be visited more than once are the fourth and fifth floor of Zanbar Bone's tower, the sewers and the pirate ship. No street can be visited twice | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L422) |
+| R12.8 | Differences with the book are described in the manual | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L547) |
+| R12.9 | When the pirate surprises the player (chapter 152 of the book), 2 points are deducted from the attack strength of the player during each attack round, whatever sword the player has | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L564) |
+| R12.10 | The places that can be visited more than once are the fourth and fifth floor of Zanbar Bone's tower, the sewers and the pirate ship. No street can be visited twice | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L494) |
+| R12.11 | Each chapter of the story can be reached | To do | [1](https://github.com/richelbilderbeek/city_of_thieves/issues/35) |
 
 ## 13. Technical
 
@@ -201,13 +208,13 @@ Requirements about the code.
 
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
-| R13.1 | The game is written in C++ | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L482) |
-| R13.2 | All code of the game is covered by tests, i.e. code coverage is 100% | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L483) |
+| R13.1 | The game is written in C++ | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L553) |
+| R13.2 | All code of the game is covered by tests, i.e. code coverage is 100% | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L554) |
 | R13.3 | Games with the same random number generator seed give the same results | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L122) |
-| R13.4 | A CI script checks that the game can be built and that its tests pass | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L484) |
-| R13.5 | CI scripts check the Markdown style, the spelling, the links and the Bash style | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L485) |
-| R13.6 | A CI script deploys the website, including the online versions of the game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L486) |
-| R13.7 | The game is developed using Test-Driven Development: write a minimal test first, commit, confirm that the code is broken, fix the code, confirm that the code works again, then commit and push | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L511) |
+| R13.4 | A CI script checks that the game can be built and that its tests pass | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L555) |
+| R13.5 | CI scripts check the Markdown style, the spelling, the links and the Bash style | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L556) |
+| R13.6 | A CI script deploys the website, including the online versions of the game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L557) |
+| R13.7 | The game is developed using Test-Driven Development: write a minimal test first, commit, confirm that the code is broken, fix the code, confirm that the code works again, then commit and push | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L582) |
 | R13.8 | All requirements that can be tested by code, are tested by code | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L187) |
 
 ## 14. Errors in the book
@@ -220,13 +227,13 @@ unless the book itself proves these wrong.
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
 | R14.1 | The bite of the serpent queen costs 4 condition and 1 skill when it comes as a surprise, before the fight. In the fight, a wound costs the usual 2 condition. The wiki calls this an error, but both are correct: an unprepared player gets more damage | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L532) |
-| R14.2 | The player starts with a shield, as written at page 15 of the book. The wiki incorrectly states that this is not the case | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L517) |
-| R14.3 | The magnificent shield increases the attack strength by 1, as written in chapter 340 of the book. The skill it adds is that of [R7.8](#7-skill-condition-and-luck) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L685) |
+| R14.2 | The player starts with a shield, as written at page 15 of the book. The wiki incorrectly states that this is not the case | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L588) |
+| R14.3 | The magnificent shield increases the attack strength by 1, as written in chapter 340 of the book. The skill it adds is that of [R7.8](#7-skill-condition-and-luck) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L735) |
 | R14.4 | The lowest possible initial luck is 7. The player starts with 10 provisions. The pre-generated characters that some editions have, which break this rule, are not used | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L185) |
-| R14.5 | The player can eat provisions without being instructed to by the story | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L698) |
-| R14.6 | The player starts with one dose of the chosen potion, not two | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L284) |
-| R14.7 | The player does not start with a lantern | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L708) |
-| R14.8 | The city Salamonis is spelled as such, where the map in one edition has 'Salamons' | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L523) |
+| R14.5 | The player can eat provisions without being instructed to by the story | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L748) |
+| R14.6 | The player starts with one dose of the chosen potion, not two | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L306) |
+| R14.7 | The player does not start with a lantern | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L758) |
+| R14.8 | The city Salamonis is spelled as such, where the map in one edition has 'Salamons' | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L594) |
 | R14.9 | The key that the innkeeper gives in the introduction is called a room key, as it is not the iron key that can be used later | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L556) |
 
 ## 15. Simulation
@@ -236,11 +243,11 @@ How the game plays by itself, for
 
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
-| R15.1 | The console version can play by itself, using choices from a file. This is described at [the page about the simulation](misc/simulation.md) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L533) |
+| R15.1 | The console version can play by itself, using choices from a file. This is described at [the page about the simulation](misc/simulation.md) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L604) |
 | R15.2 | The simulation can read the chapter files from any folder | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L175) |
 | R15.3 | The simulation plays a given number of games for each character in a file | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L134) |
 | R15.4 | The simulation makes each choice using a strategy file. If a situation is not in that file, it stops with an error: it never guesses | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L149) |
-| R15.5 | The simulation uses the same code for the rules as the normal game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L534) |
+| R15.5 | The simulation uses the same code for the rules as the normal game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L605) |
 | R15.6 | The simulation sets the seed of the random number generator per character, so that the results are reproducible | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L123) |
 | R15.7 | The simulation does not show text and does not wait | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L112) |
 | R15.8 | The simulation saves the number of games played and won per character to a file | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L135) |

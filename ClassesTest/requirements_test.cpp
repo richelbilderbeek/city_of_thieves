@@ -340,14 +340,17 @@ BOOST_AUTO_TEST_CASE(website_describes_items_and_status_effects)
   BOOST_CHECK(get_items("Armour") == armour);
 }
 
-/// Tests R3.6: Text is wrapped at 80 characters per line, or at 32 characters per line on the Nintendo
+/// Tests R3.6: Text is wrapped at 80 characters per line, or at 31 characters per line on the Nintendo
 /// DS. The online console version wraps at the width of the screen instead, if that is narrower
 BOOST_AUTO_TEST_CASE(text_is_wrapped)
 {
   BOOST_CHECK_EQUAL(GetDefaultNumberOfCharsPerLine(), 80);
   BOOST_CHECK_EQUAL(Terminal().GetNumberOfCharsPerLine(), 80);
-  const std::regex both("#ifndef ARM9\\s+return 80;\\s+#else\\s+return 32;");
+  const std::regex both("#ifndef ARM9\\s+return 80;\\s+#else\\s+return 31;");
   BOOST_CHECK(std::regex_search(Read("Classes/observer.cpp"), both));
+  BOOST_CHECK(Contains(Read("Nds/source/ndsgamedialog.h"),
+    "GetNumberOfCharsPerLine() const noexcept { return 31; }"
+  ));
   // Online, the web page wraps the text
   const std::regex online(
     "GetNumberOfCharsPerLine\\(\\) const noexcept\\s+\\{\\s+#ifdef __EMSCRIPTEN__[^#]*return 2000000000;"
@@ -402,6 +405,75 @@ BOOST_AUTO_TEST_CASE(online_console_version_is_at_itch)
   for (const std::string page: { "docs/README.md", "docs/play.md", "docs/download.md" })
   {
     BOOST_CHECK_MESSAGE(Contains(Read(page), "https://richelbilderbeek.itch.io/city-of-thieves"), page);
+  }
+}
+
+/// Tests R3.13: Each version of the game at itch.io has a devlog, both there and on this website
+BOOST_AUTO_TEST_CASE(devlogs_are_on_the_website)
+{
+  const std::string index{Read("docs/devlogs/README.md")};
+  const std::string navigation{Read("zensical.toml")};
+  BOOST_CHECK(Contains(index, "https://richelbilderbeek.itch.io/city-of-thieves/devlog"));
+  int n_devlogs{0};
+  for (const auto& file: std::filesystem::directory_iterator("docs/devlogs"))
+  {
+    const std::string filename{file.path().filename().string()};
+    if (file.path().extension() != ".md" || filename == "README.md") { continue; }
+    ++n_devlogs;
+    BOOST_CHECK_MESSAGE(Contains(navigation, "\"devlogs/" + filename + "\""), filename);
+    // The index shows the date and version of each devlog
+    const std::string devlog{Read(file.path().string())};
+    const auto dates = FindAll(devlog, "\n- Date: ([0-9-]{10})\n");
+    const auto versions = FindAll(devlog, "\n- Version: `([0-9a-f]{7})`\n");
+    BOOST_REQUIRE_MESSAGE(dates.size() == 1 && versions.size() == 1, filename);
+    const std::regex row(
+      "\\| " + dates[0] + " \\| \\[[^\n]*\\]\\(" + filename + "\\) \\| `" + versions[0] + "` \\|"
+    );
+    BOOST_CHECK_MESSAGE(std::regex_search(index, row), filename);
+  }
+  BOOST_CHECK(n_devlogs >= 3);
+}
+
+/// Tests R3.14: The website, the online console version and the page at itch.io have the same theme:
+/// green text on a black screen
+BOOST_AUTO_TEST_CASE(website_and_online_console_version_have_the_same_theme)
+{
+  // The theme of the page at itch.io can only be set by hand
+  const std::string website{Read("docs/stylesheets/text_adventure.css")};
+  const std::string game{Read("Web/game.html")};
+  for (const std::string color: {
+    "--phosphor_green: #33ff33;", "--dim_green: #1fa31f;", "--dark_green: #0b3d0b;",
+    "--bone: #e8dcc0;", "--terminal_black: #000000;" }
+  )
+  {
+    BOOST_CHECK_MESSAGE(Contains(website, color), color);
+    BOOST_CHECK_MESSAGE(Contains(game, color), color);
+  }
+}
+
+/// Tests R4.5: Each new game has different dice rolls, except in debug versions
+BOOST_AUTO_TEST_CASE(each_new_game_has_different_dice_rolls)
+{
+  const std::regex seeds(
+    "#ifndef NDEBUG[^#]*#else[^#]*std::random_device rd;"
+    "[^#]*character_seed\\{static_cast<int>\\(rd\\(\\)\\)\\};"
+    "[^#]*game_seed\\{static_cast<int>\\(rd\\(\\)\\)\\};[^#]*#endif"
+  );
+  BOOST_CHECK(std::regex_search(Read("Classes/menudialog.cpp"), seeds));
+}
+
+/// Tests R8.7: The manual uses the same names for the potions as the game
+BOOST_AUTO_TEST_CASE(manual_uses_the_names_of_the_potions)
+{
+  const std::string manual{GetFile("Manual")};
+  const std::string story{manual.substr(0, manual.find("DIFFERENCES WITH THE ORIGINAL BOOK"))};
+  for (const std::string name: { "dexterity potion", "stamina potion", "luck potion" })
+  {
+    BOOST_CHECK_MESSAGE(Contains(story, name), name);
+  }
+  for (const std::string name: { "potion of skill", "potion of strength", "potion of fortune" })
+  {
+    BOOST_CHECK_MESSAGE(!Contains(story, name), name);
   }
 }
 
@@ -465,10 +537,9 @@ BOOST_AUTO_TEST_CASE(some_places_can_be_visited_more_than_once)
     // Fourth floor, fifth floor and roof of the tower. The roof is only visited once
     { 65, 94, 96, 106, 122, 158, 163, 185, 193, 197, 207, 214, 231, 234, 286, 297, 301, 314, 319, 352,
       361, 379, 425 },
-    // The player stays at the same place: scorpions, goblets and the fight with the spirit stalker
+    // The player stays at the same place: scorpions and goblets
     { 13, 273 },
-    { 43, 175, 204, 209, 373 },
-    { 305, 382 }
+    { 43, 175, 204, 209, 373 }
   };
   BOOST_CHECK(groups == expected);
 }
