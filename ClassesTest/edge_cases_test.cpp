@@ -132,13 +132,13 @@ BOOST_AUTO_TEST_CASE(character_shows_inventory_with_all_shields_and_swords)
   c.RemoveItem(Item::carralifs_sword);
   BOOST_CHECK(c.ShowInventory().find(ordinary_sword + ": +1 (equipped)") != std::string::npos);
   c.AddItem(Item::magnificent_shield);
-  BOOST_CHECK(c.ShowInventory().find(magnificent + ": +2 (equipped)") != std::string::npos);
+  BOOST_CHECK(c.ShowInventory().find(magnificent + ": +1 (equipped)") != std::string::npos);
   c.AddItem(Item::shield_with_unicorn_crest);
   BOOST_CHECK(c.ShowInventory().find(unicorn_crest + ": +3 (equipped)") != std::string::npos);
   c.AddItem(Item::shield_with_tower_crest);
   BOOST_CHECK(c.ShowInventory().find(tower_crest + ": +0 (equipped, cursed)") != std::string::npos);
   BOOST_CHECK(c.ShowInventory().find(unicorn_crest + ": +3\n") != std::string::npos);
-  BOOST_CHECK(c.ShowInventory().find(magnificent + ": +2\n") != std::string::npos);
+  BOOST_CHECK(c.ShowInventory().find(magnificent + ": +1\n") != std::string::npos);
 }
 
 BOOST_AUTO_TEST_CASE(play_ball_without_enough_gold)
@@ -552,6 +552,22 @@ BOOST_AUTO_TEST_CASE(innkeeper_gives_a_room_key)
   const std::string introduction{GetFile("Introduction")};
   BOOST_CHECK(introduction.find("He hands you a room key") != std::string::npos);
   BOOST_CHECK(introduction.find("iron key") == std::string::npos);
+}
+
+/// R14.3: The magnificent shield increases the attack strength by 1.
+/// It adds 1 skill, just like the initial shield that it replaces
+BOOST_AUTO_TEST_CASE(magnificent_shield_adds_attack_strength)
+{
+  ScriptedObserver observer({});
+  const Character before(7, 20, 12, Item::luck_potion);
+  Character after(before);
+  after.SetObserver(&observer);
+  after.AddItem(Item::magnificent_shield);
+  BOOST_CHECK_EQUAL(after.GetSkill(), before.GetSkill());
+  Dice::Get()->SetSeed(42);
+  const int attack_strength_before{before.CalcAttackStrength()};
+  Dice::Get()->SetSeed(42);
+  BOOST_CHECK_EQUAL(after.CalcAttackStrength(), attack_strength_before + 1);
 }
 
 #pragma GCC diagnostic pop
