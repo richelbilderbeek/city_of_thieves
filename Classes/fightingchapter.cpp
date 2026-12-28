@@ -117,7 +117,7 @@ void FightingChapter::DoFightTwoMonsters(std::vector<Monster> monsters,Character
         if (selected_option.GetConsequence().GetType() == ConsequenceType::yes)
         {
           const bool has_luck{character.TestLuck()};
-          damage += (has_luck ? 1 : -1);
+          damage += (has_luck ? 2 : -1);
         }
         monsters[0].ChangeCondition(-damage);
         m_chapter.ShowText(
@@ -269,7 +269,7 @@ void FightingChapter::DoFight(Monster monster,Character& character) const
             if (selected_option.GetConsequence().GetType() == ConsequenceType::yes)
             {
               const bool has_luck{character.TestLuck()};
-              damage += has_luck ? 1 : -1;
+              damage += has_luck ? 2 : -1;
             }
          }
       }

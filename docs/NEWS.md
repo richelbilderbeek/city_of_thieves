@@ -4,6 +4,8 @@
 
 - Fix: when fighting two monsters at once, being lucky does more damage
   to the first monster, instead of less
+- Fix [#25](https://github.com/richelbilderbeek/city_of_thieves/issues/25):
+  a lucky hit does 2 extra points of damage, instead of 1
 - Fix: the penalty for being unlucky when testing luck is applied
 - Fix: the first characters differ each time the game is started
 - Fix: the initial condition is 12 plus the sum of two dice rolls,
