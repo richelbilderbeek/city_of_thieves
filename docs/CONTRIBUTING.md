@@ -29,5 +29,9 @@ will likely be accepted.
 We welcome any contribution that:
 
 - improves the experience of our learners
+- is developed using test-driven development: write a minimal test first,
+  commit, confirm that the code is broken, fix the code,
+  confirm that the code works again, then commit and push
+- fulfills [the requirements](requirements.md)
 - follow all standards set by the continuous integration tools
   (e.g. use 4 spaces for indentation)

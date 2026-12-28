@@ -57,6 +57,9 @@ Character CreateRichCharacter(const bool auto_attack = true)
 
 } //~namespace
 
+/// Tests R5.1: The player chooses by the number of an option, where the first option is number zero
+/// Tests R5.2: Input that is not a number, or not the number of an option, is rejected with a message,
+/// after which the player can try again
 BOOST_AUTO_TEST_CASE(terminal_reads_a_valid_option_from_the_console)
 {
   const RedirectedConsole console("not a number\n7\n1\n");
@@ -68,8 +71,10 @@ BOOST_AUTO_TEST_CASE(terminal_reads_a_valid_option_from_the_console)
   const std::string text{console.m_out.str()};
   BOOST_CHECK(text.find("Please enter an integer") != std::string::npos);
   BOOST_CHECK(text.find("Please enter a valid input: 0, 1") != std::string::npos);
+  BOOST_CHECK(text.find("[0] " + CreateYesNoOptions()[0].GetText()) != std::string::npos);
 }
 
+/// Tests R5.3: If there is only one option, it is chosen automatically
 BOOST_AUTO_TEST_CASE(terminal_picks_the_only_option)
 {
   Terminal t;
@@ -120,6 +125,7 @@ BOOST_AUTO_TEST_CASE(character_drinks_stamina_potion)
   BOOST_CHECK(!c.HasPotion());
 }
 
+/// Tests R9.3: The inventory shows which equipment is used and its effect on skill
 BOOST_AUTO_TEST_CASE(character_shows_inventory_with_all_shields_and_swords)
 {
   Terminal t;
@@ -260,7 +266,7 @@ BOOST_AUTO_TEST_CASE(first_of_two_monsters_hurts_in_auto_combat)
   BOOST_CHECK(has_been_hit);
 }
 
-/// R7.4: the player is lucky if the sum of the dice
+/// Tests R7.4: the player is lucky if the sum of the dice
 /// is equal to or less than the luck score
 BOOST_AUTO_TEST_CASE(dice_equal_to_luck_is_lucky)
 {
@@ -281,7 +287,7 @@ BOOST_AUTO_TEST_CASE(dice_equal_to_luck_is_lucky)
   }
 }
 
-/// R12.3: the story can change the condition of the player,
+/// Helps to test R12.3: the story can change the condition of the player,
 /// also when being unlucky
 BOOST_AUTO_TEST_CASE(being_unlucky_has_a_penalty)
 {
@@ -302,7 +308,7 @@ BOOST_AUTO_TEST_CASE(being_unlucky_has_a_penalty)
   BOOST_CHECK_EQUAL(GetCurrentChapter(lucky), 74);
 }
 
-/// R10.5: Using luck after wounding a monster:
+/// Tests R10.5: Using luck after wounding a monster:
 /// with luck the monster loses 2 extra condition points, without luck 1 less.
 /// Here tested for the first of two monsters
 BOOST_AUTO_TEST_CASE(luck_helps_against_the_first_of_two_monsters)
@@ -330,7 +336,7 @@ BOOST_AUTO_TEST_CASE(luck_helps_against_the_first_of_two_monsters)
   }
 }
 
-/// R10.6: using luck after being wounded reduces the damage
+/// Tests R10.6: using luck after being wounded reduces the damage
 /// with luck and increases the damage without luck
 BOOST_AUTO_TEST_CASE(luck_helps_when_being_wounded)
 {
@@ -360,7 +366,7 @@ BOOST_AUTO_TEST_CASE(luck_helps_when_being_wounded)
   }
 }
 
-/// R12.7: The game is lost when the player dies,
+/// Tests R12.7: The game is lost when the player dies,
 /// also when dying from a penalty in the story
 BOOST_AUTO_TEST_CASE(a_penalty_can_kill)
 {
@@ -375,7 +381,7 @@ BOOST_AUTO_TEST_CASE(a_penalty_can_kill)
   BOOST_CHECK(observer.m_text.find("GAME OVER") != std::string::npos);
 }
 
-/// R10.5: Using luck after wounding a monster:
+/// Helps to test R10.5: Using luck after wounding a monster:
 /// with luck the monster loses 2 extra condition points, without luck 1 less.
 /// Here tested for a single monster
 BOOST_AUTO_TEST_CASE(luck_helps_against_a_single_monster)
@@ -403,7 +409,7 @@ BOOST_AUTO_TEST_CASE(luck_helps_against_a_single_monster)
   }
 }
 
-/// R11.5: Dice game: the player and three dwarves each roll two dice
+/// Tests R11.5: Dice game: the player and three dwarves each roll two dice
 BOOST_AUTO_TEST_CASE(dice_game_uses_two_dice_each)
 {
   const Chapter chapter(206);
@@ -434,7 +440,7 @@ BOOST_AUTO_TEST_CASE(dice_game_uses_two_dice_each)
   }
 }
 
-/// R11.4: Ball game: the player and the man take turns in rolling a die.
+/// Tests R11.4: Ball game: the player and the man take turns in rolling a die.
 /// Whoever first rolls a one, pays the other 5 gold pieces
 BOOST_AUTO_TEST_CASE(ball_game_changes_gold_by_five)
 {
@@ -459,7 +465,7 @@ BOOST_AUTO_TEST_CASE(ball_game_changes_gold_by_five)
   BOOST_CHECK(has_lost);
 }
 
-/// R13.2: All code of the game is covered by tests, i.e. code coverage is 100%.
+/// Helps to test R13.2: All code of the game is covered by tests, i.e. code coverage is 100%.
 /// The pictures of Zanbar Bone are not used by the console version
 BOOST_AUTO_TEST_CASE(pictures_of_zanbar_bone_are_present)
 {
@@ -469,7 +475,7 @@ BOOST_AUTO_TEST_CASE(pictures_of_zanbar_bone_are_present)
   }
 }
 
-/// R7.3: Only the best shield and the best sword count, unless a shield is
+/// Tests R7.3: Only the best shield and the best sword count, unless a shield is
 /// cursed: then the cursed shield is used, which adds no skill
 BOOST_AUTO_TEST_CASE(cursed_shield_adds_no_skill)
 {
@@ -486,7 +492,7 @@ BOOST_AUTO_TEST_CASE(cursed_shield_adds_no_skill)
   BOOST_CHECK_EQUAL(c.GetSkill(), skill_with_cursed_shield);
 }
 
-/// R7.6: To test your skill, two dice are rolled. The test succeeds
+/// Tests R7.6: To test your skill, two dice are rolled. The test succeeds
 /// if the sum is equal to or less than the skill score
 BOOST_AUTO_TEST_CASE(dice_equal_to_skill_is_a_success)
 {
@@ -509,7 +515,7 @@ BOOST_AUTO_TEST_CASE(dice_equal_to_skill_is_a_success)
   }
 }
 
-/// R6.8: The player starts with a shield, Carralif's sword, 30 gold pieces
+/// Tests R6.8: The player starts with a shield, Carralif's sword, 30 gold pieces
 /// and 10 provisions. The sword is a gift from Carralif, the shield is not
 BOOST_AUTO_TEST_CASE(initial_equipment)
 {
@@ -523,7 +529,7 @@ BOOST_AUTO_TEST_CASE(initial_equipment)
   BOOST_CHECK(c.ShowInventory().find("Carralif's shield") == std::string::npos);
 }
 
-/// R14.1: The bite of the serpent queen costs 4 condition and 1 skill when it
+/// Tests R14.1: The bite of the serpent queen costs 4 condition and 1 skill when it
 /// comes as a surprise. In the fight, a wound costs the usual 2 condition
 BOOST_AUTO_TEST_CASE(serpent_queen_does_more_damage_by_surprise)
 {
@@ -547,7 +553,7 @@ BOOST_AUTO_TEST_CASE(serpent_queen_does_more_damage_by_surprise)
   }
 }
 
-/// R14.9: The key that the innkeeper gives in the introduction is called
+/// Tests R14.9: The key that the innkeeper gives in the introduction is called
 /// a room key, as it is not the iron key that can be used later
 BOOST_AUTO_TEST_CASE(innkeeper_gives_a_room_key)
 {
@@ -556,9 +562,9 @@ BOOST_AUTO_TEST_CASE(innkeeper_gives_a_room_key)
   BOOST_CHECK(introduction.find("iron key") == std::string::npos);
 }
 
-/// R7.8: The shields add this much skill: the cursed shield 0, the initial
+/// Tests R7.8: The shields add this much skill: the cursed shield 0, the initial
 /// shield 1, the magnificent shield 2 and the unicorn shield 3.
-/// R7.9: The magnificent shield and the unicorn shield also add 1 to the
+/// Tests R7.9: The magnificent shield and the unicorn shield also add 1 to the
 /// attack strength
 BOOST_AUTO_TEST_CASE(shields_add_skill_and_attack_strength)
 {
@@ -587,7 +593,7 @@ BOOST_AUTO_TEST_CASE(shields_add_skill_and_attack_strength)
   check(Item::shield_with_unicorn_crest, 3, 1);
 }
 
-/// R10.4: After each wound, the player can use luck, unless auto combat is used.
+/// Tests R10.4: After each wound, the player can use luck, unless auto combat is used.
 /// Here tested for two monsters at the same time
 BOOST_AUTO_TEST_CASE(auto_combat_does_not_ask_to_use_luck)
 {
@@ -606,7 +612,7 @@ BOOST_AUTO_TEST_CASE(auto_combat_does_not_ask_to_use_luck)
   }
 }
 
-/// R8.6: The player can eat and drink at any time, except in a battle.
+/// Tests R8.6: The player can eat and drink at any time, except in a battle.
 /// Here tested for a chapter in which only one option can be chosen
 BOOST_AUTO_TEST_CASE(can_eat_and_drink_when_there_is_one_option)
 {
@@ -627,7 +633,7 @@ BOOST_AUTO_TEST_CASE(can_eat_and_drink_when_there_is_one_option)
   BOOST_CHECK_EQUAL(GetCurrentChapter(c), 408);
 }
 
-/// R9.7: When the player loses a random item, any item can be lost,
+/// Tests R9.7: When the player loses a random item, any item can be lost,
 /// including the sword
 BOOST_AUTO_TEST_CASE(losing_two_random_items_uses_the_dice)
 {
@@ -657,7 +663,7 @@ BOOST_AUTO_TEST_CASE(losing_two_random_items_uses_the_dice)
   BOOST_CHECK_EQUAL(lost_items.size(), 3);
 }
 
-/// R4.4: The about text shows the version, the author and the original author
+/// Tests R4.4: The about text shows the version, the author and the original author
 BOOST_AUTO_TEST_CASE(about_shows_the_newest_version)
 {
   const std::string about{GetFile("About")};
@@ -673,7 +679,7 @@ BOOST_AUTO_TEST_CASE(about_shows_the_newest_version)
   BOOST_CHECK(about.find("version " + version + "\n") != std::string::npos);
 }
 
-/// R8.6: The player can eat and drink at any time, except in a battle:
+/// Helps to test R8.6: The player can eat and drink at any time, except in a battle:
 /// at the start of each chapter, also when it has no options
 BOOST_AUTO_TEST_CASE(can_eat_and_drink_at_the_start_of_each_chapter)
 {
@@ -694,7 +700,7 @@ BOOST_AUTO_TEST_CASE(can_eat_and_drink_at_the_start_of_each_chapter)
   }
 }
 
-/// R8.6: The player can eat and drink at any time, except in a battle.
+/// Helps to test R8.6: The player can eat and drink at any time, except in a battle.
 /// The player is not asked to do so when this has no use
 BOOST_AUTO_TEST_CASE(no_rest_when_it_has_no_use)
 {
@@ -733,7 +739,7 @@ BOOST_AUTO_TEST_CASE(no_rest_when_it_has_no_use)
   BOOST_CHECK(Character(7, 20, 12, Item::luck_potion).CanUsePotion());
 }
 
-/// R10.7: The player is not asked to use luck when it cannot change the outcome
+/// Tests R10.7: The player is not asked to use luck when it cannot change the outcome
 /// of the battle. With 3 condition, luck saves the player from a wound of 4
 BOOST_AUTO_TEST_CASE(can_use_luck_when_it_saves_the_player)
 {
@@ -756,7 +762,7 @@ BOOST_AUTO_TEST_CASE(can_use_luck_when_it_saves_the_player)
   }
 }
 
-/// R10.8: The player can only escape when the story allows it.
+/// Tests R10.8: The player can only escape when the story allows it.
 /// Escaping costs 2 condition points. The player can use luck on this wound:
 /// with luck it costs 1 point less, without luck 1 more
 BOOST_AUTO_TEST_CASE(can_use_luck_when_escaping)
@@ -792,7 +798,7 @@ BOOST_AUTO_TEST_CASE(can_use_luck_when_escaping)
   }
 }
 
-/// R9.6: Gold and provisions never become negative
+/// Tests R9.6: Gold and provisions never become negative
 BOOST_AUTO_TEST_CASE(gold_never_becomes_negative)
 {
   Character c(7, 20, 12, Item::luck_potion);

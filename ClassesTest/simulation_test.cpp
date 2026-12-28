@@ -85,7 +85,7 @@ int CountWins(
 
 } //~namespace
 
-/// R15.9: The fraction of games won in the example games matches
+/// Tests R15.9: The fraction of games won in the example games matches
 /// the chance to win that is calculated for the article
 BOOST_AUTO_TEST_CASE(simulation_matches_calculation_in_example_games)
 {
@@ -108,7 +108,7 @@ BOOST_AUTO_TEST_CASE(simulation_matches_calculation_in_example_games)
   }
 }
 
-/// R15.7: No text is shown
+/// Tests R15.7: No text is shown
 BOOST_AUTO_TEST_CASE(simulation_does_not_show_text)
 {
   const Strategy strategy;
@@ -118,7 +118,8 @@ BOOST_AUTO_TEST_CASE(simulation_does_not_show_text)
   BOOST_CHECK_EQUAL(observer.GetNumberOfCharsPerLine(), 80);
 }
 
-/// R15.6: The seed of the random number generator is set per character,
+/// Tests R13.3: Games with the same random number generator seed give the same results
+/// Tests R15.6: The seed of the random number generator is set per character,
 /// so that the results are reproducible
 BOOST_AUTO_TEST_CASE(simulation_is_reproducible)
 {
@@ -129,8 +130,8 @@ BOOST_AUTO_TEST_CASE(simulation_is_reproducible)
   BOOST_CHECK(CountWins(folder, strategy, 1000, 2) != n_wins);
 }
 
-/// R15.3 and R15.8: A given number of games is played for each character in a
-/// file. The number of games played and won is saved to a file
+/// Tests R15.3: The simulation plays a given number of games for each character in a file
+/// Tests R15.8: The simulation saves the number of games played and won per character to a file
 BOOST_AUTO_TEST_CASE(simulate_saves_results)
 {
   const TempFiles files;
@@ -144,7 +145,7 @@ BOOST_AUTO_TEST_CASE(simulate_saves_results)
   );
 }
 
-/// R15.4: Each choice is made using a strategy file. If a situation is not in that
+/// Tests R15.4: Each choice is made using a strategy file. If a situation is not in that
 /// file, the simulation stops with an error. It never guesses
 BOOST_AUTO_TEST_CASE(simulation_never_guesses)
 {
@@ -170,7 +171,7 @@ BOOST_AUTO_TEST_CASE(simulation_never_guesses)
   }
 }
 
-/// R15.2: The chapter files can be in any folder.
+/// Tests R15.2: The chapter files can be in any folder.
 /// This game has all kinds of choices
 BOOST_AUTO_TEST_CASE(simulation_can_make_all_choices)
 {
@@ -201,14 +202,14 @@ BOOST_AUTO_TEST_CASE(simulation_can_make_all_choices)
   BOOST_CHECK_EQUAL(play("yes"), 0);
 }
 
-/// R15.10: The actual game cannot be simulated, until the article is written
+/// Tests R15.10: The actual game cannot be simulated, until the article is written
 BOOST_AUTO_TEST_CASE(actual_game_cannot_be_simulated)
 {
   const std::string error{GetError([]() { Simulation("Files", Strategy()); })};
   BOOST_CHECK(Contains(error, "the actual game cannot be simulated yet"));
 }
 
-/// R15.11: If a chapter uses a feature that cannot be simulated yet,
+/// Tests R15.11: If a chapter uses a feature that cannot be simulated yet,
 /// the simulation stops with an error
 BOOST_AUTO_TEST_CASE(unsupported_features_give_an_error)
 {
@@ -229,7 +230,7 @@ BOOST_AUTO_TEST_CASE(unsupported_features_give_an_error)
   }
 }
 
-/// R15.12: If a file or argument is incorrect, the simulation stops with an error
+/// Tests R15.12: If a file or argument is incorrect, the simulation stops with an error
 BOOST_AUTO_TEST_CASE(incorrect_files_and_arguments_give_an_error)
 {
   const TempFiles files;

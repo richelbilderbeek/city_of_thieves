@@ -11,7 +11,9 @@ SOURCES += \
   $$PWD/helper_test.cpp \
   $$PWD/menudialog_play_test.cpp \
   $$PWD/menudialog_test.cpp \
+  $$PWD/requirements_test.cpp \
   $$PWD/routes_test.cpp \
+  $$PWD/rules_test.cpp \
   $$PWD/simulation_test.cpp \
   $$PWD/terminal_test.cpp \
   $$PWD/walkthrough_test.cpp

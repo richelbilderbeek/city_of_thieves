@@ -1,0 +1,404 @@
+#include <algorithm>
+#include <filesystem>
+#include <fstream>
+#include <map>
+#include <regex>
+#include <set>
+#include <sstream>
+#include <string>
+#include <vector>
+
+#include "getfile.h"
+#include "observer.h"
+
+// Boost.Test does not play well with -Weffc++
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Weffc++"
+#include <boost/test/unit_test.hpp>
+
+// Tests the requirements about the requirements and about the files of the repository.
+// Must be run from the root folder
+
+namespace {
+
+const std::string repository{"https://github.com/richelbilderbeek/city_of_thieves/"};
+
+struct Requirement
+{
+  std::string number;
+  std::string text;
+  std::string status;
+  std::string proof;
+};
+
+std::string Read(const std::string& filename)
+{
+  std::ifstream file(filename);
+  BOOST_REQUIRE_MESSAGE(file.is_open(), "Cannot read " + filename);
+  std::stringstream s;
+  s << file.rdbuf();
+  return s.str();
+}
+
+std::vector<std::string> ReadLines(const std::string& filename)
+{
+  std::stringstream s(Read(filename));
+  std::vector<std::string> lines;
+  std::string line;
+  while (std::getline(s, line)) { lines.push_back(line); }
+  return lines;
+}
+
+bool Contains(const std::string& text, const std::string& what)
+{
+  return text.find(what) != std::string::npos;
+}
+
+bool StartsWith(const std::string& text, const std::string& what)
+{
+  return text.compare(0, what.size(), what) == 0;
+}
+
+/// Get all matches of the first group of a regular expression
+std::vector<std::string> FindAll(const std::string& text, const std::string& regex)
+{
+  const std::regex r(regex);
+  std::vector<std::string> v;
+  for (auto i = std::sregex_iterator(std::begin(text), std::end(text), r);
+    i != std::sregex_iterator(); ++i) { v.push_back((*i)[1]); }
+  return v;
+}
+
+std::vector<Requirement> ReadRequirements()
+{
+  const std::regex row(R"(\| (R[0-9.]+) \| (.*) \| (.*) \| (.*) \|)");
+  std::vector<Requirement> requirements;
+  for (const auto& line: ReadLines("docs/requirements.md"))
+  {
+    std::smatch m;
+    if (std::regex_match(line, m, row)) { requirements.push_back( { m[1], m[2], m[3], m[4] } ); }
+    else { BOOST_CHECK_MESSAGE(!StartsWith(line, "| R"), "Incorrect row: " + line); }
+  }
+  BOOST_REQUIRE(requirements.size() > 100);
+  return requirements;
+}
+
+/// The numbers of all requirements that are tested
+std::multiset<std::string> FindTestedRequirements()
+{
+  std::multiset<std::string> numbers;
+  for (const auto& file: std::filesystem::directory_iterator("ClassesTest"))
+  {
+    if (file.path().extension() != ".cpp") { continue; }
+    for (const auto& line: ReadLines(file.path().string()))
+    {
+      if (!StartsWith(line, "/// Tests R")) { continue; }
+      numbers.insert(line.substr(10, line.find(':') - 10));
+    }
+  }
+  return numbers;
+}
+
+} //~namespace
+
+/// Tests R1.1: All requirements are kept in `docs/requirements.md`, in a table for each section
+/// Tests R1.1.1: A table of requirements has the columns 'ID' (such as `R1.1`), 'Requirement' (its
+/// text), 'Status' and 'Proof'
+/// Tests R1.3: The section headings are numbered successively, starting at 1, such as
+/// '1. Requirements'. The requirements of a section start with the number of their section
+BOOST_AUTO_TEST_CASE(sections_and_requirements_are_numbered)
+{
+  int n_sections{0};
+  int n_tables{0};
+  std::vector<int> previous;
+  for (const auto& line: ReadLines("docs/requirements.md"))
+  {
+    if (StartsWith(line, "## "))
+    {
+      ++n_sections;
+      BOOST_CHECK_MESSAGE(StartsWith(line, "## " + std::to_string(n_sections) + ". "), line);
+      previous = { n_sections, 0 };
+    }
+    if (StartsWith(line, "| ID "))
+    {
+      ++n_tables;
+      BOOST_CHECK_EQUAL(line, "| ID | Requirement | Status | Proof |");
+    }
+    if (!StartsWith(line, "| R")) { continue; }
+    std::vector<int> number;
+    for (const auto& s: FindAll(line.substr(0, line.find(" | ")), "([0-9]+)"))
+    {
+      number.push_back(std::stoi(s));
+    }
+    // The next requirement or the next part of a requirement
+    std::vector<int> next_requirement{ previous[0], previous[1] + 1 };
+    std::vector<int> next_part(previous);
+    if (next_part.size() == 2) { next_part.push_back(0); }
+    ++next_part.back();
+    BOOST_CHECK_MESSAGE(number == next_requirement || number == next_part, line);
+    previous = number;
+  }
+  BOOST_CHECK(n_sections > 10);
+  BOOST_CHECK_EQUAL(n_tables, n_sections);
+}
+
+/// Tests R1.1.2: The status of a requirement is 'Done' or 'To do'
+/// Tests R1.1.3: The 'Proof' column links to one or more pieces of proof that the requirement is
+/// done: a test in the code, a screenshot or a GitHub issue that has been closed with success
+/// Tests R1.1.4: The pieces of proof are numbered, e.g. '1, 2, 3'
+/// Tests R1.1.5: The proof for a requirement with the 'To do' status always links to a GitHub issue
+BOOST_AUTO_TEST_CASE(each_requirement_has_a_status_and_proof)
+{
+  const std::string code{repository + "blob/main/"};
+  const std::string issues{repository + "issues/"};
+  for (const auto& r: ReadRequirements())
+  {
+    BOOST_CHECK_MESSAGE(r.status == "Done" || r.status == "To do", r.number + ": " + r.status);
+    const auto links = FindAll(r.proof, R"(\[[0-9]+\]\(([^)]*)\))");
+    BOOST_REQUIRE_MESSAGE(!links.empty(), r.number + " has no proof");
+    std::string expected_proof;
+    for (std::size_t i = 0; i != links.size(); ++i)
+    {
+      expected_proof += (i == 0 ? "[" : ", [") + std::to_string(i + 1) + "](" + links[i] + ")";
+    }
+    BOOST_CHECK_EQUAL(r.proof, expected_proof);
+    if (r.status == "To do")
+    {
+      BOOST_CHECK_MESSAGE(StartsWith(links[0], issues), r.number);
+      continue;
+    }
+    // The first proof is the test, the others can also be a screenshot or an issue
+    BOOST_REQUIRE_MESSAGE(StartsWith(links[0], code), r.number);
+    const auto i = links[0].find("#L");
+    const auto lines = ReadLines(links[0].substr(code.size(), i - code.size()));
+    const auto line = static_cast<std::size_t>(std::stoi(links[0].substr(i + 2)));
+    BOOST_CHECK_MESSAGE(
+      line <= lines.size() && StartsWith(lines[line - 1], "/// Tests " + r.number + ": "),
+      r.number + " does not link to its test: run scripts/update_requirement_proof.py"
+    );
+  }
+}
+
+/// Tests R1.2: Each requirement has a number, `Ra.b`, where `a` is its section and `b` its place in
+/// the section (and `Ra.b.c` for a part of a requirement)
+/// Tests R1.2.1: Each requirement that is done is tested by one minimal test, of which the
+/// documentation says which requirement it tests, such as `/// Tests R1.2: ...`
+/// Tests R13.8: All requirements that can be tested by code, are tested by code
+BOOST_AUTO_TEST_CASE(each_requirement_is_tested_once)
+{
+  const std::regex format("R[0-9]+(\\.[0-9]+){1,2}");
+  auto tested = FindTestedRequirements();
+  std::set<std::string> numbers;
+  for (const auto& r: ReadRequirements())
+  {
+    BOOST_CHECK_MESSAGE(std::regex_match(r.number, format), r.number);
+    BOOST_CHECK_MESSAGE(numbers.insert(r.number).second, r.number + " is not unique");
+    if (r.status == "Done")
+    {
+      BOOST_CHECK_MESSAGE(
+        tested.count(r.number) == 1,
+        r.number + " is tested " + std::to_string(tested.count(r.number)) + " times"
+      );
+    }
+  }
+  for (const auto& number: tested)
+  {
+    BOOST_CHECK_MESSAGE(numbers.count(number) == 1, number + " is tested, but does not exist");
+  }
+}
+
+/// Tests R1.4: When a requirement mentions another section, such as the battles, it links to that
+/// section
+BOOST_AUTO_TEST_CASE(links_to_sections_are_correct)
+{
+  std::set<std::string> sections;
+  for (const auto& line: ReadLines("docs/requirements.md"))
+  {
+    if (!StartsWith(line, "## ")) { continue; }
+    std::string section;
+    for (const char c: line.substr(3))
+    {
+      if (c == ' ') { section += '-'; }
+      else if (std::isalnum(c)) { section += static_cast<char>(std::tolower(c)); }
+    }
+    sections.insert(section);
+  }
+  for (const auto& r: ReadRequirements())
+  {
+    for (const auto& section: FindAll(r.text, R"(\(#([^)]*)\))"))
+    {
+      BOOST_CHECK_MESSAGE(sections.count(section) == 1, r.number + " links to " + section);
+    }
+    // Another requirement is mentioned with a link, except in the section on requirements
+    if (StartsWith(r.number, "R1.")) { continue; }
+    for (const auto& number: FindAll(r.text, "(.R[0-9]+\\.[0-9]+)"))
+    {
+      BOOST_CHECK_MESSAGE(number[0] == '[', r.number + " mentions " + number);
+    }
+  }
+}
+
+/// Tests R2.1: The game is a text adventure game after the gamebook City of Thieves by Ian Livingstone
+/// Tests R2.2: The game uses the original text of the book, with permission
+BOOST_AUTO_TEST_CASE(about_mentions_the_book)
+{
+  const std::string about{GetFile("About")};
+  BOOST_CHECK(Contains(about, "gamebook 'City Of Thieves' by Ian Livingstone"));
+  BOOST_CHECK(Contains(about, "The original text is by Ian Livingstone"));
+  BOOST_CHECK(Contains(about, "for cordially allowing us to use the text of the book"));
+}
+
+/// Tests R2.5: The website helps users install, play and understand the game
+BOOST_AUTO_TEST_CASE(website_helps_users)
+{
+  const std::string navigation{Read("zensical.toml")};
+  for (const std::string page: { "download.md", "play.md", "faq.md", "misc/items.md" })
+  {
+    BOOST_CHECK(!Read("docs/" + page).empty());
+    BOOST_CHECK(Contains(navigation, page));
+  }
+}
+
+/// Tests R3.1: There is a console version
+/// Tests R3.2: There is a desktop version, which starts at full screen
+/// Tests R3.3: There is a Nintendo DS version
+/// Tests R3.4: There is an online version, which is the console version playable in a browser, without
+/// installing anything
+/// Tests R3.5: All versions use the same game code and the same story
+BOOST_AUTO_TEST_CASE(there_are_four_versions)
+{
+  BOOST_CHECK(Contains(Read("Desktop/qtmain.cpp"), "Qt::WindowFullScreen"));
+  BOOST_CHECK(Contains(Read("docs/play.md"), "src=\"play/game.html\""));
+  BOOST_CHECK(Contains(Read("Web/main.cpp"), "Terminal dialog;"));
+  for (const std::string file: { "Console/main.cpp", "Web/main.cpp" })
+  {
+    BOOST_CHECK(Contains(Read(file), "#include \"menudialog.h\""));
+  }
+  for (const std::string file: { "QtClasses/qtgamedialog.cpp", "Nds/source/ndsgamedialog.cpp" })
+  {
+    BOOST_CHECK(Contains(Read(file), "\"menudialog.h\"") || Contains(Read(file), "\"game.h\""));
+  }
+  for (const std::string file: { "Console/CityOfThievesConsole.pro", "Desktop/CityOfThievesDesktop.pro" })
+  {
+    BOOST_CHECK(Contains(Read(file), "include(../Classes/CityOfThievesConsole.pri)"));
+    BOOST_CHECK(Contains(Read(file), "include(../Files/Files.pri)"));
+  }
+  const std::string build_web{Read("scripts/build_web.sh")};
+  BOOST_CHECK(Contains(build_web, "Classes/CityOfThievesConsole.pri"));
+  BOOST_CHECK(Contains(build_web, "Files/Files.pri"));
+}
+
+/// Tests R3.6: Text is wrapped at 80 characters per line, or at 32 characters per line on the Nintendo
+/// DS
+BOOST_AUTO_TEST_CASE(text_is_wrapped)
+{
+  BOOST_CHECK_EQUAL(GetDefaultNumberOfCharsPerLine(), 80);
+  const std::regex both("#ifndef ARM9\\s+return 80;\\s+#else\\s+return 32;");
+  BOOST_CHECK(std::regex_search(Read("Classes/observer.cpp"), both));
+}
+
+/// Tests R3.7: Text on the console appears character by character, except in the online version, where
+/// it is shown at once
+BOOST_AUTO_TEST_CASE(text_appears_by_character)
+{
+  const std::regex waits(
+    "defined\\(__EMSCRIPTEN__\\)[^#]*m_wait_character_msec\\{0\\.0\\}[\\s\\S]*"
+    "#else\\s+m_wait_character_msec\\{0\\.05\\}"
+  );
+  BOOST_CHECK(std::regex_search(Read("Classes/terminal.cpp"), waits));
+}
+
+/// Tests R3.8: The desktop version always shows the condition, skill, luck, gold, provisions and items
+/// of the player
+/// Tests R3.9: The desktop version plays background music in a loop
+/// Tests R3.10: The desktop version is closed by pressing Escape
+BOOST_AUTO_TEST_CASE(desktop_version_shows_the_player)
+{
+  const std::string code{Read("QtClasses/qtgamedialog.cpp")};
+  for (const std::string text: {
+    "ui->label_condition->setText", "ui->label_skill->setText", "ui->label_luck->setText",
+    "ui->label_gold->setText", "ui->label_provisions->setText", "ui->list_items->addItem",
+    "setPlaybackMode(QMediaPlaylist::Loop)", "key_pressed == Qt::Key_Escape) close();" }
+  )
+  {
+    BOOST_CHECK_MESSAGE(Contains(code, text), text);
+  }
+}
+
+/// Tests R12.1: Each chapter of the story is in its own text file, in the `Files` folder
+BOOST_AUTO_TEST_CASE(each_chapter_has_its_own_file)
+{
+  int n_chapters{0};
+  for (const auto& number: FindAll(Read("Files/getfile.cpp"), "s == \"([0-9]+)\""))
+  {
+    BOOST_CHECK_EQUAL(
+      GetFile(number).substr(0, 20), Read("Files/" + number + ".txt").substr(0, 20)
+    );
+    ++n_chapters;
+  }
+  BOOST_CHECK(n_chapters >= 400);
+}
+
+/// Tests R12.8: Differences with the book are described in the manual
+BOOST_AUTO_TEST_CASE(manual_describes_differences)
+{
+  BOOST_CHECK(Contains(GetFile("Manual"), "DIFFERENCES WITH THE ORIGINAL BOOK"));
+}
+
+/// Tests R13.1: The game is written in C++
+/// Tests R13.2: All code of the game is covered by tests, i.e. code coverage is 100%
+/// Tests R13.4: A CI script checks that the game can be built and that its tests pass
+/// Tests R13.5: CI scripts check the Markdown style, the spelling, the links and the Bash style
+/// Tests R13.6: A CI script deploys the website, including the online version of the game
+BOOST_AUTO_TEST_CASE(ci_scripts_check_the_repository)
+{
+  const std::map<std::string, std::vector<std::string>> expected{
+    { "check_build", {
+      "make console\n", "make desktop", "./Console/CityOfThievesConsoleTest", "--fail-under-line 100" }
+    },
+    { "check_markdown", { "markdownlint" } },
+    { "check_spelling", { "pyspelling" } },
+    { "check_links", { "markdown-link-check" } },
+    { "check_bash_style", { "shellcheck" } },
+    { "create_zensical_website", { "./scripts/build_web.sh", "zensical build", "deploy-pages" } }
+  };
+  for (const auto& p: expected)
+  {
+    const std::string script{Read(".github/workflows/" + p.first + ".yaml")};
+    for (const auto& text: p.second) { BOOST_CHECK_MESSAGE(Contains(script, text), text); }
+  }
+  BOOST_CHECK(Contains(Read("Console/CityOfThievesConsole.pro"), "SOURCES += main.cpp"));
+}
+
+/// Tests R13.7: The game is developed using Test-Driven Development
+BOOST_AUTO_TEST_CASE(contributing_describes_test_driven_development)
+{
+  BOOST_CHECK(Contains(Read("docs/CONTRIBUTING.md"), "test-driven development"));
+}
+
+/// Tests R14.2: The player starts with a shield, as written at page 15 of the book
+BOOST_AUTO_TEST_CASE(manual_mentions_the_initial_shield)
+{
+  BOOST_CHECK(Contains(GetFile("Manual"), "You are armed with Carralif's sword, a shield"));
+}
+
+/// Tests R14.8: The city Salamonis is spelled as such, where the map in one edition has 'Salamons'
+BOOST_AUTO_TEST_CASE(salamonis_is_spelled_correctly)
+{
+  for (const auto& file: std::filesystem::directory_iterator("Files"))
+  {
+    if (file.path().extension() != ".txt") { continue; }
+    BOOST_CHECK_MESSAGE(!Contains(Read(file.path().string()), "Salamons"), file.path().string());
+  }
+}
+
+/// Tests R15.1: The console version can play by itself, using choices from a file
+/// Tests R15.5: The simulation uses the same code for the rules as the normal game
+BOOST_AUTO_TEST_CASE(simulation_uses_the_game)
+{
+  BOOST_CHECK(Contains(Read("Console/main.cpp"), "--simulate"));
+  BOOST_CHECK(Contains(Read("docs/misc/simulation.md"), "--simulate"));
+  BOOST_CHECK(Contains(Read("Classes/simulation.cpp"), "game.DoChapter("));
+}
+
+#pragma GCC diagnostic pop

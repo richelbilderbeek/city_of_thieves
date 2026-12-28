@@ -30,7 +30,7 @@ nav = [
     "misc/items.md",
     "misc/map.md",
     "NEWS.md",
-    "misc/requirements.md",
+    "requirements.md",
     "run.md",
     "misc/simulation.md",
     "videos.md",
