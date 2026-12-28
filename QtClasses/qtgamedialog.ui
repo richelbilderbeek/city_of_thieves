@@ -20,21 +20,21 @@
 }
 
 QPlainTextEdit {
-  font: 32px  monospace;
+  font: 32px "DejaVu Sans Mono", monospace;
   color: lime;
   background-color: black;
   border: 1px solid green
 }
 
 QLabel {
-  font: 18px  monospace;
+  font: 18px "DejaVu Sans Mono", monospace;
   border: 1px solid black;
   color: lime;
   background-color: black
 }
 
 QListWidget{
-  font: 18px  monospace;
+  font: 18px "DejaVu Sans Mono", monospace;
   border: 1px solid lime;
   color: lime;
   background-color: black
