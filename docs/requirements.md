@@ -196,7 +196,7 @@ Requirements about the code.
 | --- | --- | --- | --- |
 | R13.1 | The game is written in C++ | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L348) |
 | R13.2 | All code of the game is covered by tests, i.e. code coverage is 100% | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L349) |
-| R13.3 | Games with the same random number generator seed give the same results | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L121) |
+| R13.3 | Games with the same random number generator seed give the same results | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L122) |
 | R13.4 | A CI script checks that the game can be built and that its tests pass | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L350) |
 | R13.5 | CI scripts check the Markdown style, the spelling, the links and the Bash style | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L351) |
 | R13.6 | A CI script deploys the website, including the online version of the game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L352) |
@@ -230,16 +230,16 @@ How the game plays by itself, for
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
 | R15.1 | The console version can play by itself, using choices from a file. This is described at [the page about the simulation](misc/simulation.md) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L395) |
-| R15.2 | The simulation can read the chapter files from any folder | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L174) |
-| R15.3 | The simulation plays a given number of games for each character in a file | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L133) |
-| R15.4 | The simulation makes each choice using a strategy file. If a situation is not in that file, it stops with an error: it never guesses | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L148) |
+| R15.2 | The simulation can read the chapter files from any folder | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L175) |
+| R15.3 | The simulation plays a given number of games for each character in a file | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L134) |
+| R15.4 | The simulation makes each choice using a strategy file. If a situation is not in that file, it stops with an error: it never guesses | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L149) |
 | R15.5 | The simulation uses the same code for the rules as the normal game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L396) |
-| R15.6 | The simulation sets the seed of the random number generator per character, so that the results are reproducible | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L122) |
-| R15.7 | The simulation does not show text and does not wait | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L111) |
-| R15.8 | The simulation saves the number of games played and won per character to a file | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L134) |
-| R15.9 | The fraction of games won in the example games of the article matches the calculated chance to win | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L88) |
-| R15.10 | The actual game cannot be simulated until the article is written, as its author must not know the results before that | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L205) |
-| R15.11 | If a chapter uses a feature that cannot be simulated yet, the simulation stops with an error | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L212) |
-| R15.12 | If a file or argument is incorrect, the simulation stops with an error | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L233) |
+| R15.6 | The simulation sets the seed of the random number generator per character, so that the results are reproducible | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L123) |
+| R15.7 | The simulation does not show text and does not wait | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L112) |
+| R15.8 | The simulation saves the number of games played and won per character to a file | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L135) |
+| R15.9 | The fraction of games won in the example games of the article matches the calculated chance to win | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L89) |
+| R15.10 | The actual game cannot be simulated until the article is written, as its author must not know the results before that | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L206) |
+| R15.11 | The simulation supports all features of the game: shops, the pawn shop, the ball, dice and pill games, fighting two monsters at once, random monsters, random changes and options that depend on the monsters fought | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L213) |
+| R15.12 | If a file or argument is incorrect, the simulation stops with an error | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L283) |
 
 <!-- markdownlint-enable MD013 -->

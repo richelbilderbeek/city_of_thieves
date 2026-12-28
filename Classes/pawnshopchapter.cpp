@@ -44,6 +44,7 @@ void PawnShopChapter::Do(Character& character) const
       options.push_back(option);
     }
     //Pawn shop
+    m_chapter->SetQuestion( { QuestionType::pawn_shop } );
     const Option chosen{m_chapter->RequestOption(options)};
     if (chosen.GetConsequence().GetType() == ConsequenceType::leave) { break; }
 

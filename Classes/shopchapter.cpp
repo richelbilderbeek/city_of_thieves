@@ -51,6 +51,7 @@ void ShopChapter::Do(Character& character) const
     }
 
     //Shop
+    m_chapter->SetQuestion( { QuestionType::shop } );
     const Option chosen{m_chapter->RequestOption(options)};
     if (chosen.GetConsequence().GetType() == ConsequenceType::leave) { break; }
 

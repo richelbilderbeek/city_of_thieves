@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <map>
 #include <memory>
+#include <set>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -25,7 +26,9 @@ struct SimulatedSituation
   int chapter{0};
   int monster_index{-1};
   int monster_condition{-1};
+  int other_monster_condition{-1};
   int n_rounds_until_escape{-1};
+  int n_dice_rounds_left{-1};
   int condition{0};
   int initial_condition{0};
   int skill{0}; ///Without that of the equipment
@@ -34,8 +37,13 @@ struct SimulatedSituation
   int initial_luck{0};
   int gold{0};
   int provisions{0};
+  int n_arrows{0};
   std::string potion{};
   std::bitset<256> items{}; ///Without the potion
+
+  ///The monsters fought, sorted by name and separated by spaces.
+  ///Only those that an option in the story depends on
+  std::string monsters_fought{};
 };
 
 bool operator==(const SimulatedSituation& lhs, const SimulatedSituation& rhs) noexcept;
@@ -81,10 +89,14 @@ struct Simulation final : public Observer
 
   private:
 
-  const std::string m_chapter_folder;
+  /// The text of each chapter
+  std::map<int, std::string> m_chapter_texts;
 
-  /// The chapters that have been read
+  /// The chapters that have been created
   std::map<int, std::unique_ptr<Chapter>> m_chapters;
+
+  /// The monsters that an option in the story depends on
+  std::set<std::string> m_important_monsters;
 
   /// The game that is played now
   const Game * m_game;

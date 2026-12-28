@@ -20,15 +20,20 @@ void DiceGameChapter::Do(Character& character) const
     return;
   }
 
+  const int n_rounds{4};
+  Question question;
+  question.type = QuestionType::dice_game;
+  question.n_dice_rounds_left = n_rounds;
+
   m_chapter.ShowText("Do you want to play?\n");
+  m_chapter.SetQuestion(question);
   {
     const auto options = CreateYesNoOptions();
     const auto chosen = m_chapter.RequestOption(options);
     if (chosen.GetConsequence().GetType() == ConsequenceType::no) { return; }
   }
 
-  const int n_rounds{4};
-  for (int round = 0; round != 4; ++round)
+  for (int round = 0; round != n_rounds; ++round)
   {
     m_chapter.ShowText("Round #" + h.ToStr(round + 1) + "/" + h.ToStr(n_rounds) + "\n");
     //Everyone rolls two dice
@@ -68,11 +73,13 @@ void DiceGameChapter::Do(Character& character) const
       break;
     }
 
-    if (round == 3) break;
+    question.n_dice_rounds_left = n_rounds - round - 1;
+    if (question.n_dice_rounds_left == 0) break;
 
     //Play again?
     {
       m_chapter.ShowText("Do you want to play another round?\n");
+      m_chapter.SetQuestion(question);
       const auto options = CreateYesNoOptions();
       const auto chosen = m_chapter.RequestOption(options);
       if (chosen.GetConsequence().GetType() == ConsequenceType::no) { return; }

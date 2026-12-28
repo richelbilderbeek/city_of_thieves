@@ -14,7 +14,10 @@ enum class QuestionType
   use_luck_after_hit, ///The player has hit a monster
   use_luck_after_being_hit, ///The player is hit by a monster
   escape, ///Escape from a fight
-  use_luck_when_escaping ///The player is wounded when escaping
+  use_luck_when_escaping, ///The player is wounded when escaping
+  shop, ///Buy an item or leave
+  pawn_shop, ///Sell an item or leave
+  dice_game ///Play a round or stop
 };
 
 /// The choice a player is about to make,

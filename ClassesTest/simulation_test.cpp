@@ -309,7 +309,7 @@ BOOST_AUTO_TEST_CASE(incorrect_files_and_arguments_give_an_error)
   ));
   BOOST_CHECK(Contains(GetError([]() { ReadCharacters("absent.csv"); }), "cannot read file"));
   BOOST_CHECK(Contains(
-    GetError([&]() { CountWins(files.GetFolder(), Strategy(), 1); }), "cannot read chapter file"
+    GetError([&]() { CountWins(files.GetFolder(), Strategy(), 1); }), "cannot read chapter 1"
   ));
 
   const std::string folder{example_games + "no_danger"};

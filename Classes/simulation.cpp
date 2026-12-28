@@ -5,6 +5,7 @@
 #include <fstream>
 #include <functional>
 #include <iterator>
+#include <set>
 #include <sstream>
 #include <stdexcept>
 
@@ -21,14 +22,18 @@ namespace {
 /// Until then, only the example games of the article can be simulated.
 const bool is_article_written{false};
 
+/// A game that takes longer than this never ends
+const int max_n_chapters_per_game{10000};
+
 /// The actual game has more chapters than this, the example games have less
 const int max_n_chapters_of_example_game{100};
 
 const std::string characters_header{"condition,skill,luck,potion,seed"};
 const std::string strategy_header{
-  "question,chapter,monster_index,monster_condition,n_rounds_until_escape,"
+  "question,chapter,monster_index,monster_condition,other_monster_condition,"
+  "n_rounds_until_escape,n_dice_rounds_left,"
   "condition,initial_condition,skill,initial_skill,luck,initial_luck,"
-  "gold,provisions,potion,items,choice"
+  "gold,provisions,n_arrows,potion,items,monsters_fought,choice"
 };
 const std::string results_header{"condition,skill,luck,potion,n_games,n_games_won"};
 
@@ -38,7 +43,10 @@ const std::vector<std::pair<QuestionType, std::string>> question_names{
   { QuestionType::use_luck_after_hit, "use_luck_after_hit" },
   { QuestionType::use_luck_after_being_hit, "use_luck_after_being_hit" },
   { QuestionType::escape, "escape" },
-  { QuestionType::use_luck_when_escaping, "use_luck_when_escaping" }
+  { QuestionType::use_luck_when_escaping, "use_luck_when_escaping" },
+  { QuestionType::shop, "shop" },
+  { QuestionType::pawn_shop, "pawn_shop" },
+  { QuestionType::dice_game, "dice_game" }
 };
 
 const std::vector<std::pair<Item, std::string>> potion_names{
@@ -97,6 +105,18 @@ std::vector<std::vector<std::string>> ReadCsv(
   return rows;
 }
 
+/// Sort words that are separated by spaces
+std::string SortWords(const std::string& s)
+{
+  std::stringstream stream(s);
+  const std::set<std::string> words{
+    std::istream_iterator<std::string>(stream), std::istream_iterator<std::string>()
+  };
+  std::string sorted;
+  for (const auto& word: words) { sorted += (sorted.empty() ? "" : " ") + word; }
+  return sorted;
+}
+
 int ToInt(const std::string& s)
 {
   const Helper h;
@@ -127,12 +147,28 @@ Item ToPotion(const std::string& s)
 /// Is this a choice that can be made for a question?
 bool IsChoice(const QuestionType question, const std::string& choice)
 {
-  if (question != QuestionType::chapter) { return choice == "yes" || choice == "no"; }
-  return choice == "eat" || choice == "drink" || choice == "go_on" || Helper().IsInt(choice);
+  switch (question)
+  {
+    case QuestionType::chapter:
+    {
+      if (choice == "eat" || choice == "drink" || choice == "go_on") { return true; }
+      // A chapter number, optionally followed by what is given up
+      const auto i = choice.find(' ');
+      if (!Helper().IsInt(choice.substr(0, i))) { return false; }
+      if (i == std::string::npos) { return true; }
+      const std::string given_up{choice.substr(i + 1)};
+      return given_up == "provisions" || IsItem(given_up);
+    }
+    case QuestionType::shop:
+    case QuestionType::pawn_shop:
+      return choice == "leave" || IsItem(choice);
+    default:
+      return choice == "yes" || choice == "no";
+  }
 }
 
 /// Is this option the one that is chosen?
-bool IsChosen(const Option& option, const std::string& choice)
+bool IsChosen(const QuestionType question, const Option& option, const std::string& choice)
 {
   const auto& consequence = option.GetConsequence();
   switch (consequence.GetType())
@@ -141,10 +177,26 @@ bool IsChosen(const Option& option, const std::string& choice)
     case ConsequenceType::no: return choice == "no";
     case ConsequenceType::eat_provision: return choice == "eat";
     case ConsequenceType::drink_potion: return choice == "drink";
-    case ConsequenceType::leave: return choice == "go_on";
+    case ConsequenceType::leave:
+      return choice == (question == QuestionType::chapter ? "go_on" : "leave");
     case ConsequenceType::show_inventory: return false;
-    default: return choice == std::to_string(consequence.GetNextChapter());
+    default: break;
   }
+  if (question == QuestionType::shop)
+  {
+    return choice == ToStr(consequence.GetItemsToAdd().at(0));
+  }
+  if (question == QuestionType::pawn_shop)
+  {
+    return choice == ToStr(consequence.GetItemsToRemove().at(0));
+  }
+  const std::string chapter{std::to_string(consequence.GetNextChapter())};
+  if (choice == chapter) { return true; }
+  if (consequence.GetChangeProvisions() < 0 && choice == chapter + " provisions") { return true; }
+  const auto& items = consequence.GetItemsToRemove();
+  return std::any_of(std::begin(items), std::end(items),
+    [&](const Item item) { return choice == chapter + " " + ToStr(item); }
+  );
 }
 
 } //~namespace
@@ -155,7 +207,9 @@ bool operator==(const SimulatedSituation& lhs, const SimulatedSituation& rhs) no
     && lhs.chapter == rhs.chapter
     && lhs.monster_index == rhs.monster_index
     && lhs.monster_condition == rhs.monster_condition
+    && lhs.other_monster_condition == rhs.other_monster_condition
     && lhs.n_rounds_until_escape == rhs.n_rounds_until_escape
+    && lhs.n_dice_rounds_left == rhs.n_dice_rounds_left
     && lhs.condition == rhs.condition
     && lhs.initial_condition == rhs.initial_condition
     && lhs.skill == rhs.skill
@@ -164,8 +218,10 @@ bool operator==(const SimulatedSituation& lhs, const SimulatedSituation& rhs) no
     && lhs.initial_luck == rhs.initial_luck
     && lhs.gold == rhs.gold
     && lhs.provisions == rhs.provisions
+    && lhs.n_arrows == rhs.n_arrows
     && lhs.potion == rhs.potion
     && lhs.items == rhs.items
+    && lhs.monsters_fought == rhs.monsters_fought
   ;
 }
 
@@ -177,11 +233,12 @@ std::size_t SimulatedSituationHash::operator()(
   for (const int value: {
     static_cast<int>(situation.question), situation.chapter,
     situation.monster_index, situation.monster_condition,
-    situation.n_rounds_until_escape,
+    situation.other_monster_condition,
+    situation.n_rounds_until_escape, situation.n_dice_rounds_left,
     situation.condition, situation.initial_condition,
     situation.skill, situation.initial_skill,
     situation.luck, situation.initial_luck,
-    situation.gold, situation.provisions }
+    situation.gold, situation.provisions, situation.n_arrows }
   )
   {
     hash = (hash * 1000003) ^ static_cast<std::size_t>(value + 1);
@@ -210,12 +267,15 @@ std::string ToStr(const SimulatedSituation& situation)
     << situation.chapter << ','
     << optional(situation.monster_index) << ','
     << optional(situation.monster_condition) << ','
+    << optional(situation.other_monster_condition) << ','
     << optional(situation.n_rounds_until_escape) << ','
+    << optional(situation.n_dice_rounds_left) << ','
     << situation.condition << ',' << situation.initial_condition << ','
     << situation.skill << ',' << situation.initial_skill << ','
     << situation.luck << ',' << situation.initial_luck << ','
     << situation.gold << ',' << situation.provisions << ','
-    << situation.potion << ',' << item_names
+    << situation.n_arrows << ','
+    << situation.potion << ',' << item_names << ',' << situation.monsters_fought
   ;
   return s.str();
 }
@@ -230,25 +290,29 @@ Strategy ReadStrategy(const std::string& filename)
     s.chapter = ToInt(row[1]);
     s.monster_index = ToOptionalInt(row[2]);
     s.monster_condition = ToOptionalInt(row[3]);
-    s.n_rounds_until_escape = ToOptionalInt(row[4]);
-    s.condition = ToInt(row[5]);
-    s.initial_condition = ToInt(row[6]);
-    s.skill = ToInt(row[7]);
-    s.initial_skill = ToInt(row[8]);
-    s.luck = ToInt(row[9]);
-    s.initial_luck = ToInt(row[10]);
-    s.gold = ToInt(row[11]);
-    s.provisions = ToInt(row[12]);
-    s.potion = row[13];
+    s.other_monster_condition = ToOptionalInt(row[4]);
+    s.n_rounds_until_escape = ToOptionalInt(row[5]);
+    s.n_dice_rounds_left = ToOptionalInt(row[6]);
+    s.condition = ToInt(row[7]);
+    s.initial_condition = ToInt(row[8]);
+    s.skill = ToInt(row[9]);
+    s.initial_skill = ToInt(row[10]);
+    s.luck = ToInt(row[11]);
+    s.initial_luck = ToInt(row[12]);
+    s.gold = ToInt(row[13]);
+    s.provisions = ToInt(row[14]);
+    s.n_arrows = ToInt(row[15]);
+    s.potion = row[16];
     if (s.potion != "none") { ToPotion(s.potion); }
-    std::stringstream items(row[14]);
+    s.monsters_fought = SortWords(row[18]);
+    std::stringstream items(row[17]);
     std::string item;
     while (items >> item)
     {
       if (!IsItem(item)) { Stop("unknown item '" + item + "'"); }
       s.items.set(static_cast<std::size_t>(ToItem(item)));
     }
-    const std::string choice{row[15]};
+    const std::string choice{row[19]};
     if (!IsChoice(s.question, choice))
     {
       Stop("unknown choice '" + choice + "' for situation '" + ToStr(s) + "'");
@@ -275,19 +339,39 @@ std::vector<SimulatedCharacter> ReadCharacters(const std::string& filename)
 }
 
 Simulation::Simulation(const std::string& chapter_folder, const Strategy& strategy)
-  : m_chapter_folder{chapter_folder},
+  : m_chapter_texts{},
     m_chapters{},
+    m_important_monsters{},
     m_game{nullptr},
     m_question{},
     m_strategy{strategy}
 {
-  int n_chapters{0};
   for (int i = 1; i != 1000; ++i)
   {
-    const std::string filename{m_chapter_folder + "/" + std::to_string(i) + ".txt"};
-    if (std::ifstream(filename).is_open()) { ++n_chapters; }
+    std::ifstream file(chapter_folder + "/" + std::to_string(i) + ".txt");
+    if (!file.is_open()) { continue; }
+    std::stringstream text;
+    text << file.rdbuf();
+    m_chapter_texts[i] = text.str();
+
+    // An option can depend on a monster, such as 'if has_not_fought ape_man'
+    std::string word;
+    std::string previous_word;
+    while (text >> word)
+    {
+      const std::string fought{"fought"};
+      if (previous_word.size() >= fought.size()
+        && previous_word.substr(previous_word.size() - fought.size()) == fought
+      )
+      {
+        m_important_monsters.insert(word);
+      }
+      previous_word = word;
+    }
   }
-  if (!is_article_written && n_chapters > max_n_chapters_of_example_game)
+  if (!is_article_written
+    && static_cast<int>(m_chapter_texts.size()) > max_n_chapters_of_example_game
+  )
   {
     Stop(
       "the actual game cannot be simulated yet, "
@@ -318,30 +402,18 @@ int Simulation::CountWins(const SimulatedCharacter& character, const int n_games
 const Chapter& Simulation::GetChapter(const int chapter_number)
 {
   auto& chapter = m_chapters[chapter_number];
-  if (chapter) { return *chapter; }
-
-  const std::string filename{
-    m_chapter_folder + "/" + std::to_string(chapter_number) + ".txt"
-  };
-  std::ifstream file(filename);
-  if (!file.is_open()) { Stop("cannot read chapter file '" + filename + "'"); }
-  std::stringstream text;
-  text << file.rdbuf();
-
-  chapter.reset(new Chapter(chapter_number, text.str()));
-
-  // Chapters with random values roll the dice when these are read,
-  // where chapters are read only once here.
-  // The other features ask questions that are not in a strategy file.
-  const auto type = chapter->GetType();
-  if (text.str().find("random") != std::string::npos
-    || !chapter->GetFighting().DoFightSequentially()
-    || type == ChapterType::shop
-    || type == ChapterType::pawn_shop
-    || type == ChapterType::play_dice
-  )
+  const auto iter = m_chapter_texts.find(chapter_number);
+  if (iter == std::end(m_chapter_texts))
   {
-    Stop("chapter file '" + filename + "' uses a feature that cannot be simulated yet");
+    Stop("cannot read chapter " + std::to_string(chapter_number));
+  }
+  const std::string& text{iter->second};
+
+  // Reading a chapter takes time, hence this is done once. However,
+  // chapters with random values roll the dice when these are read
+  if (!chapter || text.find("random") != std::string::npos)
+  {
+    chapter.reset(new Chapter(chapter_number, text));
   }
   return *chapter;
 }
@@ -355,7 +427,9 @@ SimulatedSituation Simulation::GetSituation() const
   s.chapter = m_game->GetCurrentChapterNumber();
   s.monster_index = m_question.monster_index;
   s.monster_condition = m_question.monster_condition;
+  s.other_monster_condition = m_question.other_monster_condition;
   s.n_rounds_until_escape = m_question.n_rounds_until_escape;
+  s.n_dice_rounds_left = m_question.n_dice_rounds_left;
   s.condition = c.GetCondition();
   s.initial_condition = c.GetInitialCondition();
   s.skill = c.GetSkillBase();
@@ -364,6 +438,7 @@ SimulatedSituation Simulation::GetSituation() const
   s.initial_luck = c.GetInitialLuck();
   s.gold = c.GetGold();
   s.provisions = c.GetProvisions();
+  s.n_arrows = c.GetArrows();
   s.potion = "none";
   for (const Item item: c.GetItems()) { s.items.set(static_cast<std::size_t>(item)); }
   for (const auto& p: potion_names)
@@ -375,6 +450,11 @@ SimulatedSituation Simulation::GetSituation() const
       s.potion = p.second;
     }
   }
+  for (const auto& monster: m_important_monsters)
+  {
+    if (!c.HasFought(monster)) { continue; }
+    s.monsters_fought += (s.monsters_fought.empty() ? "" : " ") + monster;
+  }
   return s;
 }
 
@@ -385,6 +465,10 @@ bool Simulation::PlayGame(const Character& character)
   m_game = &game; /// !OCLINT game is only used in scope
   while (!game.HasWon() && !game.HasLost())
   {
+    if (static_cast<int>(game.GetCharacter().GetChapters().size()) > max_n_chapters_per_game)
+    {
+      Stop("the game does not end with this strategy");
+    }
     game.DoChapter(GetChapter(game.GetCurrentChapterNumber()));
   }
   m_game = nullptr;
@@ -393,6 +477,9 @@ bool Simulation::PlayGame(const Character& character)
 
 Option Simulation::RequestOption(const std::vector<Option>& options)
 {
+  // Nothing to choose, for example when there is nothing to sell
+  if (options.size() == 1) { return options[0]; }
+
   const SimulatedSituation situation{GetSituation()};
   m_question = Question();
 
@@ -402,7 +489,10 @@ Option Simulation::RequestOption(const std::vector<Option>& options)
     Stop("situation '" + ToStr(situation) + "' is not in the strategy file");
   }
   const std::string& choice{iter->second};
-  const auto is_chosen = [&choice](const Option& option) { return IsChosen(option, choice); };
+  const auto is_chosen = [&](const Option& option)
+  {
+    return IsChosen(situation.question, option, choice);
+  };
   if (std::count_if(std::begin(options), std::end(options), is_chosen) != 1)
   {
     Stop(
