@@ -519,6 +519,60 @@ BOOST_AUTO_TEST_CASE(a_long_fight_at_the_gate_attracts_more_guards)
   BOOST_CHECK(n_in_time < n_fights);
 }
 
+/// Tests R7.10: This equipment adds to the skill: Carralif's sword 2, the ordinary sword 1 and the
+/// chainmail coat 2
+BOOST_AUTO_TEST_CASE(swords_and_chainmail_coat_add_skill)
+{
+  ScriptedObserver observer({});
+  Character c(7, 20, 12, Item::luck_potion);
+  c.SetObserver(&observer);
+  c.RemoveItem(Item::shield);
+  BOOST_CHECK_EQUAL(c.GetSkill(), 7 + 2);
+  // Only the best sword counts
+  c.AddItem(Item::ordinary_sword);
+  BOOST_CHECK_EQUAL(c.GetSkill(), 7 + 2);
+  c.RemoveItem(Item::carralifs_sword);
+  BOOST_CHECK_EQUAL(c.GetSkill(), 7 + 1);
+  c.RemoveItem(Item::ordinary_sword);
+  BOOST_CHECK_EQUAL(c.GetSkill(), 7);
+  c.AddItem(Item::chainmail_coat);
+  BOOST_CHECK_EQUAL(c.GetSkill(), 7 + 2);
+}
+
+/// Tests R12.9: When the pirate surprises the player (chapter 152), the player fights without a sword,
+/// and gets the sword back after winning
+BOOST_AUTO_TEST_CASE(surprised_by_the_pirate_the_player_fights_without_a_sword)
+{
+  for (const auto& swords: std::vector<std::vector<Item>>{
+    { Item::carralifs_sword }, { Item::ordinary_sword }, {} }
+  )
+  {
+    ScriptedObserver observer({});
+    // Too strong to be hit
+    Character c(100, 20, 12, Item::luck_potion, true);
+    c.SetObserver(&observer);
+    c.RemoveItem(Item::shield);
+    c.RemoveItem(Item::carralifs_sword);
+    for (const Item sword: swords) { c.AddItem(sword); }
+    const int skill_before{c.GetSkill()};
+    int n_fights{0};
+    c.SetChapter(152);
+    while (c.GetChapters().back() != 20)
+    {
+      const Chapter chapter(c.GetChapters().back());
+      if (chapter.GetType() == ChapterType::fight)
+      {
+        BOOST_CHECK_EQUAL(c.GetSkill(), 100);
+        ++n_fights;
+      }
+      Do(chapter, c, observer);
+    }
+    BOOST_CHECK_EQUAL(n_fights, 1);
+    BOOST_CHECK_EQUAL(c.GetSkill(), skill_before);
+    for (const Item sword: swords) { BOOST_CHECK(HasItem(c, sword)); }
+  }
+}
+
 /// Tests R11.2: A pawn shop only offers to buy items that the player has
 BOOST_AUTO_TEST_CASE(pawn_shop_buys_what_the_player_has)
 {

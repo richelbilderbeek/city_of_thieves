@@ -289,7 +289,8 @@ BOOST_AUTO_TEST_CASE(there_are_four_versions)
   BOOST_CHECK(Contains(build_web, "Files/Files.pri"));
 }
 
-/// Tests R3.11: The website describes all items and all status effects
+/// Tests R3.11: The website describes all items and all status effects. The swords and the armour have
+/// their own sections
 BOOST_AUTO_TEST_CASE(website_describes_items_and_status_effects)
 {
   const std::string page{Read("docs/misc/items.md")};
@@ -320,6 +321,22 @@ BOOST_AUTO_TEST_CASE(website_describes_items_and_status_effects)
     ++n_found;
   }
   BOOST_CHECK_EQUAL(n_found, 53 + 11);
+
+  // The names of the items in a section
+  const auto get_items = [&page](const std::string& section)
+  {
+    const auto from = page.find("## " + section + "\n");
+    BOOST_REQUIRE_MESSAGE(from != std::string::npos, section);
+    const auto names = FindAll(page.substr(from, page.find("\n## ", from) - from), "\\n([a-z_]+) *\\|");
+    return std::set<std::string>(std::begin(names), std::end(names));
+  };
+  const std::set<std::string> swords{ "carralifs_sword", "ordinary_sword" };
+  BOOST_CHECK(get_items("Swords") == swords);
+  const std::set<std::string> armour{
+    "chainmail_coat", "cursed_white_silk_glove", "magic_elven_boots", "magic_helmet",
+    "magnificent_shield", "shield", "shield_with_tower_crest", "shield_with_unicorn_crest"
+  };
+  BOOST_CHECK(get_items("Armour") == armour);
 }
 
 /// Tests R3.6: Text is wrapped at 80 characters per line, or at 32 characters per line on the Nintendo
@@ -377,6 +394,60 @@ BOOST_AUTO_TEST_CASE(each_chapter_has_its_own_file)
     ++n_chapters;
   }
   BOOST_CHECK(n_chapters >= 400);
+}
+
+/// Tests R12.10: The places that can be visited more than once are the fourth and fifth floor of Zanbar
+/// Bone's tower, the sewers and the pirate ship. No street can be visited twice
+BOOST_AUTO_TEST_CASE(some_places_can_be_visited_more_than_once)
+{
+  // To which chapters does each chapter lead?
+  std::map<int, std::set<int>> leads_to;
+  for (int i = 1; i != 450; ++i)
+  {
+    const std::string filename{"Files/" + std::to_string(i) + ".txt"};
+    if (!std::filesystem::exists(filename)) { continue; }
+    const std::string regex{"(?:goto|Next_chapter|escape \\d+|max_rounds \\d+)\\s+(\\d+)"};
+    for (const auto& s: FindAll(Read(filename), regex)) { leads_to[i].insert(std::stoi(s)); }
+  }
+  const auto get_reachable = [&leads_to](const int from)
+  {
+    std::set<int> reached;
+    std::vector<int> todo{from};
+    while (!todo.empty())
+    {
+      const int chapter{todo.back()};
+      todo.pop_back();
+      for (const int next: leads_to[chapter])
+      {
+        if (reached.insert(next).second) { todo.push_back(next); }
+      }
+    }
+    return reached;
+  };
+  // Each group of chapters in which the player can go back
+  std::set<std::set<int>> groups;
+  for (int i = 1; i != 450; ++i)
+  {
+    const auto reachable = get_reachable(i);
+    if (reachable.count(i) == 0) { continue; }
+    std::set<int> group;
+    for (const int j: reachable) { if (get_reachable(j).count(i)) { group.insert(j); } }
+    groups.insert(group);
+  }
+  const std::set<std::set<int>> expected{
+    // Sewers
+    { 2, 28, 82, 92, 104, 118, 144, 166, 174, 265, 272, 303, 356, 377, 390 },
+    // Pirate ship
+    { 7, 12, 111, 162, 176, 226, 232, 271, 284, 383 },
+    // Fourth floor, fifth floor and roof of the tower. The roof is only visited once
+    { 65, 94, 96, 106, 122, 158, 163, 185, 193, 197, 207, 214, 231, 234, 286, 297, 301, 314, 319, 352,
+      361, 379, 425 },
+    // The player stays at the same place: scorpions, goblets and the fight with the spirit stalker
+    { 13, 273 },
+    { 43, 175, 204, 209, 373 },
+    { 305, 382 }
+  };
+  BOOST_CHECK(groups == expected);
 }
 
 /// Tests R12.8: Differences with the book are described in the manual
