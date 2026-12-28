@@ -1,0 +1,4 @@
+The noise attracts a second dragon, which burns you. @
+normal
+change condition -4
+goto 400

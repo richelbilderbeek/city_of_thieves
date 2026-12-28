@@ -26,6 +26,7 @@ digraph CityOfThieves {
 9-> GameOver;
 10[label="10 city_guard 8 7 2" shape=ellipse color=red];
 10->212;
+10->130 [ label="Too late"];
 11[label="11 Run to tree" shape=ellipse color=black];
 11->408 [ label="You quickly climb into the tree"];
 11->408 [ label="You are forced to leave your shield behind to be able to climb up the tree quickly"];
@@ -427,6 +428,7 @@ digraph CityOfThieves {
 139->113 [ label="Enter the house to find out what the argument is about"];
 140[label="140 ogre 8 9 2" shape=ellipse color=red];
 140->71;
+140->282 [ label="Escape"];
 141[label="141 May drink soup" shape=ellipse color=black];
 141->375 [ label="Leave the old ladies and continue east"];
 141->68 [ label="Pick up a wooden spoon and drink some of the soup"];
@@ -511,6 +513,7 @@ digraph CityOfThieves {
 169->46 [ label="Pay 20 gold pieces for a chainmail coat"];
 170[label="170 jeweller 9 8 2" shape=ellipse color=red];
 170->114;
+170->196 [ label="Escape"];
 171[label="171 In front of pirate ship" shape=ellipse color=black];
 171->78 [ label="Walk north up Harbour Street"];
 171->399 [ label="Walk down the jetty to climb on board the ship"];
@@ -677,6 +680,7 @@ digraph CityOfThieves {
 225->397;
 226[label="226 first_pirate 6 6 2, second_pirate 5 4 2, third_pirate 7 4 2" shape=ellipse color=red];
 226->111;
+226->78 [ label="Escape"];
 227[label="227 Find boots" shape=ellipse color=black];
 227->103 [ label="Keep walking east"];
 227->362 [ label="Try them on"];
@@ -961,6 +965,7 @@ digraph CityOfThieves {
 325->348;
 326[label="326 first_wild_dog 4 4 2, second_wild_dog 4 3 2" shape=ellipse color=red];
 326->184;
+326->180 [ label="Escape"];
 327[label="327 Staggering to girl" shape=ellipse color=black];
 327->164 [ label="Continue walking north, following Key Street"];
 327->126 [ label="Enter the house"];
@@ -1020,6 +1025,7 @@ digraph CityOfThieves {
 348->251 [ label="Call out to them"];
 349[label="349 Fire_imp 9 4 2" shape=ellipse color=red];
 349->258;
+349->192 [ label="Escape"];
 350[label="350 Start to panic" shape=ellipse color=black];
 350->249 [ label="Draw your sword to attack the serpent queen"];
 350->32 [ label="Run to the front door"];
@@ -1040,6 +1046,7 @@ digraph CityOfThieves {
 356->28;
 357[label="357 ogre 8 9 2" shape=ellipse color=red];
 357->71;
+357->28 [ label="Escape"];
 358[label="358 On the city walls" shape=ellipse color=black];
 358->108 [ label="Fix a climbing rope to the wall and climb down the other side?"];
 358->56 [ label="Face the oncoming guards"];
@@ -1134,6 +1141,7 @@ digraph CityOfThieves {
 391->142 [ label="No luck"];
 392[label="392 lizardine 8 5 2" shape=ellipse color=red];
 392->186;
+392->334 [ label="Escape"];
 393[label="393 Escorted out of city" shape=ellipse color=black];
 393->73 [ label="Attack the trolls"];
 393->156 [ label="Let them throw you out of the city"];
@@ -1185,6 +1193,7 @@ digraph CityOfThieves {
 417->316 [ label="Yes, you do have 10 gold pieces"];
 418[label="418 serpent_queen 9 7 2" shape=ellipse color=red];
 418->295;
+418->333 [ label="Escape"];
 420[label="420" shape=ellipse color=blue];
 420->340 [ label="Luck"];
 420->149 [ label="No luck"];

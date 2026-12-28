@@ -117,6 +117,11 @@ Chapter::Chapter(const int chapter_number, const std::string& chapter_text)
       assert(luck_chapter > 1);
       GetLuck().SetLuckChapter(luck_chapter);
     }
+    else if (str == "max_rounds")
+    {
+      const int max_rounds{h.ReadInt(s)};
+      GetFighting().SetMaxRounds(max_rounds, h.ReadInt(s));
+    }
     else if (str == "Monster" || str == "monster")
     {
       this->m_chapter_type = ChapterType::fight;
@@ -367,7 +372,7 @@ void Chapter::Do(Character& character) const
     const int n_chapters_after{static_cast<int>(character.GetChapters().size())};
     if (n_chapters_after != n_chapters_before)
     {
-      //Player has escaped
+      //Player has escaped or won too late
       //Check that there are no other consequences that need to be applied
       assert(m_consequence.GetChangeArrows() == 0);
       assert(m_consequence.GetChangeCondition() == 0);

@@ -31,7 +31,7 @@ const int max_n_chapters_of_example_game{100};
 const std::string characters_header{"condition,skill,luck,potion,seed"};
 const std::string strategy_header{
   "question,chapter,monster_index,monster_condition,other_monster_condition,"
-  "n_rounds_until_escape,n_dice_rounds_left,"
+  "n_rounds_until_escape,n_rounds_left_in_time,n_dice_rounds_left,"
   "condition,initial_condition,skill,initial_skill,luck,initial_luck,"
   "gold,provisions,n_arrows,potion,items,monsters_fought,choice"
 };
@@ -209,6 +209,7 @@ bool operator==(const SimulatedSituation& lhs, const SimulatedSituation& rhs) no
     && lhs.monster_condition == rhs.monster_condition
     && lhs.other_monster_condition == rhs.other_monster_condition
     && lhs.n_rounds_until_escape == rhs.n_rounds_until_escape
+    && lhs.n_rounds_left_in_time == rhs.n_rounds_left_in_time
     && lhs.n_dice_rounds_left == rhs.n_dice_rounds_left
     && lhs.condition == rhs.condition
     && lhs.initial_condition == rhs.initial_condition
@@ -234,7 +235,8 @@ std::size_t SimulatedSituationHash::operator()(
     static_cast<int>(situation.question), situation.chapter,
     situation.monster_index, situation.monster_condition,
     situation.other_monster_condition,
-    situation.n_rounds_until_escape, situation.n_dice_rounds_left,
+    situation.n_rounds_until_escape, situation.n_rounds_left_in_time,
+    situation.n_dice_rounds_left,
     situation.condition, situation.initial_condition,
     situation.skill, situation.initial_skill,
     situation.luck, situation.initial_luck,
@@ -269,6 +271,7 @@ std::string ToStr(const SimulatedSituation& situation)
     << optional(situation.monster_condition) << ','
     << optional(situation.other_monster_condition) << ','
     << optional(situation.n_rounds_until_escape) << ','
+    << optional(situation.n_rounds_left_in_time) << ','
     << optional(situation.n_dice_rounds_left) << ','
     << situation.condition << ',' << situation.initial_condition << ','
     << situation.skill << ',' << situation.initial_skill << ','
@@ -292,27 +295,28 @@ Strategy ReadStrategy(const std::string& filename)
     s.monster_condition = ToOptionalInt(row[3]);
     s.other_monster_condition = ToOptionalInt(row[4]);
     s.n_rounds_until_escape = ToOptionalInt(row[5]);
-    s.n_dice_rounds_left = ToOptionalInt(row[6]);
-    s.condition = ToInt(row[7]);
-    s.initial_condition = ToInt(row[8]);
-    s.skill = ToInt(row[9]);
-    s.initial_skill = ToInt(row[10]);
-    s.luck = ToInt(row[11]);
-    s.initial_luck = ToInt(row[12]);
-    s.gold = ToInt(row[13]);
-    s.provisions = ToInt(row[14]);
-    s.n_arrows = ToInt(row[15]);
-    s.potion = row[16];
+    s.n_rounds_left_in_time = ToOptionalInt(row[6]);
+    s.n_dice_rounds_left = ToOptionalInt(row[7]);
+    s.condition = ToInt(row[8]);
+    s.initial_condition = ToInt(row[9]);
+    s.skill = ToInt(row[10]);
+    s.initial_skill = ToInt(row[11]);
+    s.luck = ToInt(row[12]);
+    s.initial_luck = ToInt(row[13]);
+    s.gold = ToInt(row[14]);
+    s.provisions = ToInt(row[15]);
+    s.n_arrows = ToInt(row[16]);
+    s.potion = row[17];
     if (s.potion != "none") { ToPotion(s.potion); }
-    s.monsters_fought = SortWords(row[18]);
-    std::stringstream items(row[17]);
+    s.monsters_fought = SortWords(row[19]);
+    std::stringstream items(row[18]);
     std::string item;
     while (items >> item)
     {
       if (!IsItem(item)) { Stop("unknown item '" + item + "'"); }
       s.items.set(static_cast<std::size_t>(ToItem(item)));
     }
-    const std::string choice{row[19]};
+    const std::string choice{row[20]};
     if (!IsChoice(s.question, choice))
     {
       Stop("unknown choice '" + choice + "' for situation '" + ToStr(s) + "'");
@@ -429,6 +433,7 @@ SimulatedSituation Simulation::GetSituation() const
   s.monster_condition = m_question.monster_condition;
   s.other_monster_condition = m_question.other_monster_condition;
   s.n_rounds_until_escape = m_question.n_rounds_until_escape;
+  s.n_rounds_left_in_time = m_question.n_rounds_left_in_time;
   s.n_dice_rounds_left = m_question.n_dice_rounds_left;
   s.condition = c.GetCondition();
   s.initial_condition = c.GetInitialCondition();

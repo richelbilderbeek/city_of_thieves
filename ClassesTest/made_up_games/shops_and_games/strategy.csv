@@ -1,293 +1,293 @@
-question,chapter,monster_index,monster_condition,other_monster_condition,n_rounds_until_escape,n_dice_rounds_left,condition,initial_condition,skill,initial_skill,luck,initial_luck,gold,provisions,n_arrows,potion,items,monsters_fought,choice
-chapter,7,,,,,,9,14,4,4,7,7,18,10,0,health,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,18,10,0,health,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,18,10,0,health,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,18,10,0,none,carralifs_sword garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,18,10,0,none,carralifs_sword shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,18,10,0,none,garlic shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,19,10,0,health,,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,19,10,0,none,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,19,10,0,none,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,19,10,0,none,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,20,10,0,health,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,20,10,0,health,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,20,10,0,health,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,20,10,0,none,carralifs_sword garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,20,10,0,none,carralifs_sword shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,20,10,0,none,garlic shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,21,10,0,health,,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,21,10,0,none,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,21,10,0,none,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,21,10,0,none,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,22,10,0,health,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,22,10,0,health,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,22,10,0,health,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,22,10,0,none,carralifs_sword garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,22,10,0,none,carralifs_sword shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,22,10,0,none,garlic shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,23,10,0,health,,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,23,10,0,none,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,23,10,0,none,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,23,10,0,none,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,24,10,0,health,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,24,10,0,health,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,24,10,0,health,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,24,10,0,none,carralifs_sword garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,24,10,0,none,carralifs_sword shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,24,10,0,none,garlic shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,25,10,0,health,,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,25,10,0,none,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,25,10,0,none,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,25,10,0,none,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,26,10,0,health,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,26,10,0,health,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,26,10,0,health,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,26,10,0,none,carralifs_sword garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,26,10,0,none,carralifs_sword shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,26,10,0,none,garlic shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,27,10,0,health,,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,27,10,0,none,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,27,10,0,none,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,27,10,0,none,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,28,10,0,health,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,28,10,0,health,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,28,10,0,health,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,28,10,0,none,carralifs_sword garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,28,10,0,none,carralifs_sword shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,28,10,0,none,garlic shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,29,10,0,health,,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,29,10,0,none,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,29,10,0,none,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,29,10,0,none,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,30,10,0,health,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,30,10,0,health,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,30,10,0,health,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,30,10,0,none,carralifs_sword garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,30,10,0,none,carralifs_sword shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,30,10,0,none,garlic shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,31,10,0,health,,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,31,10,0,none,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,31,10,0,none,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,31,10,0,none,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,32,10,0,health,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,32,10,0,health,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,32,10,0,health,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,32,10,0,none,carralifs_sword garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,32,10,0,none,carralifs_sword shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,32,10,0,none,garlic shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,33,10,0,health,,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,33,10,0,none,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,33,10,0,none,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,33,10,0,none,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,34,10,0,health,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,34,10,0,health,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,34,10,0,health,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,34,10,0,none,carralifs_sword garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,34,10,0,none,carralifs_sword shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,34,10,0,none,garlic shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,35,10,0,health,,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,35,10,0,none,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,35,10,0,none,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,35,10,0,none,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,36,10,0,health,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,36,10,0,health,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,36,10,0,health,shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,36,10,0,none,carralifs_sword garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,36,10,0,none,carralifs_sword shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,36,10,0,none,garlic shield,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,37,10,0,health,,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,37,10,0,none,carralifs_sword,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,37,10,0,none,garlic,,go_on
-chapter,7,,,,,,9,14,4,4,7,7,37,10,0,none,shield,,go_on
-chapter,8,,,,,,9,14,4,4,7,7,18,10,0,health,carralifs_sword,,10
-chapter,8,,,,,,9,14,4,4,7,7,18,10,0,health,garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,18,10,0,health,shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,18,10,0,none,carralifs_sword garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,18,10,0,none,carralifs_sword shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,18,10,0,none,garlic shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,19,10,0,health,,,10
-chapter,8,,,,,,9,14,4,4,7,7,19,10,0,none,carralifs_sword,,10
-chapter,8,,,,,,9,14,4,4,7,7,19,10,0,none,garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,19,10,0,none,shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,20,10,0,health,carralifs_sword,,10
-chapter,8,,,,,,9,14,4,4,7,7,20,10,0,health,garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,20,10,0,health,shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,20,10,0,none,carralifs_sword garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,20,10,0,none,carralifs_sword shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,20,10,0,none,garlic shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,21,10,0,health,,,10
-chapter,8,,,,,,9,14,4,4,7,7,21,10,0,none,carralifs_sword,,10
-chapter,8,,,,,,9,14,4,4,7,7,21,10,0,none,garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,21,10,0,none,shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,22,10,0,health,carralifs_sword,,10
-chapter,8,,,,,,9,14,4,4,7,7,22,10,0,health,garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,22,10,0,health,shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,22,10,0,none,carralifs_sword garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,22,10,0,none,carralifs_sword shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,22,10,0,none,garlic shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,23,10,0,health,,,10
-chapter,8,,,,,,9,14,4,4,7,7,23,10,0,none,carralifs_sword,,10
-chapter,8,,,,,,9,14,4,4,7,7,23,10,0,none,garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,23,10,0,none,shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,24,10,0,health,carralifs_sword,,10
-chapter,8,,,,,,9,14,4,4,7,7,24,10,0,health,garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,24,10,0,health,shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,24,10,0,none,carralifs_sword garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,24,10,0,none,carralifs_sword shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,24,10,0,none,garlic shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,25,10,0,health,,,10
-chapter,8,,,,,,9,14,4,4,7,7,25,10,0,none,carralifs_sword,,10
-chapter,8,,,,,,9,14,4,4,7,7,25,10,0,none,garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,25,10,0,none,shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,26,10,0,health,carralifs_sword,,10
-chapter,8,,,,,,9,14,4,4,7,7,26,10,0,health,garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,26,10,0,health,shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,26,10,0,none,carralifs_sword garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,26,10,0,none,carralifs_sword shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,26,10,0,none,garlic shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,27,10,0,health,,,10
-chapter,8,,,,,,9,14,4,4,7,7,27,10,0,none,carralifs_sword,,10
-chapter,8,,,,,,9,14,4,4,7,7,27,10,0,none,garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,27,10,0,none,shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,28,10,0,health,carralifs_sword,,10
-chapter,8,,,,,,9,14,4,4,7,7,28,10,0,health,garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,28,10,0,health,shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,28,10,0,none,carralifs_sword garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,28,10,0,none,carralifs_sword shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,28,10,0,none,garlic shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,29,10,0,health,,,10
-chapter,8,,,,,,9,14,4,4,7,7,29,10,0,none,carralifs_sword,,10
-chapter,8,,,,,,9,14,4,4,7,7,29,10,0,none,garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,29,10,0,none,shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,30,10,0,health,carralifs_sword,,10
-chapter,8,,,,,,9,14,4,4,7,7,30,10,0,health,garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,30,10,0,health,shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,30,10,0,none,carralifs_sword garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,30,10,0,none,carralifs_sword shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,30,10,0,none,garlic shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,31,10,0,health,,,10
-chapter,8,,,,,,9,14,4,4,7,7,31,10,0,none,carralifs_sword,,10
-chapter,8,,,,,,9,14,4,4,7,7,31,10,0,none,garlic,,10
-chapter,8,,,,,,9,14,4,4,7,7,31,10,0,none,shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,32,10,0,health,carralifs_sword,,10
-chapter,8,,,,,,9,14,4,4,7,7,32,10,0,health,shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,32,10,0,none,carralifs_sword shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,33,10,0,health,,,10
-chapter,8,,,,,,9,14,4,4,7,7,33,10,0,none,carralifs_sword,,10
-chapter,8,,,,,,9,14,4,4,7,7,33,10,0,none,shield,,9
-chapter,8,,,,,,9,14,4,4,7,7,34,10,0,health,,,400
-chapter,8,,,,,,9,14,4,4,7,7,34,10,0,health,carralifs_sword,,400
-chapter,8,,,,,,9,14,4,4,7,7,34,10,0,health,garlic,,400
-chapter,8,,,,,,9,14,4,4,7,7,34,10,0,health,shield,,400
-chapter,8,,,,,,9,14,4,4,7,7,34,10,0,none,carralifs_sword garlic,,400
-chapter,8,,,,,,9,14,4,4,7,7,34,10,0,none,carralifs_sword shield,,400
-chapter,8,,,,,,9,14,4,4,7,7,34,10,0,none,carralifs_sword,,400
-chapter,8,,,,,,9,14,4,4,7,7,34,10,0,none,garlic shield,,400
-chapter,8,,,,,,9,14,4,4,7,7,34,10,0,none,shield,,400
-chapter,8,,,,,,9,14,4,4,7,7,35,10,0,health,,,400
-chapter,8,,,,,,9,14,4,4,7,7,35,10,0,none,,,400
-chapter,8,,,,,,9,14,4,4,7,7,35,10,0,none,carralifs_sword,,400
-chapter,8,,,,,,9,14,4,4,7,7,35,10,0,none,garlic,,400
-chapter,8,,,,,,9,14,4,4,7,7,35,10,0,none,shield,,400
-chapter,8,,,,,,9,14,4,4,7,7,36,10,0,health,carralifs_sword,,400
-chapter,8,,,,,,9,14,4,4,7,7,36,10,0,health,garlic,,400
-chapter,8,,,,,,9,14,4,4,7,7,36,10,0,health,shield,,400
-chapter,8,,,,,,9,14,4,4,7,7,36,10,0,none,carralifs_sword garlic,,400
-chapter,8,,,,,,9,14,4,4,7,7,36,10,0,none,carralifs_sword shield,,400
-chapter,8,,,,,,9,14,4,4,7,7,36,10,0,none,garlic shield,,400
-chapter,8,,,,,,9,14,4,4,7,7,37,10,0,health,,,400
-chapter,8,,,,,,9,14,4,4,7,7,37,10,0,none,carralifs_sword,,400
-chapter,8,,,,,,9,14,4,4,7,7,37,10,0,none,garlic,,400
-chapter,8,,,,,,9,14,4,4,7,7,37,10,0,none,shield,,400
-chapter,9,,,,,,9,14,4,4,7,7,18,10,0,health,,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,18,10,0,none,carralifs_sword,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,18,10,0,none,garlic,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,19,10,0,none,,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,20,10,0,health,,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,20,10,0,none,carralifs_sword,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,20,10,0,none,garlic,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,21,10,0,none,,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,22,10,0,health,,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,22,10,0,none,carralifs_sword,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,22,10,0,none,garlic,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,23,10,0,none,,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,24,10,0,health,,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,24,10,0,none,carralifs_sword,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,24,10,0,none,garlic,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,25,10,0,none,,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,26,10,0,health,,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,26,10,0,none,carralifs_sword,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,26,10,0,none,garlic,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,27,10,0,none,,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,28,10,0,health,,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,28,10,0,none,carralifs_sword,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,28,10,0,none,garlic,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,29,10,0,none,,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,30,10,0,health,,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,30,10,0,none,carralifs_sword,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,30,10,0,none,garlic,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,31,10,0,none,,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,32,10,0,health,,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,32,10,0,none,carralifs_sword,,go_on
-chapter,9,,,,,,9,14,4,4,7,7,33,10,0,none,,,go_on
-dice_game,3,,,,,1,14,14,4,4,7,7,19,10,0,health,carralifs_sword shield,,no
-dice_game,3,,,,,1,14,14,4,4,7,7,21,10,0,health,carralifs_sword shield,,no
-dice_game,3,,,,,1,14,14,4,4,7,7,23,10,0,health,carralifs_sword shield,,no
-dice_game,3,,,,,1,14,14,4,4,7,7,25,10,0,health,carralifs_sword shield,,no
-dice_game,3,,,,,1,14,14,4,4,7,7,27,10,0,health,carralifs_sword shield,,yes
-dice_game,3,,,,,1,14,14,4,4,7,7,29,10,0,health,carralifs_sword shield,,yes
-dice_game,3,,,,,1,14,14,4,4,7,7,31,10,0,health,carralifs_sword shield,,yes
-dice_game,3,,,,,1,14,14,4,4,7,7,35,10,0,health,carralifs_sword shield,,no
-dice_game,3,,,,,1,14,14,4,4,7,7,37,10,0,health,carralifs_sword shield,,no
-dice_game,3,,,,,2,14,14,4,4,7,7,21,10,0,health,carralifs_sword shield,,yes
-dice_game,3,,,,,2,14,14,4,4,7,7,23,10,0,health,carralifs_sword shield,,yes
-dice_game,3,,,,,2,14,14,4,4,7,7,25,10,0,health,carralifs_sword shield,,yes
-dice_game,3,,,,,2,14,14,4,4,7,7,29,10,0,health,carralifs_sword shield,,yes
-dice_game,3,,,,,2,14,14,4,4,7,7,31,10,0,health,carralifs_sword shield,,yes
-dice_game,3,,,,,2,14,14,4,4,7,7,37,10,0,health,carralifs_sword shield,,no
-dice_game,3,,,,,3,14,14,4,4,7,7,23,10,0,health,carralifs_sword shield,,yes
-dice_game,3,,,,,3,14,14,4,4,7,7,25,10,0,health,carralifs_sword shield,,yes
-dice_game,3,,,,,3,14,14,4,4,7,7,31,10,0,health,carralifs_sword shield,,yes
-dice_game,3,,,,,4,14,14,4,4,7,7,25,10,0,health,carralifs_sword shield,,yes
-dice_game,3,,,,,4,14,14,4,4,7,7,35,10,0,health,carralifs_sword shield,,no
-pawn_shop,7,,,,,,9,14,4,4,7,7,18,10,0,health,garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,18,10,0,none,carralifs_sword garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,18,10,0,none,garlic shield,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,19,10,0,none,garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,20,10,0,health,garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,20,10,0,none,carralifs_sword garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,20,10,0,none,garlic shield,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,21,10,0,none,garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,22,10,0,health,garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,22,10,0,none,carralifs_sword garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,22,10,0,none,garlic shield,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,23,10,0,none,garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,24,10,0,health,garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,24,10,0,none,carralifs_sword garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,24,10,0,none,garlic shield,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,25,10,0,none,garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,26,10,0,health,garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,26,10,0,none,carralifs_sword garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,26,10,0,none,garlic shield,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,27,10,0,none,garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,28,10,0,health,garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,28,10,0,none,carralifs_sword garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,28,10,0,none,garlic shield,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,29,10,0,none,garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,30,10,0,health,garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,30,10,0,none,carralifs_sword garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,30,10,0,none,garlic shield,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,31,10,0,none,garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,32,10,0,health,garlic,,garlic
-pawn_shop,7,,,,,,9,14,4,4,7,7,32,10,0,none,carralifs_sword garlic,,garlic
-pawn_shop,7,,,,,,9,14,4,4,7,7,32,10,0,none,garlic shield,,garlic
-pawn_shop,7,,,,,,9,14,4,4,7,7,33,10,0,none,garlic,,garlic
-pawn_shop,7,,,,,,9,14,4,4,7,7,34,10,0,health,garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,34,10,0,none,carralifs_sword garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,34,10,0,none,garlic shield,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,35,10,0,none,garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,36,10,0,health,garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,36,10,0,none,carralifs_sword garlic,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,36,10,0,none,garlic shield,,leave
-pawn_shop,7,,,,,,9,14,4,4,7,7,37,10,0,none,garlic,,leave
-shop,1,,,,,,14,14,4,4,7,7,30,10,0,health,carralifs_sword shield,,leave
+question,chapter,monster_index,monster_condition,other_monster_condition,n_rounds_until_escape,n_rounds_left_in_time,n_dice_rounds_left,condition,initial_condition,skill,initial_skill,luck,initial_luck,gold,provisions,n_arrows,potion,items,monsters_fought,choice
+chapter,7,,,,,,,9,14,4,4,7,7,18,10,0,health,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,18,10,0,health,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,18,10,0,health,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,18,10,0,none,carralifs_sword garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,18,10,0,none,carralifs_sword shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,18,10,0,none,garlic shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,19,10,0,health,,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,19,10,0,none,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,19,10,0,none,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,19,10,0,none,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,20,10,0,health,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,20,10,0,health,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,20,10,0,health,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,20,10,0,none,carralifs_sword garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,20,10,0,none,carralifs_sword shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,20,10,0,none,garlic shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,21,10,0,health,,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,21,10,0,none,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,21,10,0,none,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,21,10,0,none,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,22,10,0,health,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,22,10,0,health,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,22,10,0,health,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,22,10,0,none,carralifs_sword garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,22,10,0,none,carralifs_sword shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,22,10,0,none,garlic shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,23,10,0,health,,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,23,10,0,none,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,23,10,0,none,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,23,10,0,none,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,24,10,0,health,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,24,10,0,health,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,24,10,0,health,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,24,10,0,none,carralifs_sword garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,24,10,0,none,carralifs_sword shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,24,10,0,none,garlic shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,25,10,0,health,,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,25,10,0,none,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,25,10,0,none,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,25,10,0,none,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,26,10,0,health,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,26,10,0,health,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,26,10,0,health,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,26,10,0,none,carralifs_sword garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,26,10,0,none,carralifs_sword shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,26,10,0,none,garlic shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,27,10,0,health,,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,27,10,0,none,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,27,10,0,none,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,27,10,0,none,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,28,10,0,health,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,28,10,0,health,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,28,10,0,health,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,28,10,0,none,carralifs_sword garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,28,10,0,none,carralifs_sword shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,28,10,0,none,garlic shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,29,10,0,health,,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,29,10,0,none,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,29,10,0,none,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,29,10,0,none,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,30,10,0,health,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,30,10,0,health,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,30,10,0,health,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,30,10,0,none,carralifs_sword garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,30,10,0,none,carralifs_sword shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,30,10,0,none,garlic shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,31,10,0,health,,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,31,10,0,none,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,31,10,0,none,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,31,10,0,none,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,32,10,0,health,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,32,10,0,health,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,32,10,0,health,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,32,10,0,none,carralifs_sword garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,32,10,0,none,carralifs_sword shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,32,10,0,none,garlic shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,33,10,0,health,,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,33,10,0,none,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,33,10,0,none,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,33,10,0,none,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,34,10,0,health,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,34,10,0,health,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,34,10,0,health,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,34,10,0,none,carralifs_sword garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,34,10,0,none,carralifs_sword shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,34,10,0,none,garlic shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,35,10,0,health,,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,35,10,0,none,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,35,10,0,none,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,35,10,0,none,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,36,10,0,health,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,36,10,0,health,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,36,10,0,health,shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,36,10,0,none,carralifs_sword garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,36,10,0,none,carralifs_sword shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,36,10,0,none,garlic shield,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,37,10,0,health,,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,37,10,0,none,carralifs_sword,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,37,10,0,none,garlic,,go_on
+chapter,7,,,,,,,9,14,4,4,7,7,37,10,0,none,shield,,go_on
+chapter,8,,,,,,,9,14,4,4,7,7,18,10,0,health,carralifs_sword,,10
+chapter,8,,,,,,,9,14,4,4,7,7,18,10,0,health,garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,18,10,0,health,shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,18,10,0,none,carralifs_sword garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,18,10,0,none,carralifs_sword shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,18,10,0,none,garlic shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,19,10,0,health,,,10
+chapter,8,,,,,,,9,14,4,4,7,7,19,10,0,none,carralifs_sword,,10
+chapter,8,,,,,,,9,14,4,4,7,7,19,10,0,none,garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,19,10,0,none,shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,20,10,0,health,carralifs_sword,,10
+chapter,8,,,,,,,9,14,4,4,7,7,20,10,0,health,garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,20,10,0,health,shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,20,10,0,none,carralifs_sword garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,20,10,0,none,carralifs_sword shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,20,10,0,none,garlic shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,21,10,0,health,,,10
+chapter,8,,,,,,,9,14,4,4,7,7,21,10,0,none,carralifs_sword,,10
+chapter,8,,,,,,,9,14,4,4,7,7,21,10,0,none,garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,21,10,0,none,shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,22,10,0,health,carralifs_sword,,10
+chapter,8,,,,,,,9,14,4,4,7,7,22,10,0,health,garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,22,10,0,health,shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,22,10,0,none,carralifs_sword garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,22,10,0,none,carralifs_sword shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,22,10,0,none,garlic shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,23,10,0,health,,,10
+chapter,8,,,,,,,9,14,4,4,7,7,23,10,0,none,carralifs_sword,,10
+chapter,8,,,,,,,9,14,4,4,7,7,23,10,0,none,garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,23,10,0,none,shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,24,10,0,health,carralifs_sword,,10
+chapter,8,,,,,,,9,14,4,4,7,7,24,10,0,health,garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,24,10,0,health,shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,24,10,0,none,carralifs_sword garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,24,10,0,none,carralifs_sword shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,24,10,0,none,garlic shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,25,10,0,health,,,10
+chapter,8,,,,,,,9,14,4,4,7,7,25,10,0,none,carralifs_sword,,10
+chapter,8,,,,,,,9,14,4,4,7,7,25,10,0,none,garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,25,10,0,none,shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,26,10,0,health,carralifs_sword,,10
+chapter,8,,,,,,,9,14,4,4,7,7,26,10,0,health,garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,26,10,0,health,shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,26,10,0,none,carralifs_sword garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,26,10,0,none,carralifs_sword shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,26,10,0,none,garlic shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,27,10,0,health,,,10
+chapter,8,,,,,,,9,14,4,4,7,7,27,10,0,none,carralifs_sword,,10
+chapter,8,,,,,,,9,14,4,4,7,7,27,10,0,none,garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,27,10,0,none,shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,28,10,0,health,carralifs_sword,,10
+chapter,8,,,,,,,9,14,4,4,7,7,28,10,0,health,garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,28,10,0,health,shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,28,10,0,none,carralifs_sword garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,28,10,0,none,carralifs_sword shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,28,10,0,none,garlic shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,29,10,0,health,,,10
+chapter,8,,,,,,,9,14,4,4,7,7,29,10,0,none,carralifs_sword,,10
+chapter,8,,,,,,,9,14,4,4,7,7,29,10,0,none,garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,29,10,0,none,shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,30,10,0,health,carralifs_sword,,10
+chapter,8,,,,,,,9,14,4,4,7,7,30,10,0,health,garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,30,10,0,health,shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,30,10,0,none,carralifs_sword garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,30,10,0,none,carralifs_sword shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,30,10,0,none,garlic shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,31,10,0,health,,,10
+chapter,8,,,,,,,9,14,4,4,7,7,31,10,0,none,carralifs_sword,,10
+chapter,8,,,,,,,9,14,4,4,7,7,31,10,0,none,garlic,,10
+chapter,8,,,,,,,9,14,4,4,7,7,31,10,0,none,shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,32,10,0,health,carralifs_sword,,10
+chapter,8,,,,,,,9,14,4,4,7,7,32,10,0,health,shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,32,10,0,none,carralifs_sword shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,33,10,0,health,,,10
+chapter,8,,,,,,,9,14,4,4,7,7,33,10,0,none,carralifs_sword,,10
+chapter,8,,,,,,,9,14,4,4,7,7,33,10,0,none,shield,,9
+chapter,8,,,,,,,9,14,4,4,7,7,34,10,0,health,,,400
+chapter,8,,,,,,,9,14,4,4,7,7,34,10,0,health,carralifs_sword,,400
+chapter,8,,,,,,,9,14,4,4,7,7,34,10,0,health,garlic,,400
+chapter,8,,,,,,,9,14,4,4,7,7,34,10,0,health,shield,,400
+chapter,8,,,,,,,9,14,4,4,7,7,34,10,0,none,carralifs_sword garlic,,400
+chapter,8,,,,,,,9,14,4,4,7,7,34,10,0,none,carralifs_sword shield,,400
+chapter,8,,,,,,,9,14,4,4,7,7,34,10,0,none,carralifs_sword,,400
+chapter,8,,,,,,,9,14,4,4,7,7,34,10,0,none,garlic shield,,400
+chapter,8,,,,,,,9,14,4,4,7,7,34,10,0,none,shield,,400
+chapter,8,,,,,,,9,14,4,4,7,7,35,10,0,health,,,400
+chapter,8,,,,,,,9,14,4,4,7,7,35,10,0,none,,,400
+chapter,8,,,,,,,9,14,4,4,7,7,35,10,0,none,carralifs_sword,,400
+chapter,8,,,,,,,9,14,4,4,7,7,35,10,0,none,garlic,,400
+chapter,8,,,,,,,9,14,4,4,7,7,35,10,0,none,shield,,400
+chapter,8,,,,,,,9,14,4,4,7,7,36,10,0,health,carralifs_sword,,400
+chapter,8,,,,,,,9,14,4,4,7,7,36,10,0,health,garlic,,400
+chapter,8,,,,,,,9,14,4,4,7,7,36,10,0,health,shield,,400
+chapter,8,,,,,,,9,14,4,4,7,7,36,10,0,none,carralifs_sword garlic,,400
+chapter,8,,,,,,,9,14,4,4,7,7,36,10,0,none,carralifs_sword shield,,400
+chapter,8,,,,,,,9,14,4,4,7,7,36,10,0,none,garlic shield,,400
+chapter,8,,,,,,,9,14,4,4,7,7,37,10,0,health,,,400
+chapter,8,,,,,,,9,14,4,4,7,7,37,10,0,none,carralifs_sword,,400
+chapter,8,,,,,,,9,14,4,4,7,7,37,10,0,none,garlic,,400
+chapter,8,,,,,,,9,14,4,4,7,7,37,10,0,none,shield,,400
+chapter,9,,,,,,,9,14,4,4,7,7,18,10,0,health,,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,18,10,0,none,carralifs_sword,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,18,10,0,none,garlic,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,19,10,0,none,,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,20,10,0,health,,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,20,10,0,none,carralifs_sword,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,20,10,0,none,garlic,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,21,10,0,none,,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,22,10,0,health,,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,22,10,0,none,carralifs_sword,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,22,10,0,none,garlic,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,23,10,0,none,,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,24,10,0,health,,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,24,10,0,none,carralifs_sword,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,24,10,0,none,garlic,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,25,10,0,none,,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,26,10,0,health,,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,26,10,0,none,carralifs_sword,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,26,10,0,none,garlic,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,27,10,0,none,,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,28,10,0,health,,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,28,10,0,none,carralifs_sword,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,28,10,0,none,garlic,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,29,10,0,none,,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,30,10,0,health,,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,30,10,0,none,carralifs_sword,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,30,10,0,none,garlic,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,31,10,0,none,,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,32,10,0,health,,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,32,10,0,none,carralifs_sword,,go_on
+chapter,9,,,,,,,9,14,4,4,7,7,33,10,0,none,,,go_on
+dice_game,3,,,,,,1,14,14,4,4,7,7,19,10,0,health,carralifs_sword shield,,no
+dice_game,3,,,,,,1,14,14,4,4,7,7,21,10,0,health,carralifs_sword shield,,no
+dice_game,3,,,,,,1,14,14,4,4,7,7,23,10,0,health,carralifs_sword shield,,no
+dice_game,3,,,,,,1,14,14,4,4,7,7,25,10,0,health,carralifs_sword shield,,no
+dice_game,3,,,,,,1,14,14,4,4,7,7,27,10,0,health,carralifs_sword shield,,yes
+dice_game,3,,,,,,1,14,14,4,4,7,7,29,10,0,health,carralifs_sword shield,,yes
+dice_game,3,,,,,,1,14,14,4,4,7,7,31,10,0,health,carralifs_sword shield,,yes
+dice_game,3,,,,,,1,14,14,4,4,7,7,35,10,0,health,carralifs_sword shield,,no
+dice_game,3,,,,,,1,14,14,4,4,7,7,37,10,0,health,carralifs_sword shield,,no
+dice_game,3,,,,,,2,14,14,4,4,7,7,21,10,0,health,carralifs_sword shield,,yes
+dice_game,3,,,,,,2,14,14,4,4,7,7,23,10,0,health,carralifs_sword shield,,yes
+dice_game,3,,,,,,2,14,14,4,4,7,7,25,10,0,health,carralifs_sword shield,,yes
+dice_game,3,,,,,,2,14,14,4,4,7,7,29,10,0,health,carralifs_sword shield,,yes
+dice_game,3,,,,,,2,14,14,4,4,7,7,31,10,0,health,carralifs_sword shield,,yes
+dice_game,3,,,,,,2,14,14,4,4,7,7,37,10,0,health,carralifs_sword shield,,no
+dice_game,3,,,,,,3,14,14,4,4,7,7,23,10,0,health,carralifs_sword shield,,yes
+dice_game,3,,,,,,3,14,14,4,4,7,7,25,10,0,health,carralifs_sword shield,,yes
+dice_game,3,,,,,,3,14,14,4,4,7,7,31,10,0,health,carralifs_sword shield,,yes
+dice_game,3,,,,,,4,14,14,4,4,7,7,25,10,0,health,carralifs_sword shield,,yes
+dice_game,3,,,,,,4,14,14,4,4,7,7,35,10,0,health,carralifs_sword shield,,no
+pawn_shop,7,,,,,,,9,14,4,4,7,7,18,10,0,health,garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,18,10,0,none,carralifs_sword garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,18,10,0,none,garlic shield,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,19,10,0,none,garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,20,10,0,health,garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,20,10,0,none,carralifs_sword garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,20,10,0,none,garlic shield,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,21,10,0,none,garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,22,10,0,health,garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,22,10,0,none,carralifs_sword garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,22,10,0,none,garlic shield,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,23,10,0,none,garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,24,10,0,health,garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,24,10,0,none,carralifs_sword garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,24,10,0,none,garlic shield,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,25,10,0,none,garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,26,10,0,health,garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,26,10,0,none,carralifs_sword garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,26,10,0,none,garlic shield,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,27,10,0,none,garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,28,10,0,health,garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,28,10,0,none,carralifs_sword garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,28,10,0,none,garlic shield,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,29,10,0,none,garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,30,10,0,health,garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,30,10,0,none,carralifs_sword garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,30,10,0,none,garlic shield,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,31,10,0,none,garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,32,10,0,health,garlic,,garlic
+pawn_shop,7,,,,,,,9,14,4,4,7,7,32,10,0,none,carralifs_sword garlic,,garlic
+pawn_shop,7,,,,,,,9,14,4,4,7,7,32,10,0,none,garlic shield,,garlic
+pawn_shop,7,,,,,,,9,14,4,4,7,7,33,10,0,none,garlic,,garlic
+pawn_shop,7,,,,,,,9,14,4,4,7,7,34,10,0,health,garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,34,10,0,none,carralifs_sword garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,34,10,0,none,garlic shield,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,35,10,0,none,garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,36,10,0,health,garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,36,10,0,none,carralifs_sword garlic,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,36,10,0,none,garlic shield,,leave
+pawn_shop,7,,,,,,,9,14,4,4,7,7,37,10,0,none,garlic,,leave
+shop,1,,,,,,,14,14,4,4,7,7,30,10,0,health,carralifs_sword shield,,leave

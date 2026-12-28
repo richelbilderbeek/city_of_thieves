@@ -27,8 +27,8 @@ INITIAL_CONDITION, INITIAL_SKILL, INITIAL_LUCK = 14, 4, 7
 START = State(INITIAL_CONDITION, INITIAL_SKILL, INITIAL_LUCK, INITIAL_LUCK, 30, 10, 0, "health",
               frozenset({"shield", "carralifs_sword"}), frozenset())
 HEADER = ("question,chapter,monster_index,monster_condition,other_monster_condition,"
-          "n_rounds_until_escape,n_dice_rounds_left,condition,initial_condition,skill,"
-          "initial_skill,luck,initial_luck,gold,provisions,n_arrows,potion,items,"
+          "n_rounds_until_escape,n_rounds_left_in_time,n_dice_rounds_left,condition,"
+          "initial_condition,skill,initial_skill,luck,initial_luck,gold,provisions,n_arrows,potion,items,"
           "monsters_fought,choice")
 DIE = range(1, 7)
 TWO_DICE = [a + b for a, b in product(DIE, DIE)]
@@ -85,12 +85,12 @@ class Game:
         assert abs(self.enter(1, START) - chance) < 1e-9
         return chance, self.rows
 
-    def choose(self, question, chapter, state, options, fight=("", "", "", ""), dice=""):
+    def choose(self, question, chapter, state, options, fight=("",) * 5, dice=""):
         """The chance to win with the best choice. The first is preferred when equal.
         The options are pairs of a name and a function that returns the chance to win"""
-        index, condition, other, rounds = fight
+        index, condition, other, rounds, in_time = fight
         items = sorted(state.items)
-        key = (question, chapter, index, condition, other, rounds, dice,
+        key = (question, chapter, index, condition, other, rounds, in_time, dice,
                state.condition, INITIAL_CONDITION, state.skill, INITIAL_SKILL, state.luck,
                state.initial_luck, state.gold, state.provisions, state.arrows,
                state.potion or "none", " ".join(items), " ".join(sorted(state.fought)))
@@ -184,10 +184,12 @@ class Game:
                 ("yes", with_luck)], fight)
         return self.choose("escape", chapter, state, [("no", stay), ("yes", leave)], fight)
 
-    def fight_one(self, chapter, state, index, monster, condition, until, escape, win):
+    def fight_one(self, chapter, state, index, monster, condition, until, escape, win,
+                  in_time="", win_too_late=None):
         """A fight, from the start of a round. 'until' is the number of rounds
-        until the player can escape, at the end of this round"""
-        key = ("one", chapter, state, index, condition, until)
+        until the player can escape, at the end of this round.
+        'in_time' is the number of rounds, including this one, to win in time"""
+        key = ("one", chapter, state, index, condition, until, in_time)
         if key in self.memory:
             return self.memory[key]
         _, monster_skill, damage, has_fire = monster
@@ -196,27 +198,29 @@ class Game:
         def next_round(after, monster_left, value):
             """The value of the next round, where 'value' is that of this round"""
             left = max(0, until - 1)
-            if (after, monster_left, left) == (state, condition, until):
+            next_in_time = "" if in_time == "" else max(0, in_time - 1)
+            if (after, monster_left, left, next_in_time) == (state, condition, until, in_time):
                 return value
-            return self.fight_one(chapter, after, index, monster, monster_left, left, escape, win)
+            return self.fight_one(chapter, after, index, monster, monster_left, left, escape, win,
+                                  next_in_time, win_too_late)
 
         def after_round(after, monster_left, value):
             if after.condition <= 0:
                 return 0.0
             if monster_left <= 0:
-                return win(after)
+                return win_too_late(after) if in_time == 0 else win(after)
 
             def end(now):
                 if now.condition <= 0:
                     return 0.0
-                return self.end_round(chapter, now, escape, (index, monster_left, "", rounds),
+                return self.end_round(chapter, now, escape, (index, monster_left, "", rounds, in_time),
                                       lambda: next_round(now, monster_left, value))
             if has_fire:
                 return 0.5 * end(after) + 0.5 * end(wound(after, 2))
             return end(after)
 
         hits, is_hit, equal = attack_chances(total_skill(state), monster_skill)
-        fight = (index, condition, "", rounds)
+        fight = (index, condition, "", rounds, in_time)
         value = 0.0
         for _ in range(10000):
             new = (hits * self.hit_monster(chapter, state, condition, fight,
@@ -254,14 +258,14 @@ class Game:
             def end(after):
                 if after.condition <= 0:
                     return 0.0
-                return self.end_round(chapter, after, escape, (0, shown, second[0], until),
+                return self.end_round(chapter, after, escape, (0, shown, second[0], until, ""),
                                       lambda: next_round(after, left, value))
             _, is_hit, _ = attack_chances(total_skill(now), second[2])
-            return (is_hit * self.be_hit(chapter, now, second[3], (1, second[0], shown, until), end)
+            return (is_hit * self.be_hit(chapter, now, second[3], (1, second[0], shown, until, ""), end)
                     + (1 - is_hit) * end(now))
 
         hits, is_hit, equal = attack_chances(total_skill(state), first[2])
-        fight = (0, condition, second[0], until)
+        fight = (0, condition, second[0], until, "")
         value = 0.0
         for _ in range(10000):
             new = (hits * self.hit_monster(chapter, state, condition, fight,
@@ -317,7 +321,10 @@ class Fights(Game):
 
     def chapter_7(self, state):
         return self.fight_one(7, state, 0, ("dragon", 6, 2, True), 6, 0, None,
-                              lambda s: self.enter(400, s))
+                              lambda s: self.enter(400, s), 5, lambda s: self.enter(8, s))
+
+    def chapter_8(self, state):
+        return self.enter(400, wound(state, 4))
 
 
 class ShopsAndGames(Game):

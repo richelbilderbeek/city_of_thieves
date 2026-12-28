@@ -122,6 +122,15 @@ void Helper::CreateGraph() const
       if (chapter.GetNextChapter() != -1)
       {
         f << i << "->" << chapter.GetNextChapter() << ";\n";
+        const auto& fighting = chapter.GetFighting();
+        if (fighting.GetEscapeToChapter() != -1)
+        {
+          f << i << "->" << fighting.GetEscapeToChapter() << " [ label=\"Escape\"];\n";
+        }
+        if (fighting.GetTooLateChapter() != -1)
+        {
+          f << i << "->" << fighting.GetTooLateChapter() << " [ label=\"Too late\"];\n";
+        }
       }
       else if (!chapter.GetLuck().GetLuckText().empty())
       {

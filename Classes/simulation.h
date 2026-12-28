@@ -28,6 +28,7 @@ struct SimulatedSituation
   int monster_condition{-1};
   int other_monster_condition{-1};
   int n_rounds_until_escape{-1};
+  int n_rounds_left_in_time{-1};
   int n_dice_rounds_left{-1};
   int condition{0};
   int initial_condition{0};

@@ -40,6 +40,10 @@ struct Question
   ///-1 if the player cannot escape
   int n_rounds_until_escape{-1};
 
+  ///The number of rounds, including this one, in which the player can still win
+  ///in time, 0 if it is too late, -1 if there is no hurry
+  int n_rounds_left_in_time{-1};
+
   ///The number of rounds that can still be played in the dice game,
   ///-1 when not playing it
   int n_dice_rounds_left{-1};

@@ -30,12 +30,19 @@ struct FightingChapter
   ///If the player escapes, which chapter will he/she go to? -1 if player cannot escape
   int GetEscapeToChapter() const noexcept { return m_escape_chapter; }
 
+  ///To which chapter does the story continue when the player wins too late? -1 if there is no hurry
+  int GetTooLateChapter() const noexcept { return m_too_late_chapter; }
+
   void SetEscapeToChapter(const int escape_to_chapter);
 
   void SetFightSequentially(const bool fight_sequentially) { m_fight_sequentially = fight_sequentially; }
 
   ///Set the monster that is picked at random, with its index in the list it is picked from
   void SetRandomMonster(const Monster& monster, const int monster_index);
+
+  ///Set the maximum number of rounds of the fight.
+  ///If the player wins later than that, the story continues at another chapter
+  void SetMaxRounds(const int max_rounds, const int too_late_chapter);
 
   void SetRoundsToEscape(const int rounds_to_escape);
 
@@ -52,9 +59,15 @@ struct FightingChapter
   ///Is the fight sequentially (one after one) or are the monster fought both at the same time?
   bool m_fight_sequentially;
 
+  ///The number of rounds in which the player must win, if there is a chapter for being too late
+  int m_max_rounds;
+
   std::vector<Monster> m_monsters;
 
   int m_rounds_to_escape;
+
+  ///The chapter that follows if the player wins too late, -1 if there is no hurry
+  int m_too_late_chapter;
 
   mutable bool m_verbose;
 

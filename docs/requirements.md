@@ -242,7 +242,7 @@ How the game plays by itself, for
 | R15.8 | The simulation saves the number of games played and won per character to a file | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L135) |
 | R15.9 | The fraction of games won in the example games of the article matches the calculated chance to win | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L89) |
 | R15.10 | The actual game cannot be simulated until the article is written, as its author must not know the results before that | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L206) |
-| R15.11 | The simulation supports all features of the game: shops, the pawn shop, the ball, dice and pill games, fighting two monsters at once, random monsters, random changes and options that depend on the monsters fought | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L213) |
+| R15.11 | The simulation supports all features of the game: shops, the pawn shop, the ball, dice and pill games, fighting two monsters at once, fights with a maximum number of rounds, random monsters, random changes and options that depend on the monsters fought | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L213) |
 | R15.12 | If a file or argument is incorrect, the simulation stops with an error | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L283) |
 
 <!-- markdownlint-enable MD013 -->

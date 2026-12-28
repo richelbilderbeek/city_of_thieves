@@ -15,6 +15,9 @@
   the console version can play by itself, using choices from a file.
   See [the documentation](misc/simulation.md)
 - Website: describe [all items and status effects](misc/items.md)
+- Fix [#6](https://github.com/richelbilderbeek/city_of_thieves/issues/6):
+  when the fight at the gate lasts more than six rounds,
+  more guards are attracted, as in the book
 - The inventory shows how many monsters are fought
 - Fix: monsters with the same name can be fought more than once
 - Fix: can always walk back to the stairs on the fourth floor of the tower

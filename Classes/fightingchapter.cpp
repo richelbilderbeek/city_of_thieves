@@ -15,8 +15,10 @@ FightingChapter::FightingChapter(Chapter& chapter)
     m_escape_chapter{-1},
     m_first_monster_index{0},
     m_fight_sequentially{true},
+    m_max_rounds{0},
     m_monsters{},
     m_rounds_to_escape{1000},
+    m_too_late_chapter{-1},
     m_verbose{false}
 {
 
@@ -29,7 +31,8 @@ void FightingChapter::AddMonster(const Monster& monster)
 
 void FightingChapter::Do(Character& character) const
 {
-
+  //In the story, only fights with one monster have a maximum number of rounds
+  assert(m_too_late_chapter == -1 || m_monsters.size() == 1);
   if (DoFightSequentially())
   {
     DoFight(GetMonsters(),character);
@@ -56,7 +59,7 @@ void FightingChapter::DoFight(std::vector<Monster> monsters, Character& characte
     const int n_chapters_after{static_cast<int>(character.GetChapters().size())};
     if (n_chapters_after != n_chapters_before)
     {
-      //Character escaped
+      //Character escaped or won too late
       return;
     }
 
@@ -181,7 +184,8 @@ void FightingChapter::DoFight(
   const Helper h;
   const std::string monster_name{h.ToPretty(monster.GetName())};
 
-  for (int round = 1; ; ++round)
+  int round{1};
+  for ( ; ; ++round)
   {
     if (IsDead(character)) break;
     if (monster.IsDead()) break;
@@ -279,6 +283,10 @@ void FightingChapter::DoFight(
     character.AddHasFought(monster.GetName());
     assert(character.HasFought(monster.GetName()));
     m_chapter.ShowText("You defeated the " + monster_name + "!\n");
+    if (m_too_late_chapter != -1 && round > m_max_rounds)
+    {
+      character.SetChapter(m_too_late_chapter);
+    }
   }
   m_chapter.Wait();
 }
@@ -300,6 +308,10 @@ Question FightingChapter::CreateQuestion(
   if (m_escape_chapter != -1)
   {
     question.n_rounds_until_escape = std::max(0, m_rounds_to_escape - round);
+  }
+  if (m_too_late_chapter != -1)
+  {
+    question.n_rounds_left_in_time = std::max(0, m_max_rounds - round + 1);
   }
   return question;
 }
@@ -371,6 +383,14 @@ void FightingChapter::SetEscapeToChapter(const int escape_to_chapter)
   m_escape_chapter = escape_to_chapter;
   assert(m_escape_chapter > 0);
 
+}
+
+void FightingChapter::SetMaxRounds(const int max_rounds, const int too_late_chapter)
+{
+  m_max_rounds = max_rounds;
+  m_too_late_chapter = too_late_chapter;
+  assert(m_max_rounds > 0);
+  assert(m_too_late_chapter > 0);
 }
 
 void FightingChapter::SetRoundsToEscape(const int rounds_to_escape)

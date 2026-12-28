@@ -22,7 +22,7 @@ namespace {
 const std::string example_games{"ClassesTest/example_games/"};
 const std::string strategy_header{
   "question,chapter,monster_index,monster_condition,other_monster_condition,"
-  "n_rounds_until_escape,n_dice_rounds_left,"
+  "n_rounds_until_escape,n_rounds_left_in_time,n_dice_rounds_left,"
   "condition,initial_condition,skill,initial_skill,luck,initial_luck,"
   "gold,provisions,n_arrows,potion,items,monsters_fought,choice\n"
 };
@@ -159,14 +159,14 @@ BOOST_AUTO_TEST_CASE(simulation_never_guesses)
   };
   // Chapter 74 is not present
   BOOST_CHECK(Contains(
-    play("chapter,1,,,,,," + healthy + "go_on\n"),
-    "situation 'chapter,74,,,,,,14,14,4,4,7,7,30,10,0,health,carralifs_sword shield,' is not in"
+    play("chapter,1,,,,,,," + healthy + "go_on\n"),
+    "situation 'chapter,74,,,,,,,14,14,4,4,7,7,30,10,0,health,carralifs_sword shield,' is not in"
   ));
   // Chapter 74 has no option to go to chapter 400, nor to go on
   for (const std::string choice: { "400", "go_on" })
   {
     BOOST_CHECK(Contains(
-      play("chapter,1,,,,,," + healthy + "go_on\nchapter,74,,,,,," + healthy + choice + "\n"),
+      play("chapter,1,,,,,,," + healthy + "go_on\nchapter,74,,,,,,," + healthy + choice + "\n"),
       "choice '" + choice + "' must match exactly one option"
     ));
   }
@@ -187,12 +187,12 @@ BOOST_AUTO_TEST_CASE(simulation_can_make_all_choices)
   {
     // The player has 10003 skill, hence always hits
     const std::string rows{
-      "chapter,1,,,,,,14,14,10000,10000,12,12,30,10,0,skill," + items + "go_on\n"
-      "chapter,2,,,,,,10,14,9999,10000,12,12,30,10,0,skill," + items + "eat\r\n"
-      "chapter,2,,,,,,14,14,9999,10000,12,12,30,9,0,skill," + items + "drink\n"
-      "use_luck_after_hit,2,0,5,,0,,14,14,10000,10000,12,12,30,9,0,none," + items + "yes\n"
-      "escape,2,0,1,,0,,14,14,10000,10000,11,12,30,9,0,none," + items + escape + "\n"
-      "use_luck_when_escaping,2,0,1,,0,,14,14,10000,10000,11,12,30,9,0,none," + items + "no\n"
+      "chapter,1,,,,,,,14,14,10000,10000,12,12,30,10,0,skill," + items + "go_on\n"
+      "chapter,2,,,,,,,10,14,9999,10000,12,12,30,10,0,skill," + items + "eat\r\n"
+      "chapter,2,,,,,,,14,14,9999,10000,12,12,30,9,0,skill," + items + "drink\n"
+      "use_luck_after_hit,2,0,5,,0,,,14,14,10000,10000,12,12,30,9,0,none," + items + "yes\n"
+      "escape,2,0,1,,0,,,14,14,10000,10000,11,12,30,9,0,none," + items + escape + "\n"
+      "use_luck_when_escaping,2,0,1,,0,,,14,14,10000,10000,11,12,30,9,0,none," + items + "no\n"
     };
     const auto strategy = ReadStrategy(files.Create("strategy.csv", strategy_header + rows));
     return Simulation(files.GetFolder(), strategy).CountWins(
@@ -211,8 +211,8 @@ BOOST_AUTO_TEST_CASE(actual_game_cannot_be_simulated)
 }
 
 /// Tests R15.11: The simulation supports all features of the game: shops, the pawn shop, the ball, dice
-/// and pill games, fighting two monsters at once, random monsters, random changes and options that depend
-/// on the monsters fought
+/// and pill games, fighting two monsters at once, fights with a maximum number of rounds, random monsters,
+/// random changes and options that depend on the monsters fought
 BOOST_AUTO_TEST_CASE(simulation_supports_all_features)
 {
   // Each made-up game has the best choices of one character in its strategy file,
@@ -249,10 +249,10 @@ BOOST_AUTO_TEST_CASE(choice_can_mention_what_is_given_up)
   const auto play = [&](const std::string& choice)
   {
     const auto strategy = ReadStrategy(files.Create("strategy.csv", strategy_header
-      + "chapter,1,,,,,," + before + "10,0,health,carralifs_sword shield,," + choice + "\n"
-      + "chapter,2,,,,,," + before + "10,0,health,carralifs_sword,,400\n"
-      + "chapter,2,,,,,," + before + "10,0,health,shield,,3\n"
-      + "chapter,2,,,,,," + before + "8,0,health,carralifs_sword shield,,3\n"
+      + "chapter,1,,,,,,," + before + "10,0,health,carralifs_sword shield,," + choice + "\n"
+      + "chapter,2,,,,,,," + before + "10,0,health,carralifs_sword,,400\n"
+      + "chapter,2,,,,,,," + before + "10,0,health,shield,,3\n"
+      + "chapter,2,,,,,,," + before + "8,0,health,carralifs_sword shield,,3\n"
     ));
     return CountWins(files.GetFolder(), strategy, 1);
   };
@@ -273,7 +273,7 @@ BOOST_AUTO_TEST_CASE(endless_strategy_gives_an_error)
   files.Create("65.txt", "@\nnormal\noption Again @ goto 65\noption Stop @ goto 400\n");
   files.Create("400.txt", "@\ngame_won\n");
   const auto strategy = ReadStrategy(files.Create("strategy.csv", strategy_header
-    + "chapter,65,,,,,," + healthy + "65\n"
+    + "chapter,65,,,,,,," + healthy + "65\n"
   ));
   BOOST_CHECK(Contains(
     GetError([&]() { CountWins(files.GetFolder(), strategy, 1); }), "does not end"
@@ -284,17 +284,17 @@ BOOST_AUTO_TEST_CASE(endless_strategy_gives_an_error)
 BOOST_AUTO_TEST_CASE(incorrect_files_and_arguments_give_an_error)
 {
   const TempFiles files;
-  const std::string start{"chapter,1,,,,,,"};
+  const std::string start{"chapter,1,,,,,,,"};
   const std::string row{start + healthy + "go_on\n"};
   const std::map<std::string, std::string> errors{
     { row + row, "is present more than once" },
     { start + healthy + "jump\n", "unknown choice 'jump'" },
-    { "escape,1,0,1,,0,," + healthy + "go_on\n", "unknown choice 'go_on'" },
-    { "other,1,,,,,," + healthy + "go_on\n", "unknown question 'other'" },
-    { "chapter,one,,,,,," + healthy + "go_on\n", "'one' must be a whole number" },
+    { "escape,1,0,1,,0,,," + healthy + "go_on\n", "unknown choice 'go_on'" },
+    { "other,1,,,,,,," + healthy + "go_on\n", "unknown question 'other'" },
+    { "chapter,one,,,,,,," + healthy + "go_on\n", "'one' must be a whole number" },
     { start + "14,14,4,4,7,7,30,10,0,beer,shield,,go_on\n", "unknown potion 'beer'" },
     { start + "14,14,4,4,7,7,30,10,0,health,spaceship,,go_on\n", "unknown item 'spaceship'" },
-    { "shop,1,,,,,," + healthy + "beer\n", "unknown choice 'beer'" },
+    { "shop,1,,,,,,," + healthy + "beer\n", "unknown choice 'beer'" },
     { start + healthy + "2 beer\n", "unknown choice '2 beer'" },
     { "chapter,1\n", "wrong number of columns" }
   };

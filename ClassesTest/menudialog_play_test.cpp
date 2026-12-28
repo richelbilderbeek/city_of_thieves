@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <cstdlib>
 #include <filesystem>
+#include <sstream>
+#include <fstream>
 #include <string>
 #include <vector>
 
@@ -63,7 +65,11 @@ BOOST_AUTO_TEST_CASE(test_menu_dialog_execute)
   menu.Execute();
   BOOST_CHECK(observer.m_index == observer.m_script.size());
   BOOST_CHECK(observer.m_n_character_changes > 0);
-  BOOST_CHECK(std::filesystem::exists("Graph.dot"));
+  std::ifstream file("Graph.dot");
+  std::stringstream graph;
+  graph << file.rdbuf();
+  BOOST_CHECK(graph.str().find("10->130 [ label=\"Too late\"]") != std::string::npos);
+  BOOST_CHECK(graph.str().find("140->282 [ label=\"Escape\"]") != std::string::npos);
 }
 
 BOOST_AUTO_TEST_CASE(test_menu_dialog_without_auto_combat)

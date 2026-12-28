@@ -36,7 +36,7 @@ This does not change the results, as each character has its own seed.
 All files are comma-separated.
 
 - Characters: `condition,skill,luck,potion,seed`
-- Strategy: `question,chapter,monster_index,monster_condition,other_monster_condition,n_rounds_until_escape,n_dice_rounds_left,condition,initial_condition,skill,initial_skill,luck,initial_luck,gold,provisions,n_arrows,potion,items,monsters_fought,choice`
+- Strategy: `question,chapter,monster_index,monster_condition,other_monster_condition,n_rounds_until_escape,n_rounds_left_in_time,n_dice_rounds_left,condition,initial_condition,skill,initial_skill,luck,initial_luck,gold,provisions,n_arrows,potion,items,monsters_fought,choice`
 - Results: `condition,skill,luck,potion,n_games,n_games_won`
 
 Column                   |Description
@@ -46,6 +46,7 @@ Column                   |Description
 `monster_condition`      |The condition of that monster, before the choice has an effect. Empty when not in a fight
 `other_monster_condition`|When fighting two monsters at once: the condition of the other monster, 0 if it has just been defeated. Empty otherwise
 `n_rounds_until_escape`  |The number of rounds until the player can escape, 0 if this is possible now. Empty when not in a fight or if the player cannot escape
+`n_rounds_left_in_time`  |The number of rounds, including the current one, in which the player can still win in time, 0 if it is too late. Empty when not in a fight or if the fight has no maximum number of rounds
 `n_dice_rounds_left`     |The number of rounds that can still be played in the dice game. Empty when not playing it
 `condition`              |The condition of the player, before the choice has an effect
 `skill`, `luck`          |The base values, i.e. without that of the equipment
