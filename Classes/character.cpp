@@ -228,7 +228,7 @@ int Character::GetSkill() const noexcept
   int shield_value = 0;
   if (HasItem(*this, Item::shield_with_tower_crest)) { shield_value = 0; } //Cursed, adds no skill
   else if (HasItem(*this, Item::shield_with_unicorn_crest)) { shield_value = 3; }
-  else if (HasItem(*this, Item::magnificent_shield)) { shield_value = 1; } //Also adds 1 attack strength
+  else if (HasItem(*this, Item::magnificent_shield)) { shield_value = 2; } //Also adds 1 attack strength
   else if (HasItem(*this, Item::shield)) { shield_value = 1; }
 
   int sword_value = 0;
@@ -363,18 +363,18 @@ std::string Character::ShowInventory()
     s << " * " << ToPrettyStr(Item::shield_with_tower_crest) << ": +0 (equipped, cursed)\n";
 
     if (HasItem(*this, Item::shield_with_unicorn_crest)) { s << " * " << ToPrettyStr(Item::shield_with_unicorn_crest) << ": +3\n"; }
-    if (HasItem(*this, Item::magnificent_shield)) { s << " * " << ToPrettyStr(Item::magnificent_shield) << ": +1\n"; }
+    if (HasItem(*this, Item::magnificent_shield)) { s << " * " << ToPrettyStr(Item::magnificent_shield) << ": +2\n"; }
     if (HasItem(*this, Item::shield)) { s << " * " << ToPrettyStr(Item::shield) << ": +1\n"; }
   }
   else if (HasItem(*this, Item::shield_with_unicorn_crest))
   {
     s << " * " << ToPrettyStr(Item::shield_with_unicorn_crest) << ": +3 (equipped)\n";
-    if (HasItem(*this, Item::magnificent_shield)) { s << " * " << ToPrettyStr(Item::magnificent_shield) << ": +1\n"; }
+    if (HasItem(*this, Item::magnificent_shield)) { s << " * " << ToPrettyStr(Item::magnificent_shield) << ": +2\n"; }
     if (HasItem(*this, Item::shield)) { s << " * " << ToPrettyStr(Item::shield) << ": +1\n"; }
   }
   else if (HasItem(*this, Item::magnificent_shield))
   {
-    if (HasItem(*this, Item::magnificent_shield)) { s << " * " << ToPrettyStr(Item::magnificent_shield) << ": +1 (equipped)\n"; }
+    if (HasItem(*this, Item::magnificent_shield)) { s << " * " << ToPrettyStr(Item::magnificent_shield) << ": +2 (equipped)\n"; }
     if (HasItem(*this, Item::shield)) { s << " * " << ToPrettyStr(Item::shield) << ": +1\n"; }
   }
   else if (HasItem(*this, Item::shield))

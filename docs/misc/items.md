@@ -29,7 +29,7 @@ lotus_flower                  |:heavy_exclamation_mark: Essential item
 luck_potion                   |:smile: One of the three initial potions
 magic_elven_boots             |:smile: +1 skill
 magic_helmet                  |:smile: +1 attack
-magnificent_shield            |:smile: +1 attack, adds as much skill as the initial shield
+magnificent_shield            |:smile: +2 skill, +1 attack
 meat_hook                     |:neutral_face: Useless
 merchant_pass                 |:smile: Useful without cost
 mirror                        |:neutral_face: Useless
@@ -42,7 +42,7 @@ ring_of_the_golden_eye        |:heavy_exclamation_mark: Essential item
 set_of_keys                   |:neutral_face: Useless
 shield                        |:smile: Initial item
 shield_with_tower_crest       |:angry: Harmful: adds no skill, where the initial shield adds 1
-shield_with_unicorn_crest     |:smile: Useful: +3 skill, +1 luck
+shield_with_unicorn_crest     |:smile: Useful: +3 skill, +1 attack
 silver_arrow                  |:heavy_exclamation_mark: Essential item
 silver_chalice                |:neutral_face: Useless
 silver_flute                  |:neutral_face: Useless
