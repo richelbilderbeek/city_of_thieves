@@ -6,6 +6,13 @@ Great!
 
 See [how to contribute](CONTRIBUTING.md).
 
+## Why is City of Thieves not on Steam?
+
+Because of legal issues.
+Even though the publisher allows me to use the verbatim text for my games
+(as long as these are free),
+it is unknown if Steam thinks this is good enough.
+
 ## Technical
 
 ### What are all those files in the folder `Files`?
