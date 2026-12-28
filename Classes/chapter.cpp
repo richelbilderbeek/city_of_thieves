@@ -310,11 +310,8 @@ void Chapter::Do(Character& character) const
 
       auto options = GetOptions().GetValidOptions(character);
 
-      //Add (1) showing inventory (2) eating provision (3) drinking potion,
-      //also when the story has only one option
-      options.push_back(CreateShowInventoryOption());
-      if (character.GetProvisions() > 0) { options.push_back(CreateEatProvisionOption()); }
-      if (character.HasPotion()) { options.push_back(CreateDrinkPotionOption()); }
+      //Also when the story has only one option
+      AddRestOptions(options, character);
 
       if (m_verbose) { std::clog << "Do the request" << std::endl; }
 
@@ -324,23 +321,7 @@ void Chapter::Do(Character& character) const
       if (m_verbose) { std::clog << "Done the request" << std::endl; }
 
       ShowText("\n");
-      if (chosen.GetConsequence().GetType() == ConsequenceType::show_inventory)
-      {
-        //Showing the inventory is trivial
-        this->ShowText(character.ShowInventory());
-        continue;
-      }
-      if (chosen.GetConsequence().GetType() == ConsequenceType::eat_provision)
-      {
-        character.ChangeProvisions(-1);
-        character.ChangeCondition(4);
-        continue;
-      }
-      if (chosen.GetConsequence().GetType() == ConsequenceType::drink_potion)
-      {
-        character.DrinkPotion();
-        continue;
-      }
+      if (DoRestOption(chosen, character)) { continue; }
 
       chosen.DoChoose(character);
       assert(m_consequence.GetNextChapter() == -1);
@@ -411,6 +392,47 @@ void Chapter::Do(Character& character) const
   }
 
   ShowText(m_bye_text);
+
+  if (GetType() == ChapterType::fight) { Rest(character); }
+}
+
+void Chapter::AddRestOptions(std::vector<Option>& options, const Character& character)
+{
+  options.push_back(CreateShowInventoryOption());
+  if (character.GetProvisions() > 0) { options.push_back(CreateEatProvisionOption()); }
+  if (character.HasPotion()) { options.push_back(CreateDrinkPotionOption()); }
+}
+
+bool Chapter::DoRestOption(const Option& option, Character& character) const
+{
+  switch (option.GetConsequence().GetType())
+  {
+    case ConsequenceType::show_inventory:
+      ShowText(character.ShowInventory());
+      return true;
+    case ConsequenceType::eat_provision:
+      character.ChangeProvisions(-1);
+      character.ChangeCondition(4);
+      return true;
+    case ConsequenceType::drink_potion:
+      character.DrinkPotion();
+      return true;
+    default:
+      return false;
+  }
+}
+
+void Chapter::Rest(Character& character) const
+{
+  while (character.GetProvisions() > 0 || character.HasPotion())
+  {
+    ShowText("\nThe fight is over. You can rest.\n");
+    std::vector<Option> options{CreateContinueOption()};
+    AddRestOptions(options, character);
+    const Option chosen{RequestOption(options)};
+    ShowText("\n");
+    if (!DoRestOption(chosen, character)) { return; }
+  }
 }
 
 Option Chapter::RequestOption(const std::vector<Option>& options) const

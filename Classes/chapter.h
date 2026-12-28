@@ -111,6 +111,15 @@ struct Chapter
 
   mutable bool m_verbose;
 
+  ///Add the options to show the inventory, eat a provision and drink a potion
+  static void AddRestOptions(std::vector<Option>& options, const Character& character);
+
+  ///Show the inventory, eat a provision or drink a potion.
+  ///Returns false if the option is something else
+  bool DoRestOption(const Option& option, Character& character) const;
+
+  ///Let the player eat and drink after a fight
+  void Rest(Character& character) const;
 };
 
 /// Summarize a normal chapter in a few words

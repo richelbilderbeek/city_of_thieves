@@ -109,6 +109,12 @@ Option Walkthrough::RequestOption(const std::vector<Option>& options)
   }
 
 
+  //Do not rest after a fight
+  if (options[0].GetText() == CreateContinueOption().GetText())
+  {
+    return options[0];
+  }
+
   //If the story has only one option, choose it
   const auto is_story = [](const Option& option)
   {

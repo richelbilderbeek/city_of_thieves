@@ -597,7 +597,8 @@ BOOST_AUTO_TEST_CASE(auto_combat_does_not_ask_to_use_luck)
     ScriptedObserver observer({}, seed);
     chapter.SetObserver(&observer);
     Dice::Get()->SetSeed(seed);
-    Character c(7, 100, 12, Item::luck_potion, true);
+    // Not a luck potion, as drinking it after the fight increases luck
+    Character c(7, 100, 12, Item::stamina_potion, true);
     c.SetObserver(&observer);
     chapter.Do(c);
     BOOST_CHECK(observer.m_text.find("Do you want to use luck?") == std::string::npos);
@@ -741,6 +742,14 @@ BOOST_AUTO_TEST_CASE(can_use_luck_when_escaping)
     // Auto combat does not use luck
     BOOST_CHECK(has_damage(escape(chapter_number, 1000, true), 2));
   }
+}
+
+/// R9.6: Gold and provisions never become negative
+BOOST_AUTO_TEST_CASE(gold_never_becomes_negative)
+{
+  Character c(7, 20, 12, Item::luck_potion);
+  c.ChangeGold(-c.GetGold() - 1);
+  BOOST_CHECK_EQUAL(c.GetGold(), 0);
 }
 
 #pragma GCC diagnostic pop

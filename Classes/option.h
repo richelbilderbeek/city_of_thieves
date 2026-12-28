@@ -44,6 +44,7 @@ struct Option
 };
 
 
+Option CreateContinueOption();
 Option CreateDrinkPotionOption();
 Option CreateEatProvisionOption();
 Option CreateLeaveOption();

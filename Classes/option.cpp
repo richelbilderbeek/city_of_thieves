@@ -55,6 +55,12 @@ std::vector<Option> CreateInitialPotionOptions()
   return options;
 }
 
+Option CreateContinueOption()
+{
+  Option option("Continue",CreateLeaveConsequence());
+  return option;
+}
+
 Option CreateDrinkPotionOption()
 {
   Option option("Drink potion",CreateDrinkPotionConsequence());

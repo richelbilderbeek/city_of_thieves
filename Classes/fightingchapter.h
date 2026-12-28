@@ -54,6 +54,9 @@ struct FightingChapter
   void DoFight(std::vector<Monster> monsters,Character& character) const;
   void DoFight(Monster monster,Character& character) const;
   void DoFightTwoMonsters(std::vector<Monster> monsters,Character& character) const;
+
+  ///Flee from the fight, which costs some condition. The player can use luck
+  void Escape(Character& character) const;
 };
 
 #endif // FIGHTINGCHAPTER_H

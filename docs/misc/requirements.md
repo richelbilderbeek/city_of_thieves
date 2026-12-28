@@ -108,7 +108,7 @@ R8.2|Drinking the dexterity potion restores the base skill to its initial value|
 R8.3|Drinking the stamina potion restores the condition to its initial value|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/character.cpp#L195), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/ClassesTest/edge_cases_test.cpp#L107)
 R8.4|Drinking the luck potion increases the initial luck by one, then restores the base luck to that value|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/character.cpp#L201)
 R8.5|A potion can be used once|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L84), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/character.cpp#L203)
-R8.6|The player can eat and drink at any time, except in a battle|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L66)
+R8.6|The player can eat and drink at any time, except in a battle: when the story gives an option and after a fight|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L66)
 
 ## R9. Inventory
 
@@ -137,7 +137,7 @@ R10.4|After each wound, the player can use luck, unless auto combat is used|[1](
 R10.5|Using luck after wounding a monster: with luck the monster loses 2 extra condition points, without luck 1 less|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L50)
 R10.6|Using luck after being wounded: with luck the player loses 1 condition point less, without luck 1 more|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L52)
 R10.7|The player is not asked to use luck when it cannot change the outcome of the battle|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/docs/NEWS.md#L29), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/fightingchapter.cpp#L259)
-R10.8|The player can only escape when the story allows it. Escaping costs 2 condition points|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L34), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/fightingchapter.cpp#L205)
+R10.8|The player can only escape when the story allows it. Escaping costs 2 condition points. The player can use luck on this wound: with luck it costs 1 point less, without luck 1 more|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L34), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/fightingchapter.cpp#L205)
 R10.9|Multiple monsters are fought one after another, or at the same time. In the latter case, all monsters attack in each round, yet the player can wound only one|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L36), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/fightingchapter.cpp#L64)
 R10.10|A monster with a fiery breath does 2 extra damage per round, with a chance of one half|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/fightingchapter.cpp#L320), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/ClassesTest/edge_cases_test.cpp#L222)
 R10.11|The silver scorpion brooch restores 1 condition point after each battle, yet does not resurrect the player|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/fightingchapter.cpp#L39), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/docs/NEWS.md#L42)
@@ -206,14 +206,11 @@ R14.9|The key that the innkeeper gives in the introduction is called a room key,
 
 ## Contradictions
 
-Places where the sources disagree.
+Places where the sources disagree are listed here.
 The requirements above follow the book, which is considered canon,
 except for [its known errors](#r14-errors-in-the-book).
 After that, these follow the manual and the story, not the code.
 
-Requirement|Contradiction|Source
----|---|---
-R10.8|According to the manual, luck can be used when escaping, but it marks this as a to-do. The code does not do this|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L34)
-R8.6|The code only allows this when the story gives an option. When the story goes on without one, the player cannot eat or drink. For example, the fight in chapter 311 is directly followed by the fight in chapter 405|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/chapter.cpp#L314)
+There are currently no known contradictions.
 
 <!-- markdownlint-enable MD013 -->

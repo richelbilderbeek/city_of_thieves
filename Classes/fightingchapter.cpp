@@ -205,10 +205,7 @@ void FightingChapter::DoFightTwoMonsters(std::vector<Monster> monsters,Character
       );
       if (selected_option.GetConsequence().GetType() == ConsequenceType::yes)
       {
-        m_chapter.ShowText("You escaped and took 2 damage.\n");
-        assert(m_escape_chapter > -1);
-        character.SetChapter(m_escape_chapter);
-        character.ChangeCondition(-2);
+        Escape(character);
         return;
       }
     }
@@ -367,14 +364,30 @@ void FightingChapter::DoFight(Monster monster,Character& character) const
   }
   else
   {
-    assert(m_escape_chapter > -1);
     assert(character.GetCondition() > 2);
-    character.ChangeCondition(-2);
-    m_chapter.ShowText("You escaped and took 2 damage.\n");
-    character.SetChapter(m_escape_chapter);
+    Escape(character);
     return;
   }
   m_chapter.Wait();
+}
+
+void FightingChapter::Escape(Character& character) const
+{
+  assert(m_escape_chapter > -1);
+  m_chapter.ShowText("You are wounded as you flee.\n");
+  int damage{2};
+  if (!character.GetAutoAttack())
+  {
+    m_chapter.ShowText("Do you want to use luck?\n");
+    const Option selected_option{m_chapter.RequestOption(CreateYesNoOptions())};
+    if (selected_option.GetConsequence().GetType() == ConsequenceType::yes)
+    {
+      damage += (character.TestLuck() ? -1 : 1);
+    }
+  }
+  character.ChangeCondition(-damage);
+  m_chapter.ShowText("You escaped and took " + Helper().ToStr(damage) + " damage.\n");
+  character.SetChapter(m_escape_chapter);
 }
 
 void FightingChapter::SetEscapeToChapter(const int escape_to_chapter)
