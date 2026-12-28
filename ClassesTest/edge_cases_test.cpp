@@ -484,4 +484,27 @@ BOOST_AUTO_TEST_CASE(cursed_shield_adds_no_skill)
   BOOST_CHECK_EQUAL(c.GetSkill(), skill_with_cursed_shield);
 }
 
+/// R7.6: To test your skill, two dice are rolled. The test succeeds
+/// if the sum is equal to or less than the skill score
+BOOST_AUTO_TEST_CASE(dice_equal_to_skill_is_a_success)
+{
+  // Skill given by the initial shield and sword
+  const int equipment_skill{
+    Character(0, 20, 12, Item::luck_potion).GetSkill()
+  };
+  for (int seed = 0; seed != 20; ++seed)
+  {
+    Dice::Get()->SetSeed(seed);
+    const int first_throw{Dice::Get()->Throw()};
+    const int sum{first_throw + Dice::Get()->Throw()};
+    Character skilled(sum - equipment_skill, 20, 12, Item::luck_potion);
+    BOOST_REQUIRE_EQUAL(skilled.GetSkill(), sum);
+    Dice::Get()->SetSeed(seed);
+    BOOST_CHECK(skilled.TestSkill());
+    Character unskilled(sum - 1 - equipment_skill, 20, 12, Item::luck_potion);
+    Dice::Get()->SetSeed(seed);
+    BOOST_CHECK(!unskilled.TestSkill());
+  }
+}
+
 #pragma GCC diagnostic pop
