@@ -592,4 +592,87 @@ BOOST_AUTO_TEST_CASE(player_starts_without_a_lantern)
   BOOST_CHECK(!HasItem(Character(7, 20, 12, Item::luck_potion), Item::lantern));
 }
 
+/// Helps to test R9.7: When the player loses a random item, any item can be lost, including the sword.
+/// Events in the story are remembered as items, yet cannot be lost
+BOOST_AUTO_TEST_CASE(events_cannot_be_lost)
+{
+  for (const Item loss: { Item::two_random_items, Item::random_item_or_one_gold })
+  {
+    Consequence consequence;
+    consequence.AddItemToRemove(loss);
+    for (int seed = 0; seed != 50; ++seed)
+    {
+      Dice::Get()->SetSeed(seed);
+      Character c(7, 20, 12, Item::luck_potion);
+      c.AddItem(Item::seen_mummy);
+      c.AddItem(Item::lifted_goblet_a);
+      consequence.Apply(c);
+      BOOST_CHECK(HasItem(c, Item::seen_mummy));
+      BOOST_CHECK(HasItem(c, Item::lifted_goblet_a));
+      BOOST_CHECK(c.GetItems().size() < 5 || c.GetGold() == 29);
+    }
+  }
+}
+
+/// Helps to test R10.7: The player is not asked to use luck when it cannot change the outcome of the
+/// battle. Here tested for two monsters at the same time
+BOOST_AUTO_TEST_CASE(no_useless_questions_when_fighting_two_monsters)
+{
+  const auto fight = [](const int skill, const int condition, const std::string& monster)
+  {
+    ScriptedObserver observer(std::vector<std::string>(100, "No"));
+    Character c(skill, condition, 12, Item::stamina_potion, false);
+    Dice::Get()->SetSeed(42);
+    Do(Chapter(1000, "@ fight escape 0 3 fight_both " + monster + " monster bat 1 2 2 goto 2"),
+      c, observer);
+    return observer.m_text;
+  };
+  // Each monster is killed by one hit
+  BOOST_CHECK(!Contains(fight(100, 20, "monster rat 1 2 2"), "Do you want to use luck?"));
+  // The player cannot survive a hit. When dead, nothing can be chosen
+  const std::string text{fight(-100, 1, "monster rat 1 2 2")};
+  BOOST_CHECK(!Contains(text, "Do you want to use luck?"));
+  BOOST_CHECK(!Contains(text, "Do you want to escape?"));
+}
+
+/// Helps to test R10.8: Escaping costs 2 condition points. The player can use luck on this wound.
+/// Hence, a player with 2 condition can escape when using luck, but not with auto combat
+BOOST_AUTO_TEST_CASE(can_escape_with_two_condition_when_using_luck)
+{
+  const std::string monsters{"monster rat 1 9 2 monster bat 1 9 2 goto 2"};
+  for (const std::string type: { "", "fight_both " })
+  {
+    for (const bool auto_combat: { false, true })
+    {
+      ScriptedObserver observer({ "Continue" });
+      observer.m_script = { "No", "Yes", "Yes" }; // No luck for the hit, escape and use luck
+      if (auto_combat) { observer.m_script = { "Yes" }; }
+      // Too strong to be hit, always lucky
+      Character c(100, 20, 1000, Item::dexterity_potion, auto_combat);
+      c.SetObserver(&observer);
+      c.ChangeProvisions(-10);
+      c.ChangeCondition(-18);
+      Do(Chapter(1000, "@ fight escape 1 3 " + type + monsters), c, observer);
+      BOOST_CHECK_EQUAL(GetCurrentChapter(c), auto_combat ? 2 : 3);
+      BOOST_CHECK_EQUAL(c.GetCondition(), auto_combat ? 2 : 1);
+    }
+  }
+}
+
+/// Helps to test R12.4: Each arrow that hits the player costs 3 condition points.
+/// When an arrow is removed, 2 condition points are restored
+BOOST_AUTO_TEST_CASE(removing_an_arrow_restores_two_condition)
+{
+  ScriptedObserver observer({ "Continue" });
+  Character c(7, 20, 12, Item::stamina_potion);
+  c.SetObserver(&observer);
+  Consequence arrows;
+  arrows.SetChangeArrows(3);
+  arrows.Apply(c);
+  BOOST_CHECK_EQUAL(c.GetCondition(), 20 - (3 * 3));
+  Do(Chapter(126), c, observer);
+  BOOST_CHECK_EQUAL(c.GetArrows(), 0);
+  BOOST_CHECK_EQUAL(c.GetCondition(), 20 - (3 * 3) + (3 * 2));
+}
+
 #pragma GCC diagnostic pop
