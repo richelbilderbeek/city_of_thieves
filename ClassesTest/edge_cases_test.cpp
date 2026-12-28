@@ -545,4 +545,13 @@ BOOST_AUTO_TEST_CASE(serpent_queen_does_more_damage_by_surprise)
   }
 }
 
+/// R14.9: The key that the innkeeper gives in the introduction is called
+/// a room key, as it is not the iron key that can be used later
+BOOST_AUTO_TEST_CASE(innkeeper_gives_a_room_key)
+{
+  const std::string introduction{GetFile("Introduction")};
+  BOOST_CHECK(introduction.find("He hands you a room key") != std::string::npos);
+  BOOST_CHECK(introduction.find("iron key") == std::string::npos);
+}
+
 #pragma GCC diagnostic pop
