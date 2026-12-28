@@ -226,7 +226,7 @@ int GetCurrentChapter(const Character& c) noexcept
 int Character::GetSkill() const noexcept
 {
   int shield_value = 0;
-  if (HasItem(*this, Item::shield_with_tower_crest)) { shield_value = -1; } //Cursed
+  if (HasItem(*this, Item::shield_with_tower_crest)) { shield_value = 0; } //Cursed, adds no skill
   else if (HasItem(*this, Item::shield_with_unicorn_crest)) { shield_value = 3; }
   else if (HasItem(*this, Item::magnificent_shield)) { shield_value = 2; }
   else if (HasItem(*this, Item::shield)) { shield_value = 1; }
@@ -360,7 +360,7 @@ std::string Character::ShowInventory()
   //Shield
   if (HasItem(*this, Item::shield_with_tower_crest))
   {
-    s << " * " << ToPrettyStr(Item::shield_with_tower_crest) << ": -1 (equipped, cursed)\n";
+    s << " * " << ToPrettyStr(Item::shield_with_tower_crest) << ": +0 (equipped, cursed)\n";
 
     if (HasItem(*this, Item::shield_with_unicorn_crest)) { s << " * " << ToPrettyStr(Item::shield_with_unicorn_crest) << ": +3\n"; }
     if (HasItem(*this, Item::magnificent_shield)) { s << " * " << ToPrettyStr(Item::magnificent_shield) << ": +2\n"; }

@@ -41,7 +41,7 @@ ring_of_ice                   |:neutral_face: Useless
 ring_of_the_golden_eye        |:heavy_exclamation_mark: Essential item
 set_of_keys                   |:neutral_face: Useless
 shield                        |:smile: Initial item
-shield_with_tower_crest       |:angry: Harmful: -1 skill
+shield_with_tower_crest       |:angry: Harmful: adds no skill, where the initial shield adds 1
 shield_with_unicorn_crest     |:smile: Useful: +3 skill, +1 luck
 silver_arrow                  |:heavy_exclamation_mark: Essential item
 silver_chalice                |:neutral_face: Useless
