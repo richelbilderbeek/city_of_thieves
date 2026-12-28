@@ -17,18 +17,22 @@ extra_css = [
 nav = [
   { "Start" = "README.md"},
   { "Play online" = "play.md"},
-  "acknowledgments.md",
   "build.md",
-  "CODE_OF_CONDUCT.md",
   "CONTRIBUTING.md",
   "download.md",
   "external_links.md",
   "faq.md",
-  "misc/README.md",
   "NEWS.md",
   "run.md",
   "screenshots/README.md",
-  "videos.md"
+  "videos.md",
+  { "Misc" = [
+    "misc/README.md",
+    "acknowledgments.md",
+    "CODE_OF_CONDUCT.md",
+    "misc/items.md",
+    "misc/map.md",
+  ]},
 ]
 
 [project.theme]
