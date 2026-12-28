@@ -207,7 +207,7 @@ Requirements about the code.
 | R13.4 | A CI script checks that the game can be built and that its tests pass | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L461) |
 | R13.5 | CI scripts check the Markdown style, the spelling, the links and the Bash style | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L462) |
 | R13.6 | A CI script deploys the website, including the online versions of the game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L463) |
-| R13.7 | The game is developed using Test-Driven Development: write a minimal test first, commit, confirm that the code is broken, fix the code, confirm that the code works again, then commit and push | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L488) |
+| R13.7 | The game is developed using Test-Driven Development: write a minimal test first, commit, confirm that the code is broken, fix the code, confirm that the code works again, then commit and push | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L491) |
 | R13.8 | All requirements that can be tested by code, are tested by code | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L186) |
 
 ## 14. Errors in the book
@@ -220,13 +220,13 @@ unless the book itself proves these wrong.
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
 | R14.1 | The bite of the serpent queen costs 4 condition and 1 skill when it comes as a surprise, before the fight. In the fight, a wound costs the usual 2 condition. The wiki calls this an error, but both are correct: an unprepared player gets more damage | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L532) |
-| R14.2 | The player starts with a shield, as written at page 15 of the book. The wiki incorrectly states that this is not the case | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L494) |
+| R14.2 | The player starts with a shield, as written at page 15 of the book. The wiki incorrectly states that this is not the case | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L497) |
 | R14.3 | The magnificent shield increases the attack strength by 1, as written in chapter 340 of the book. The skill it adds is that of [R7.8](#7-skill-condition-and-luck) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L685) |
 | R14.4 | The lowest possible initial luck is 7. The player starts with 10 provisions. The pre-generated characters that some editions have, which break this rule, are not used | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L185) |
 | R14.5 | The player can eat provisions without being instructed to by the story | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L698) |
 | R14.6 | The player starts with one dose of the chosen potion, not two | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L284) |
 | R14.7 | The player does not start with a lantern | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/rules_test.cpp#L708) |
-| R14.8 | The city Salamonis is spelled as such, where the map in one edition has 'Salamons' | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L500) |
+| R14.8 | The city Salamonis is spelled as such, where the map in one edition has 'Salamons' | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L503) |
 | R14.9 | The key that the innkeeper gives in the introduction is called a room key, as it is not the iron key that can be used later | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/edge_cases_test.cpp#L556) |
 
 ## 15. Simulation
@@ -236,11 +236,11 @@ How the game plays by itself, for
 
 | ID | Requirement | Status | Proof |
 | --- | --- | --- | --- |
-| R15.1 | The console version can play by itself, using choices from a file. This is described at [the page about the simulation](misc/simulation.md) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L510) |
+| R15.1 | The console version can play by itself, using choices from a file. This is described at [the page about the simulation](misc/simulation.md) | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L513) |
 | R15.2 | The simulation can read the chapter files from any folder | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L175) |
 | R15.3 | The simulation plays a given number of games for each character in a file | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L134) |
 | R15.4 | The simulation makes each choice using a strategy file. If a situation is not in that file, it stops with an error: it never guesses | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L149) |
-| R15.5 | The simulation uses the same code for the rules as the normal game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L511) |
+| R15.5 | The simulation uses the same code for the rules as the normal game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L514) |
 | R15.6 | The simulation sets the seed of the random number generator per character, so that the results are reproducible | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L123) |
 | R15.7 | The simulation does not show text and does not wait | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L112) |
 | R15.8 | The simulation saves the number of games played and won per character to a file | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/simulation_test.cpp#L135) |

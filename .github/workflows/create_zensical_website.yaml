@@ -54,3 +54,39 @@ jobs:
         run: sleep 30
       - uses: actions/deploy-pages@v4
         id: deployment
+
+  # Upload the online console version to itch.io,
+  # at https://richelbilderbeek.itch.io/city-of-thieves
+  deploy_to_itch:
+    needs: check_online_versions
+    runs-on: ubuntu-latest
+    env:
+      # From https://itch.io/user/settings/api-keys, saved as a secret at
+      # https://github.com/richelbilderbeek/city_of_thieves/settings/secrets/actions
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+    steps:
+      - name: Warn if there is no key for itch.io
+        if: env.BUTLER_API_KEY == ''
+        run: echo "::warning::Not uploaded to itch.io, as the secret BUTLER_API_KEY is absent"
+      - uses: actions/download-artifact@v4
+        if: env.BUTLER_API_KEY != ''
+        with:
+          name: website
+          path: site
+      - name: Collect the files, where itch.io needs an index.html
+        if: env.BUTLER_API_KEY != ''
+        run: |
+          mkdir itch
+          cp site/play/game.html itch/index.html
+          cp site/play/city_of_thieves.js site/play/city_of_thieves.wasm itch/
+      - name: Install butler, the upload tool of itch.io
+        if: env.BUTLER_API_KEY != ''
+        run: |
+          curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip butler.zip -d butler
+          chmod +x butler/butler
+      - name: Upload the online console version to itch.io, if it has changed
+        if: env.BUTLER_API_KEY != ''
+        run: |
+          ./butler/butler push --if-changed itch \
+            richelbilderbeek/city-of-thieves:html5 --userversion "${GITHUB_SHA::7}"
