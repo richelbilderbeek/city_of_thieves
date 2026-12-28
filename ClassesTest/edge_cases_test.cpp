@@ -507,4 +507,18 @@ BOOST_AUTO_TEST_CASE(dice_equal_to_skill_is_a_success)
   }
 }
 
+/// R6.8: The player starts with a shield, Carralif's sword, 30 gold pieces
+/// and 10 provisions. The sword is a gift from Carralif, the shield is not
+BOOST_AUTO_TEST_CASE(initial_equipment)
+{
+  Character c(7, 20, 12, Item::luck_potion);
+  BOOST_CHECK_EQUAL(c.GetGold(), 30);
+  BOOST_CHECK_EQUAL(c.GetProvisions(), 10);
+  BOOST_CHECK(HasItem(c, Item::shield));
+  BOOST_CHECK(HasItem(c, Item::carralifs_sword));
+  BOOST_CHECK_EQUAL(ToPrettyStr(Item::shield), "shield");
+  BOOST_CHECK_EQUAL(ToPrettyStr(Item::carralifs_sword), "Carralif's sword");
+  BOOST_CHECK(c.ShowInventory().find("Carralif's shield") == std::string::npos);
+}
+
 #pragma GCC diagnostic pop

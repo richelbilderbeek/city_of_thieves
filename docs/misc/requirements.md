@@ -79,7 +79,7 @@ R6.4|The player sees how difficult the game will be with this character, as a pe
 R6.5|The player can reject a character as often as wanted, after which a new character is rolled|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/menudialog.cpp#L58)
 R6.6|The player picks one of three potions: stamina, dexterity or luck|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/option.cpp#L34)
 R6.7|The player chooses whether to use auto combat|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/menudialog.cpp#L77)
-R6.8|The player starts with a shield, Carralif's sword, 30 gold pieces and 10 provisions|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/character.cpp#L50), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/character.cpp#L57), [3](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/character.cpp#L60)
+R6.8|The player starts with a shield, Carralif's sword, 30 gold pieces and 10 provisions. The sword is a gift from Carralif (page 24 of the book), the shield is not (page 15 of the book)|Richel Bilderbeek, [1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/character.cpp#L50), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/character.cpp#L57), [3](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/character.cpp#L60)
 
 ## R7. Skill, condition and luck
 
@@ -187,12 +187,13 @@ R13.9|The in-code tests of requirements refer to the requirement number and desc
 ## R14. Errors in the book
 
 Errors in the book that were found by human readers.
-These requirements overrule the book.
+These requirements overrule the book,
+unless the book itself proves these wrong.
 
 ID|Requirement|Source
 ---|---|---
 R14.1|The bites of the serpent queen are poisonous, also during the fight. Before the fight, a bite costs 4 condition and 1 skill. In the fight, the book only lets a wound cost the usual 2 condition, where a wound by the snakes of chapter 253 costs 4|[Wiki](https://fightingfantasy.fandom.com/wiki/City_of_Thieves_%28book%29#Errors), [1](https://github.com/richelbilderbeek/city_of_thieves/blob/0ada62d5388ac350b2096efb32f83cae6e1b373b/Files/79.txt#L3), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/0ada62d5388ac350b2096efb32f83cae6e1b373b/Files/249.txt#L3), [3](https://github.com/richelbilderbeek/city_of_thieves/blob/0ada62d5388ac350b2096efb32f83cae6e1b373b/Files/253.txt#L3)
-R14.2|The player does not start with a shield. Hence, in the fight with the trolls, the player only loses a shield, and the skill it gives, when having one|[Wiki](https://fightingfantasy.fandom.com/wiki/City_of_Thieves_%28book%29#Errors), [1](https://github.com/richelbilderbeek/city_of_thieves/blob/0ada62d5388ac350b2096efb32f83cae6e1b373b/Files/11.txt#L3)
+R14.2|The player starts with a shield, as written at page 15 of the book. The wiki incorrectly states that this is not the case|Richel Bilderbeek
 R14.3|The magnificent shield increases the attack strength by 1 and does not increase skill|[Wiki](https://fightingfantasy.fandom.com/wiki/City_of_Thieves_%28book%29#Errors), [1](https://github.com/richelbilderbeek/city_of_thieves/blob/0ada62d5388ac350b2096efb32f83cae6e1b373b/Files/340.txt#L1)
 R14.4|The lowest possible initial luck is 7. The player starts with 10 provisions. The pre-generated characters that some editions have, which break this rule, are not used|[Wiki](https://fightingfantasy.fandom.com/wiki/City_of_Thieves_%28book%29#Errors), [1](https://github.com/richelbilderbeek/city_of_thieves/blob/0ada62d5388ac350b2096efb32f83cae6e1b373b/Classes/menudialog.cpp#L45), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/0ada62d5388ac350b2096efb32f83cae6e1b373b/Classes/character.cpp#L57)
 R14.5|The player can eat provisions without being instructed to by the story|[Wiki](https://fightingfantasy.fandom.com/wiki/City_of_Thieves_%28book%29#Errors)
@@ -211,7 +212,6 @@ After that, these follow the manual and the story, not the code.
 Requirement|Contradiction|Source
 ---|---|---
 R14.1|In the fight, a wound by the serpent queen costs 2 condition. The source does not say what this should be|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/0ada62d5388ac350b2096efb32f83cae6e1b373b/Files/249.txt#L3)
-R14.2|The player starts with a shield that adds 1 skill. This also contradicts R6.8 and R7.3|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/0ada62d5388ac350b2096efb32f83cae6e1b373b/Classes/character.cpp#L60)
 R14.3|The magnificent shield also adds 2 skill|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/0ada62d5388ac350b2096efb32f83cae6e1b373b/Classes/character.cpp#L231)
 R14.9|The introduction calls this key an iron key|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/0ada62d5388ac350b2096efb32f83cae6e1b373b/Files/Introduction.txt#L1)
 R10.4|When fighting two monsters at the same time, the player is asked to use luck after wounding the first monster, also with auto combat|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/fightingchapter.cpp#L106)
