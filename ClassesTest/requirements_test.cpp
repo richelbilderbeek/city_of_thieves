@@ -288,6 +288,39 @@ BOOST_AUTO_TEST_CASE(there_are_four_versions)
   BOOST_CHECK(Contains(build_web, "Files/Files.pri"));
 }
 
+/// Tests R3.11: The website describes all items and all status effects
+BOOST_AUTO_TEST_CASE(website_describes_items_and_status_effects)
+{
+  const std::string page{Read("docs/misc/items.md")};
+  const auto split = page.find("## Status effects");
+  BOOST_REQUIRE(split != std::string::npos);
+  const std::string items{page.substr(0, split)};
+  const std::string status_effects{page.substr(split)};
+
+  // Get the names from the code, so that a new item cannot be forgotten
+  const std::string code{Read("Classes/item.h")};
+  const std::regex name_and_value("\n  (\\w+) *= (\\d+)");
+  int n_found{0};
+  for (std::sregex_iterator i(code.begin(), code.end(), name_and_value); i != std::sregex_iterator(); ++i)
+  {
+    const std::string name{(*i)[1]};
+    const int value{std::stoi((*i)[2])};
+    // Item 100 to 200 are not in the possession of a player, for example 'all_gold'
+    if (value >= 100 && value <= 200) continue;
+    // A description has at least 20 characters
+    const std::regex row("\n" + name + " *\\|[^\n]{20,}");
+    const std::regex row_status("\n[^|\n]+\\|`" + name + "` *\\|[^\n]{20,}");
+    const bool is_described{
+      value < 100
+      ? std::regex_search(items, row)
+      : std::regex_search(status_effects, row_status)
+    };
+    BOOST_CHECK_MESSAGE(is_described, name + " must be described at docs/misc/items.md");
+    ++n_found;
+  }
+  BOOST_CHECK_EQUAL(n_found, 53 + 11);
+}
+
 /// Tests R3.6: Text is wrapped at 80 characters per line, or at 32 characters per line on the Nintendo
 /// DS
 BOOST_AUTO_TEST_CASE(text_is_wrapped)
