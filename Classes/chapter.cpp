@@ -12,7 +12,36 @@
 #include "getfile.h"
 #include "helper.h"
 
+namespace {
+
+///Read the text of a chapter of the actual game
+std::string ReadChapterText(const int chapter_number)
+{
+  const Helper h;
+  #ifdef USE_TEXT_FILES_FOR_INPUT
+  const std::string filename{h.GetFilesFolder() + h.ToStr(chapter_number) + ".txt"};
+  if (!h.IsRegularFile(filename))
+  {
+    std::stringstream msg;
+    msg << __func__ << ": ERROR: File " << filename << " does not exist";
+    Helper().Cout(msg.str());
+    throw std::runtime_error(msg.str());
+  }
+  return h.FileToString(filename);
+  #else
+  return GetFile(h.ToStr(chapter_number));
+  #endif
+}
+
+} //~namespace
+
 Chapter::Chapter(const int chapter_number)
+  : Chapter(chapter_number, ReadChapterText(chapter_number))
+{
+
+}
+
+Chapter::Chapter(const int chapter_number, const std::string& chapter_text)
   :
     m_ball_game_chapter{*this},
     m_bye_text{},
@@ -38,21 +67,8 @@ Chapter::Chapter(const int chapter_number)
 
   if (m_verbose) { std::clog << __func__ << std::endl; }
 
-  #ifdef USE_TEXT_FILES_FOR_INPUT
-  const std::string filename{h.GetFilesFolder() + h.ToStr(chapter_number) + ".txt"};
-  if (!h.IsRegularFile(filename))
-  {
-    std::stringstream msg;
-    msg << __func__ << ": ERROR: File " << filename << " does not exist";
-    Helper().Cout(msg.str());
-    throw std::runtime_error(msg.str());
-  }
-  const std::vector<std::string> lines{h.FileToVector(filename)};
-  #else
-  const std::vector<std::string> lines(1,GetFile(h.ToStr(chapter_number)));
-  #endif
   std::stringstream s;
-  std::copy(std::begin(lines),std::end(lines),std::ostream_iterator<std::string>(s," "));
+  s << chapter_text << " ";
 
   m_text = h.ReadText(s);
 
@@ -321,8 +337,8 @@ void Chapter::Do(Character& character) const
 
       if (m_verbose) { std::clog << "Do the request" << std::endl; }
 
-      assert(m_observer);
-      const auto chosen = m_observer->RequestOption(options);
+      SetQuestion( { QuestionType::chapter } );
+      const auto chosen = RequestOption(options);
 
       if (m_verbose) { std::clog << "Done the request" << std::endl; }
 
@@ -438,6 +454,7 @@ void Chapter::Rest(Character& character) const
     ShowText("You can rest before you continue.\n");
     std::vector<Option> options{CreateContinueOption()};
     AddRestOptions(options, character);
+    SetQuestion( { QuestionType::chapter } );
     const Option chosen{RequestOption(options)};
     ShowText("\n");
     if (!DoRestOption(chosen, character)) { return; }
@@ -448,6 +465,18 @@ Option Chapter::RequestOption(const std::vector<Option>& options) const
 {
   assert(m_observer);
   return m_observer->RequestOption(options);
+}
+
+void Chapter::SetQuestion(const Question& question) const
+{
+  assert(m_observer);
+  m_observer->SetQuestion(question);
+}
+
+bool Chapter::ShowsText() const
+{
+  assert(m_observer);
+  return m_observer->ShowsText();
 }
 
 void Chapter::ShowText(const std::string& text) const

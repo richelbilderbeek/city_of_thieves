@@ -18,12 +18,15 @@
 #include "ballgamechapter.h"
 #include "dicegamechapter.h"
 #include "pillgamechapter.h"
-
-struct Observer;
+#include "observer.h"
 
 struct Chapter
 {
+  ///Create a chapter of the actual game
   Chapter(const int chapter_number);
+
+  ///Create a chapter from the text of a chapter file
+  Chapter(const int chapter_number, const std::string& chapter_text);
   Chapter(const Chapter&) = delete;
   Chapter& operator=(const Chapter&) = delete;
 
@@ -68,7 +71,14 @@ struct Chapter
 
   void SetVerbose(const bool verbose) const noexcept { m_verbose = verbose; }
 
+  ///Tell which question RequestOption will ask next
+  void SetQuestion(const Question& question) const;
+
   void ShowText(const std::string& text) const;
+
+  ///Is text shown? If not, there is no need to create it
+  bool ShowsText() const;
+
   void Wait() const;
 
   private:

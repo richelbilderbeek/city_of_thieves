@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "monster.h"
+#include "observer.h"
 
 struct Chapter;
 struct Character;
@@ -52,11 +53,15 @@ struct FightingChapter
   mutable bool m_verbose;
 
   void DoFight(std::vector<Monster> monsters,Character& character) const;
-  void DoFight(Monster monster,Character& character) const;
+  void DoFight(Monster monster, const int monster_index, Character& character) const;
+
+  ///Ask a yes/no question. Returns true if the answer is yes
+  bool Ask(const std::string& text, const Question& question) const;
+
   void DoFightTwoMonsters(std::vector<Monster> monsters,Character& character) const;
 
   ///Flee from the fight, which costs some condition. The player can use luck
-  void Escape(Character& character) const;
+  void Escape(Character& character, Question question) const;
 };
 
 #endif // FIGHTINGCHAPTER_H

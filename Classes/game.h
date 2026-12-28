@@ -4,6 +4,7 @@
 #include "character.h"
 #include "option.h"
 
+struct Chapter;
 struct Observer;
 
 struct Game
@@ -12,10 +13,18 @@ struct Game
     const int rng_seed,
     const Character& character
   );
+  ///Create a game that continues with the current state of the dice
+  explicit Game(const Character& character);
+
   Game(const Game& game) = delete;
   Game& operator=(const Game& game) = delete;
 
+  ///Do the current chapter of the actual game
   void DoChapter();
+
+  ///Do a chapter, which must have the current chapter number
+  void DoChapter(const Chapter& chapter);
+
   const Character& GetCharacter() const noexcept { return m_character; }
   bool HasLost() const noexcept { return m_has_lost; }
   bool HasWon() const noexcept { return m_has_won; }

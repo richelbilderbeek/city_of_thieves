@@ -6,9 +6,43 @@
 
 struct Character;
 
+/// The kinds of choices a player can make
+enum class QuestionType
+{
+  other,
+  chapter, ///At the start of a chapter: pick an option, eat, drink or go on
+  use_luck_after_hit, ///The player has hit a monster
+  use_luck_after_being_hit, ///The player is hit by a monster
+  escape, ///Escape from a fight
+  use_luck_when_escaping ///The player is wounded when escaping
+};
+
+/// The choice a player is about to make,
+/// with the situation in the fight, if there is one
+struct Question
+{
+  QuestionType type{QuestionType::other};
+
+  ///The index of the monster that is fought, -1 if there is none
+  int monster_index{-1};
+
+  ///The condition of that monster, before it is changed by this choice
+  int monster_condition{-1};
+
+  ///The number of rounds until the player can escape, 0 if this is possible now,
+  ///-1 if the player cannot escape
+  int n_rounds_until_escape{-1};
+};
+
 struct Observer
 {
   virtual ~Observer() {}
+
+  /// Tell which question RequestOption will ask next
+  virtual void SetQuestion(const Question&) {}
+
+  /// Is text shown? If not, there is no need to create it
+  virtual bool ShowsText() const noexcept { return true; }
 
   /// Slot that is called when a character is changed
   virtual void CharacterChanged(const Character& character) = 0;
