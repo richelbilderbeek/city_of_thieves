@@ -29,7 +29,7 @@ lotus_flower                  |:heavy_exclamation_mark: Essential item
 luck_potion                   |:smile: One of the three initial potions
 magic_elven_boots             |:smile: +1 skill
 magic_helmet                  |:smile: +1 attack
-magnificent_shield            |:smile: +1 attack
+magnificent_shield            |:smile: +1 attack, adds as much skill as the initial shield
 meat_hook                     |:neutral_face: Useless
 merchant_pass                 |:smile: Useful without cost
 mirror                        |:neutral_face: Useless
