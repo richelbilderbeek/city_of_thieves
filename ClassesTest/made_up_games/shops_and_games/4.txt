@@ -1,0 +1,4 @@
+A pill game. @
+play_pill
+change add garlic
+goto 5

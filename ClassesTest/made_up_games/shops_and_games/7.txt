@@ -1,0 +1,7 @@
+A pawn shop. @
+pawn_shop
+sell_items
+  mirror 8
+  garlic 2
+@
+goto 8

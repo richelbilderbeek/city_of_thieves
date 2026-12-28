@@ -1,0 +1,3 @@
+A dice game. @
+play_dice
+goto 4

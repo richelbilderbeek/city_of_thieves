@@ -1,0 +1,4 @@
+A guard thinks. @
+test_your_skill
+no_skill He refuses @ goto 10
+skill He agrees @ goto 400

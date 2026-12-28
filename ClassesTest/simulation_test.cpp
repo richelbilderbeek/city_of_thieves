@@ -21,12 +21,13 @@ namespace {
 
 const std::string example_games{"ClassesTest/example_games/"};
 const std::string strategy_header{
-  "question,chapter,monster_index,monster_condition,n_rounds_until_escape,"
+  "question,chapter,monster_index,monster_condition,other_monster_condition,"
+  "n_rounds_until_escape,n_dice_rounds_left,"
   "condition,initial_condition,skill,initial_skill,luck,initial_luck,"
-  "gold,provisions,potion,items,choice\n"
+  "gold,provisions,n_arrows,potion,items,monsters_fought,choice\n"
 };
 /// The part of a row that is the same for a character without any losses
-const std::string healthy{"14,14,4,4,7,7,30,10,health,carralifs_sword shield,"};
+const std::string healthy{"14,14,4,4,7,7,30,10,0,health,carralifs_sword shield,,"};
 
 /// A folder with files that is removed after use
 struct TempFiles
@@ -158,14 +159,14 @@ BOOST_AUTO_TEST_CASE(simulation_never_guesses)
   };
   // Chapter 74 is not present
   BOOST_CHECK(Contains(
-    play("chapter,1,,,," + healthy + "go_on\n"),
-    "situation 'chapter,74,,,,14,14,4,4,7,7,30,10,health,carralifs_sword shield' is not in"
+    play("chapter,1,,,,,," + healthy + "go_on\n"),
+    "situation 'chapter,74,,,,,,14,14,4,4,7,7,30,10,0,health,carralifs_sword shield,' is not in"
   ));
   // Chapter 74 has no option to go to chapter 400, nor to go on
   for (const std::string choice: { "400", "go_on" })
   {
     BOOST_CHECK(Contains(
-      play("chapter,1,,,," + healthy + "go_on\nchapter,74,,,," + healthy + choice + "\n"),
+      play("chapter,1,,,,,," + healthy + "go_on\nchapter,74,,,,,," + healthy + choice + "\n"),
       "choice '" + choice + "' must match exactly one option"
     ));
   }
@@ -181,17 +182,17 @@ BOOST_AUTO_TEST_CASE(simulation_can_make_all_choices)
   files.Create("3.txt", "Fled. @\ngame_lost\n");
   files.Create("4.txt", "Won. @\nnormal\ngoto 400\n");
   files.Create("400.txt", "The end. @\ngame_won\n");
-  const std::string items{"carralifs_sword shield,"};
+  const std::string items{"carralifs_sword shield,,"};
   const auto play = [&](const std::string& escape)
   {
     // The player has 10003 skill, hence always hits
     const std::string rows{
-      "chapter,1,,,,14,14,10000,10000,12,12,30,10,skill," + items + "go_on\n"
-      "chapter,2,,,,10,14,9999,10000,12,12,30,10,skill," + items + "eat\r\n"
-      "chapter,2,,,,14,14,9999,10000,12,12,30,9,skill," + items + "drink\n"
-      "use_luck_after_hit,2,0,5,0,14,14,10000,10000,12,12,30,9,none," + items + "yes\n"
-      "escape,2,0,1,0,14,14,10000,10000,11,12,30,9,none," + items + escape + "\n"
-      "use_luck_when_escaping,2,0,1,0,14,14,10000,10000,11,12,30,9,none," + items + "no\n"
+      "chapter,1,,,,,,14,14,10000,10000,12,12,30,10,0,skill," + items + "go_on\n"
+      "chapter,2,,,,,,10,14,9999,10000,12,12,30,10,0,skill," + items + "eat\r\n"
+      "chapter,2,,,,,,14,14,9999,10000,12,12,30,9,0,skill," + items + "drink\n"
+      "use_luck_after_hit,2,0,5,,0,,14,14,10000,10000,12,12,30,9,0,none," + items + "yes\n"
+      "escape,2,0,1,,0,,14,14,10000,10000,11,12,30,9,0,none," + items + escape + "\n"
+      "use_luck_when_escaping,2,0,1,,0,,14,14,10000,10000,11,12,30,9,0,none," + items + "no\n"
     };
     const auto strategy = ReadStrategy(files.Create("strategy.csv", strategy_header + rows));
     return Simulation(files.GetFolder(), strategy).CountWins(
@@ -209,41 +210,92 @@ BOOST_AUTO_TEST_CASE(actual_game_cannot_be_simulated)
   BOOST_CHECK(Contains(error, "the actual game cannot be simulated yet"));
 }
 
-/// Tests R15.11: If a chapter uses a feature that cannot be simulated yet,
-/// the simulation stops with an error
-BOOST_AUTO_TEST_CASE(unsupported_features_give_an_error)
+/// Tests R15.11: The simulation supports all features of the game: shops, the pawn shop, the ball, dice
+/// and pill games, fighting two monsters at once, random monsters, random changes and options that depend
+/// on the monsters fought
+BOOST_AUTO_TEST_CASE(simulation_supports_all_features)
+{
+  // Each made-up game has the best choices of one character in its strategy file,
+  // and its chance to win, as calculated by a separate program
+  for (const std::string name: { "fights", "shops_and_games" })
+  {
+    const std::string folder{"ClassesTest/made_up_games/" + name};
+    const double chance{std::stod(ReadFile(folder + "/chance_to_win.txt"))};
+    const auto strategy = ReadStrategy(folder + "/strategy.csv");
+    const int n_games{4000};
+    const double fraction{static_cast<double>(CountWins(folder, strategy, n_games)) / n_games};
+    const double standard_error{std::sqrt(chance * (1.0 - chance) / n_games)};
+    BOOST_CHECK(chance > 0.1 && chance < 0.9);
+    BOOST_CHECK_SMALL(fraction - chance, 4.0 * standard_error);
+  }
+}
+
+/// Helps to test R15.4: If multiple options go to the same chapter, the choice also has the name of what
+/// is given up. If the choice is still unclear, the simulation stops with an error
+BOOST_AUTO_TEST_CASE(choice_can_mention_what_is_given_up)
 {
   const TempFiles files;
-  for (const std::string chapter: {
-    "@\nnormal\nchange condition random[1-6]\ngoto 2\n",
-    "@\nfight\nfight_both\nmonster a 1 1 2\nmonster b 1 1 2\ngoto 2\n",
-    "@\nshop\nshop_items\nlantern 3 @\ngoto 2\n",
-    "@\npawn_shop\nsell_items\nlantern 3 @\ngoto 2\n",
-    "@\nplay_dice\ngoto 2\n" }
-  )
+  files.Create("1.txt",
+    "@\nnormal\noption A @ if shield change remove shield goto 2\n"
+    "option B @ if carralifs_sword change remove carralifs_sword goto 2\n"
+    "option C @ if provisions 2 change provisions -2 goto 2\n"
+  );
+  files.Create("2.txt",
+    "@\nnormal\noption Yes @ if has shield goto 3\noption No @ if has_not shield goto 400\n"
+  );
+  files.Create("3.txt", "@\ngame_lost\n");
+  files.Create("400.txt", "@\ngame_won\n");
+  const std::string before{"14,14,4,4,7,7,30,"};
+  const auto play = [&](const std::string& choice)
   {
-    files.Create("1.txt", chapter);
-    BOOST_CHECK(Contains(
-      GetError([&]() { CountWins(files.GetFolder(), Strategy(), 1); }),
-      "uses a feature that cannot be simulated yet"
+    const auto strategy = ReadStrategy(files.Create("strategy.csv", strategy_header
+      + "chapter,1,,,,,," + before + "10,0,health,carralifs_sword shield,," + choice + "\n"
+      + "chapter,2,,,,,," + before + "10,0,health,carralifs_sword,,400\n"
+      + "chapter,2,,,,,," + before + "10,0,health,shield,,3\n"
+      + "chapter,2,,,,,," + before + "8,0,health,carralifs_sword shield,,3\n"
     ));
+    return CountWins(files.GetFolder(), strategy, 1);
+  };
+  BOOST_CHECK_EQUAL(play("2 shield"), 1);
+  BOOST_CHECK_EQUAL(play("2 carralifs_sword"), 0);
+  BOOST_CHECK_EQUAL(play("2 provisions"), 0);
+  for (const std::string choice: { "2", "2 mirror" })
+  {
+    BOOST_CHECK(Contains(GetError([&]() { play(choice); }), "must match exactly one option"));
   }
+}
+
+/// Helps to test R15.4: The simulation stops with an error if a strategy never ends
+BOOST_AUTO_TEST_CASE(endless_strategy_gives_an_error)
+{
+  const TempFiles files;
+  files.Create("1.txt", "@\nnormal\ngoto 65\n");
+  files.Create("65.txt", "@\nnormal\noption Again @ goto 65\noption Stop @ goto 400\n");
+  files.Create("400.txt", "@\ngame_won\n");
+  const auto strategy = ReadStrategy(files.Create("strategy.csv", strategy_header
+    + "chapter,65,,,,,," + healthy + "65\n"
+  ));
+  BOOST_CHECK(Contains(
+    GetError([&]() { CountWins(files.GetFolder(), strategy, 1); }), "does not end"
+  ));
 }
 
 /// Tests R15.12: If a file or argument is incorrect, the simulation stops with an error
 BOOST_AUTO_TEST_CASE(incorrect_files_and_arguments_give_an_error)
 {
   const TempFiles files;
-  const std::string start{"chapter,1,,,,"};
+  const std::string start{"chapter,1,,,,,,"};
   const std::string row{start + healthy + "go_on\n"};
   const std::map<std::string, std::string> errors{
     { row + row, "is present more than once" },
     { start + healthy + "jump\n", "unknown choice 'jump'" },
-    { "escape,1,0,1,0," + healthy + "go_on\n", "unknown choice 'go_on'" },
-    { "other,1,,,," + healthy + "go_on\n", "unknown question 'other'" },
-    { "chapter,one,,,," + healthy + "go_on\n", "'one' must be a whole number" },
-    { start + "14,14,4,4,7,7,30,10,beer,shield,go_on\n", "unknown potion 'beer'" },
-    { start + "14,14,4,4,7,7,30,10,health,spaceship,go_on\n", "unknown item 'spaceship'" },
+    { "escape,1,0,1,,0,," + healthy + "go_on\n", "unknown choice 'go_on'" },
+    { "other,1,,,,,," + healthy + "go_on\n", "unknown question 'other'" },
+    { "chapter,one,,,,,," + healthy + "go_on\n", "'one' must be a whole number" },
+    { start + "14,14,4,4,7,7,30,10,0,beer,shield,,go_on\n", "unknown potion 'beer'" },
+    { start + "14,14,4,4,7,7,30,10,0,health,spaceship,,go_on\n", "unknown item 'spaceship'" },
+    { "shop,1,,,,,," + healthy + "beer\n", "unknown choice 'beer'" },
+    { start + healthy + "2 beer\n", "unknown choice '2 beer'" },
     { "chapter,1\n", "wrong number of columns" }
   };
   for (const auto& p: errors)

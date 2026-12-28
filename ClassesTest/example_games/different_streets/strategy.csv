@@ -1,5 +1,5 @@
-question,chapter,monster_index,monster_condition,n_rounds_until_escape,condition,initial_condition,skill,initial_skill,luck,initial_luck,gold,provisions,potion,items,choice
-chapter,1,,,,14,14,4,4,7,7,30,10,health,carralifs_sword shield,go_on
-chapter,17,,,,14,14,4,4,7,7,30,10,health,carralifs_sword shield,go_on
-chapter,20,,,,14,14,4,4,7,7,30,10,health,black_pearls carralifs_sword shield,400
-chapter,74,,,,14,14,4,4,7,7,30,10,health,carralifs_sword shield,17
+question,chapter,monster_index,monster_condition,other_monster_condition,n_rounds_until_escape,n_dice_rounds_left,condition,initial_condition,skill,initial_skill,luck,initial_luck,gold,provisions,n_arrows,potion,items,monsters_fought,choice
+chapter,1,,,,,,14,14,4,4,7,7,30,10,0,health,carralifs_sword shield,,go_on
+chapter,17,,,,,,14,14,4,4,7,7,30,10,0,health,carralifs_sword shield,,go_on
+chapter,20,,,,,,14,14,4,4,7,7,30,10,0,health,black_pearls carralifs_sword shield,,400
+chapter,74,,,,,,14,14,4,4,7,7,30,10,0,health,carralifs_sword shield,,17

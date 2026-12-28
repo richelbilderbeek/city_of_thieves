@@ -1,0 +1,4 @@
+You are robbed. @
+normal
+change remove random_item_or_one_gold
+goto 6

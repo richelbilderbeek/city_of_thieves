@@ -1,0 +1,5 @@
+Arrows hit you. @
+normal
+change provisions -8
+change arrows random[1-6]
+goto 2

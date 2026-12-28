@@ -1,0 +1,6 @@
+A guard wants a bribe. @
+normal
+option Pay @ if gold 34 change gold -34 goto 400
+option Give your lantern @ if lantern change remove lantern goto 9
+option Give your shield @ if shield change remove shield goto 9
+option Refuse @ goto 10

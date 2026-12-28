@@ -1,0 +1,4 @@
+A healer helps you. @
+normal
+change arrows remove_all
+goto 5

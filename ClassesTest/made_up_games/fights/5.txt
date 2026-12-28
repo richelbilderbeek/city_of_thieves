@@ -1,0 +1,7 @@
+Two dogs attack you at the same time. @
+fight
+escape 2 6
+fight_both
+monster first_dog 5 5 2
+monster second_dog 6 4 4
+goto 7

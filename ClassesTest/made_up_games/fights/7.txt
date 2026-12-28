@@ -1,0 +1,4 @@
+A dragon awaits you. @
+fight
+monster dragon 6 6 2+fire
+goto 400

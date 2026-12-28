@@ -1,0 +1,11 @@
+Something attacks you. @
+fight
+random_monsters
+  monster rat 3 2 2
+  monster snake 4 3 2
+  monster wolf 5 3 2
+  monster boar 5 4 2
+  monster ape 6 3 2
+  monster troll 7 4 2
+@
+goto 3

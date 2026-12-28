@@ -1,0 +1,4 @@
+You jump over a wall. @
+test_your_luck
+no_luck You fall @ change condition -2 goto 7
+luck You land well @ goto 7

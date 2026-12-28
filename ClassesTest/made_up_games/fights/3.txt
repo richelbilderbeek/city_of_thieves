@@ -1,0 +1,4 @@
+Did you fight the ape? @
+normal
+option Yes @ if fought ape goto 4
+option No @ if has_not_fought ape goto 5

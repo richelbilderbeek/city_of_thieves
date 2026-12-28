@@ -1,0 +1,7 @@
+A shop. @
+shop
+shop_items
+  lantern 3
+  mirror 5
+  @
+goto 2

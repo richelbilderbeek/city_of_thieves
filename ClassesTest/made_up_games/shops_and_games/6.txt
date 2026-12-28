@@ -1,0 +1,5 @@
+You are robbed again. @
+normal
+change remove two_random_items
+change condition -5
+goto 7
