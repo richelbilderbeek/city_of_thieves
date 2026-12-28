@@ -98,6 +98,14 @@ int Character::CalcAttackStrength() const noexcept
   ;
 }
 
+bool Character::CanUsePotion() const noexcept
+{
+  return (HasItem(*this, Item::stamina_potion) && m_condition < m_initial_condition)
+    || (HasItem(*this, Item::dexterity_potion) && m_skill < m_initial_skill)
+    || HasItem(*this, Item::luck_potion)
+  ;
+}
+
 void Character::ChangeArrows(const int change)
 {
   m_arrows += change;

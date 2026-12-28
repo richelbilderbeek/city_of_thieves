@@ -27,6 +27,9 @@ struct Character
   ///In a fight, produce a random attack strength
   int CalcAttackStrength() const noexcept;
 
+  ///Would drinking the potion restore or increase anything?
+  bool CanUsePotion() const noexcept;
+
   void ChangeArrows(const int change);
   void ChangeSkill(const int change);
   void ChangeGold(const int change);

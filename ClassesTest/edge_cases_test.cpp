@@ -673,39 +673,87 @@ BOOST_AUTO_TEST_CASE(about_shows_the_newest_version)
   BOOST_CHECK(about.find("version " + version + "\n") != std::string::npos);
 }
 
-/// R8.6: The player can eat and drink at any time, except in a battle.
-/// Here tested for a fight that is directly followed by another fight
-BOOST_AUTO_TEST_CASE(can_eat_and_drink_between_fights)
+/// R8.6: The player can eat and drink at any time, except in a battle:
+/// at the start of each chapter, also when it has no options
+BOOST_AUTO_TEST_CASE(can_eat_and_drink_at_the_start_of_each_chapter)
 {
-  const Chapter chapter(311);
-  ScriptedObserver observer({ "Inventory", "Eat provision", "Drink potion", "Continue" });
-  chapter.SetObserver(&observer);
-  // Too strong to be hit
-  Character c(100, 20, 12, Item::luck_potion, true);
-  c.SetObserver(&observer);
-  c.ChangeCondition(-10);
-  chapter.Do(c);
-  BOOST_CHECK_EQUAL(observer.m_index, observer.m_script.size());
-  BOOST_CHECK_EQUAL(c.GetProvisions(), 9);
-  BOOST_CHECK_EQUAL(c.GetCondition(), 10 + 4);
-  BOOST_CHECK(!c.HasPotion());
-  BOOST_CHECK_EQUAL(GetCurrentChapter(c), 405);
+  // A fight, a luck test, a skill test, a shop and going on with the story
+  for (const int chapter_number: { 311, 291, 18, 52, 79 })
+  {
+    const Chapter chapter(chapter_number);
+    ScriptedObserver observer({ "Inventory", "Eat provision", "Drink potion" });
+    chapter.SetObserver(&observer);
+    // Too strong to be hit
+    Character c(100, 20, 12, Item::luck_potion, true);
+    c.SetObserver(&observer);
+    c.ChangeCondition(-10);
+    chapter.Do(c);
+    BOOST_CHECK_EQUAL(observer.m_index, observer.m_script.size());
+    BOOST_CHECK(c.GetProvisions() < 10);
+    BOOST_CHECK(!c.HasPotion());
+  }
 }
 
 /// R8.6: The player can eat and drink at any time, except in a battle.
-/// Without anything to eat or drink, the player is not asked to do so
-BOOST_AUTO_TEST_CASE(no_rest_after_a_fight_without_food_and_drinks)
+/// The player is not asked to do so when this has no use
+BOOST_AUTO_TEST_CASE(no_rest_when_it_has_no_use)
 {
   const Chapter chapter(311);
+  // The potion restores condition or skill, and nothing is lost
+  for (const Item potion: { Item::stamina_potion, Item::dexterity_potion })
+  {
+    ScriptedObserver observer({ "Continue" });
+    chapter.SetObserver(&observer);
+    Character c(100, 20, 12, potion, true);
+    c.SetObserver(&observer);
+    chapter.Do(c);
+    BOOST_CHECK_EQUAL(observer.m_index, 0);
+    BOOST_CHECK_EQUAL(GetCurrentChapter(c), 405);
+  }
+  // There is nothing to eat or drink
   ScriptedObserver observer({ "Continue" });
   chapter.SetObserver(&observer);
   Character c(100, 20, 12, Item::luck_potion, true);
   c.SetObserver(&observer);
   c.ChangeProvisions(-c.GetProvisions());
   c.DrinkPotion();
+  c.ChangeCondition(-10);
   chapter.Do(c);
   BOOST_CHECK_EQUAL(observer.m_index, 0);
-  BOOST_CHECK_EQUAL(GetCurrentChapter(c), 405);
+  // Each potion has a use
+  Character stamina(7, 20, 12, Item::stamina_potion);
+  BOOST_CHECK(!stamina.CanUsePotion());
+  stamina.ChangeCondition(-1);
+  BOOST_CHECK(stamina.CanUsePotion());
+  Character dexterity(7, 20, 12, Item::dexterity_potion);
+  dexterity.SetObserver(&observer);
+  BOOST_CHECK(!dexterity.CanUsePotion());
+  dexterity.ChangeSkill(-1);
+  BOOST_CHECK(dexterity.CanUsePotion());
+  BOOST_CHECK(Character(7, 20, 12, Item::luck_potion).CanUsePotion());
+}
+
+/// R10.7: The player is not asked to use luck when it cannot change the outcome
+/// of the battle. With 3 condition, luck saves the player from a wound of 4
+BOOST_AUTO_TEST_CASE(can_use_luck_when_it_saves_the_player)
+{
+  const Chapter chapter(253); // Snakes, of which a wound costs 4 condition
+  BOOST_REQUIRE_EQUAL(chapter.GetFighting().GetMonsters()[0].GetAttackDamage(), 4);
+  for (const int condition: { 2, 3 })
+  {
+    ScriptedObserver observer(std::vector<std::string>(100, "Yes"));
+    chapter.SetObserver(&observer);
+    Dice::Get()->SetSeed(42);
+    // Too weak to hit
+    Character c(-100, condition, 1000, Item::stamina_potion, false);
+    c.SetObserver(&observer);
+    chapter.Do(c);
+    BOOST_CHECK(IsDead(c));
+    const bool can_use_luck{
+      observer.m_text.find("Do you want to use luck?") != std::string::npos
+    };
+    BOOST_CHECK_EQUAL(can_use_luck, condition == 3);
+  }
 }
 
 /// R10.8: The player can only escape when the story allows it.
