@@ -118,7 +118,8 @@ struct Chapter
   ///Returns false if the option is something else
   bool DoRestOption(const Option& option, Character& character) const;
 
-  ///Let the player eat and drink after a fight
+  ///Let the player eat and drink at the start of a chapter without options,
+  ///if this restores or increases anything
   void Rest(Character& character) const;
 };
 

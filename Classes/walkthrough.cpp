@@ -109,7 +109,7 @@ Option Walkthrough::RequestOption(const std::vector<Option>& options)
   }
 
 
-  //Do not rest after a fight
+  //Do not rest
   if (options[0].GetText() == CreateContinueOption().GetText())
   {
     return options[0];

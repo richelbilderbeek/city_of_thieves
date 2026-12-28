@@ -108,7 +108,7 @@ R8.2|Drinking the dexterity potion restores the base skill to its initial value|
 R8.3|Drinking the stamina potion restores the condition to its initial value|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/character.cpp#L195), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/ClassesTest/edge_cases_test.cpp#L107)
 R8.4|Drinking the luck potion increases the initial luck by one, then restores the base luck to that value|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/character.cpp#L201)
 R8.5|A potion can be used once|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L84), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/character.cpp#L203)
-R8.6|The player can eat and drink at any time, except in a battle: when the story gives an option and after a fight|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L66)
+R8.6|The player can eat and drink at any time, except in a battle: at the start of each chapter, before going on with the story or before the battle starts. When there is no option, the player is only asked to do so if it restores or increases anything|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L66)
 
 ## R9. Inventory
 

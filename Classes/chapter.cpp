@@ -271,6 +271,12 @@ void Chapter::Do(Character& character) const
 
   if (m_verbose) { std::clog << "The first text has been" << std::endl; }
 
+  //When there are options, resting is one of these.
+  const bool is_last_chapter{
+    GetType() == ChapterType::game_lost || GetType() == ChapterType::game_won
+  };
+  if (!is_last_chapter && GetOptions().GetOptions().empty()) { Rest(character); }
+
   if (GetType() == ChapterType::game_lost)
   {
     m_game_lost_chapter.Do(character);
@@ -392,8 +398,6 @@ void Chapter::Do(Character& character) const
   }
 
   ShowText(m_bye_text);
-
-  if (GetType() == ChapterType::fight) { Rest(character); }
 }
 
 void Chapter::AddRestOptions(std::vector<Option>& options, const Character& character)
@@ -424,9 +428,14 @@ bool Chapter::DoRestOption(const Option& option, Character& character) const
 
 void Chapter::Rest(Character& character) const
 {
-  while (character.GetProvisions() > 0 || character.HasPotion())
+  while (1)
   {
-    ShowText("\nThe fight is over. You can rest.\n");
+    const bool can_eat{
+         character.GetProvisions() > 0
+      && character.GetCondition() < character.GetInitialCondition()
+    };
+    if (!can_eat && !character.CanUsePotion()) { return; }
+    ShowText("You can rest before you continue.\n");
     std::vector<Option> options{CreateContinueOption()};
     AddRestOptions(options, character);
     const Option chosen{RequestOption(options)};

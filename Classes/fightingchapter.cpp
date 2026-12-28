@@ -282,7 +282,8 @@ void FightingChapter::DoFight(Monster monster,Character& character) const
     {
       m_chapter.ShowText("You were hit by the " + monster_name + ".\n");
       int damage{monster.GetAttackDamage()};
-      if (character.GetCondition() >= monster.GetAttackDamage())
+      //Only ask if luck can save the player
+      if (character.GetCondition() > damage - (damage / 2))
       {
         if(character.GetAutoAttack()==false)
         {
