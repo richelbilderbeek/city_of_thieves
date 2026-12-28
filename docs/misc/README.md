@@ -1,6 +1,11 @@
 # Misc
 
 - [Acknowledgments](../acknowledgments.md)
+- [Contributing](../CONTRIBUTING.md)
 - [Contributor Covenant Code of Conduct](../CODE_OF_CONDUCT.md)
+- [External links](../external_links.md)
 - [Items](items.md)
 - [Map](map.md)
+- [NEWS](../NEWS.md)
+- [Running](../run.md)
+- [Videos](../videos.md)

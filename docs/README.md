@@ -6,12 +6,8 @@ with the same name by Ian Livingstone.
 ![Screenshot](screenshots/city_of_thieves_desktop_1_11.png)
 
 - [Building](build.md)
-- [Contributing](CONTRIBUTING.md)
 - [Download](download.md)
-- [External links](external_links.md)
 - [FAQ](faq.md)
 - [Misc](misc/README.md)
-- [Running](run.md)
 - [Screenshots](screenshots/README.md)
-- [Videos](videos.md)
 - [Wikipedia](https://en.wikipedia.org/wiki/City_of_Thieves_%28gamebook%29)
