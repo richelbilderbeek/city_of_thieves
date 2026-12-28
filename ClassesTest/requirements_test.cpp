@@ -382,6 +382,19 @@ BOOST_AUTO_TEST_CASE(desktop_version_shows_the_player)
   BOOST_CHECK(Contains(Read("Web/desktop.html"), "<audio id=\"music\" loop"));
 }
 
+/// Tests R3.12: The online console version can also be played at itch.io. A CI script uploads each new
+/// version to there
+BOOST_AUTO_TEST_CASE(online_console_version_is_at_itch)
+{
+  const std::string script{Read(".github/workflows/create_zensical_website.yaml")};
+  BOOST_CHECK(Contains(script, "cp site/play/game.html itch/index.html"));
+  BOOST_CHECK(Contains(script, "richelbilderbeek/city-of-thieves:html5"));
+  for (const std::string page: { "docs/README.md", "docs/play.md", "docs/download.md" })
+  {
+    BOOST_CHECK_MESSAGE(Contains(Read(page), "https://richelbilderbeek.itch.io/city-of-thieves"), page);
+  }
+}
+
 /// Tests R12.1: Each chapter of the story is in its own text file, in the `Files` folder
 BOOST_AUTO_TEST_CASE(each_chapter_has_its_own_file)
 {
@@ -475,10 +488,7 @@ BOOST_AUTO_TEST_CASE(ci_scripts_check_the_repository)
       "./scripts/build_web.sh", "./scripts/build_web_desktop.sh", "zensical build",
       "scripts/test_web_versions.py" }
     },
-    { "create_zensical_website", {
-      "check_online_versions.yaml", "deploy-pages",
-      "richelbilderbeek/city-of-thieves:html5" } // Helps to test R3.12
-    }
+    { "create_zensical_website", { "check_online_versions.yaml", "deploy-pages" } }
   };
   for (const auto& p: expected)
   {

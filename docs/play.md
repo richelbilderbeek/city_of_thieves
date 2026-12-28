@@ -22,6 +22,7 @@ Type the number of your choice and press Enter.
 
 Prefer a full window?
 [Open the console version on its own page](play/game.html).
+This version is also at [itch.io](https://richelbilderbeek.itch.io/city-of-thieves).
 
 ## Desktop version
 

@@ -5,6 +5,8 @@ with the same name by Ian Livingstone.
 
 ![Screenshot](screenshots/city_of_thieves_desktop_1_11.png)
 
+[Play online](play.md), also at [itch.io](https://richelbilderbeek.itch.io/city-of-thieves).
+
 - [Building](build.md)
 - [Download](download.md)
 - [FAQ](faq.md)

@@ -20,6 +20,9 @@
   more guards are attracted, as in the book
 - Add [#29](https://github.com/richelbilderbeek/city_of_thieves/issues/29):
   the desktop version can be played online too
+- Add [#33](https://github.com/richelbilderbeek/city_of_thieves/issues/33):
+  the online console version is also at
+  [itch.io](https://richelbilderbeek.itch.io/city-of-thieves)
 - Fix: the desktop version stops when pressing Escape,
   instead of running invisibly
 - Fix: the desktop version uses less processor time
