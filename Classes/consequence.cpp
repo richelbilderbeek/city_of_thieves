@@ -185,11 +185,10 @@ void Consequence::Apply(Character& character) const
         const auto items = character.GetItems();
         const int n_items{static_cast<int>(items.size())};
         if (n_items == 0) continue;
-        auto iter = items.cbegin();
-        const int item_index{(std::rand() >> 4) % n_items};
-        for (int j=0; j!=item_index; ++j) { ++iter; }
-        if (verbose) { std::clog << "Lost  " << ToPrettyStr(*iter) << std::endl; }
-        character.RemoveItem(*iter);
+        std::uniform_int_distribution<int> distribution(0, n_items - 1);
+        const Item item_lost{items[distribution(Dice::Get()->GetEngine())]};
+        if (verbose) { std::clog << "Lost  " << ToPrettyStr(item_lost) << std::endl; }
+        character.RemoveItem(item_lost);
       }
       continue;
     }

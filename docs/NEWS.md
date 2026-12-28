@@ -11,6 +11,10 @@
   Replacing the initial shield by it hence costs 1 skill
 - Fix [#26](https://github.com/richelbilderbeek/city_of_thieves/issues/26):
   when testing skill, a dice roll equal to the skill score succeeds
+- Fix: auto combat does not ask to use luck when fighting two monsters at once
+- Fix: can eat, drink and see the inventory when the story has only one option
+- Fix: when losing two random items, these are truly random
+- About: update the version
 - Fix: the magnificent shield adds 1 skill, instead of 2,
   just like the initial shield that it replaces
 - Introduction: the innkeeper gives a room key, instead of an iron key

@@ -109,6 +109,16 @@ Option Walkthrough::RequestOption(const std::vector<Option>& options)
   }
 
 
+  //If the story has only one option, choose it
+  const auto is_story = [](const Option& option)
+  {
+    return option.GetConsequence().GetNextChapter() != -1;
+  };
+  if (std::count_if(std::begin(options), std::end(options), is_story) == 1)
+  {
+    return *std::find_if(std::begin(options), std::end(options), is_story);
+  }
+
   const int target_chapter{m_route[static_cast<size_t>(chapter_number)]};
   assert(target_chapter != 0); //Must know where to go
   const auto iter = std::find_if(

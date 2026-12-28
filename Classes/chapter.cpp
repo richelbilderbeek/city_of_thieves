@@ -310,14 +310,11 @@ void Chapter::Do(Character& character) const
 
       auto options = GetOptions().GetValidOptions(character);
 
-      //If there are options, add (1) showing inventory (2) eating provision (3) drinking potion
-      if (options.size() > 1)
-      {
-        //Add to show the inventory
-        options.push_back(CreateShowInventoryOption());
-        if (character.GetProvisions() > 0) { options.push_back(CreateEatProvisionOption()); }
-        if (character.HasPotion()) { options.push_back(CreateDrinkPotionOption()); }
-      }
+      //Add (1) showing inventory (2) eating provision (3) drinking potion,
+      //also when the story has only one option
+      options.push_back(CreateShowInventoryOption());
+      if (character.GetProvisions() > 0) { options.push_back(CreateEatProvisionOption()); }
+      if (character.HasPotion()) { options.push_back(CreateDrinkPotionOption()); }
 
       if (m_verbose) { std::clog << "Do the request" << std::endl; }
 

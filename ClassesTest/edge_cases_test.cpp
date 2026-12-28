@@ -596,14 +596,13 @@ BOOST_AUTO_TEST_CASE(can_eat_and_drink_when_there_is_one_option)
 {
   const Chapter chapter(11);
   Character c(7, 20, 12, Item::stamina_potion);
+  const auto story_options = chapter.GetOptions().GetValidOptions(c);
+  BOOST_REQUIRE_EQUAL(story_options.size(), 1);
   ScriptedObserver observer(
-    { "Eat provision", "Drink potion", "Inventory",
-      "You are forced to leave your shield behind to be able to climb up the tree quickly "
-    }
+    { "Eat provision", "Drink potion", "Inventory", story_options[0].GetText() }
   );
   chapter.SetObserver(&observer);
   c.SetObserver(&observer);
-  BOOST_REQUIRE_EQUAL(chapter.GetOptions().GetValidOptions(c).size(), 1);
   c.ChangeCondition(-10);
   chapter.Do(c);
   BOOST_CHECK_EQUAL(c.GetProvisions(), 9);

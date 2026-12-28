@@ -106,18 +106,21 @@ void FightingChapter::DoFightTwoMonsters(std::vector<Monster> monsters,Character
       if (player_attack > monster_attack)
       {
         m_chapter.ShowText("You hit the " + monster_name_0 + ".\n");
-        m_chapter.ShowText("Do you want to use luck?\n");
-
-        const auto options = CreateYesNoOptions();
-        const Option selected_option{m_chapter.RequestOption(options)};
-        assert(selected_option.GetConsequence().GetType() == ConsequenceType::yes
-          || selected_option.GetConsequence().GetType() == ConsequenceType::no
-        );
-        int damage = 2;
-        if (selected_option.GetConsequence().GetType() == ConsequenceType::yes)
+        int damage{2};
+        if (!character.GetAutoAttack())
         {
-          const bool has_luck{character.TestLuck()};
-          damage += (has_luck ? 2 : -1);
+          m_chapter.ShowText("Do you want to use luck?\n");
+
+          const auto options = CreateYesNoOptions();
+          const Option selected_option{m_chapter.RequestOption(options)};
+          assert(selected_option.GetConsequence().GetType() == ConsequenceType::yes
+            || selected_option.GetConsequence().GetType() == ConsequenceType::no
+          );
+          if (selected_option.GetConsequence().GetType() == ConsequenceType::yes)
+          {
+            const bool has_luck{character.TestLuck()};
+            damage += (has_luck ? 2 : -1);
+          }
         }
         monsters[0].ChangeCondition(-damage);
         m_chapter.ShowText(

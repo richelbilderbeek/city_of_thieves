@@ -78,6 +78,15 @@ Option Terminal::RequestOption(const std::vector<Option>& options)
       text << "[" << i << "] " << options[i].GetText() << '\n';
       ShowText(text.str());
     }
+    if (m_auto_play && n_options > 1)
+    {
+      //Pick the second option, unless that is to show the inventory,
+      //as that does not bring the game further
+      const bool is_inventory{
+        options[1].GetConsequence().GetType() == ConsequenceType::show_inventory
+      };
+      return options[is_inventory ? 0 : 1];
+    }
     const int chosen_index{SlotRequestInput(valid_indices)};
     assert(chosen_index >= 0);
     assert(chosen_index < n_options);
@@ -89,42 +98,35 @@ int Terminal::SlotRequestInput(const std::vector<int>& valid_inputs)
 {
   assert(!valid_inputs.empty());
   if (valid_inputs.size() == 1) { return valid_inputs[0]; }
-  if (m_auto_play)
+  while (1)
   {
-    return valid_inputs[0] == 0 ? valid_inputs[1] : valid_inputs[0];
-  }
-  else
-  {
-    while (1)
+    std::string s;
+    #ifdef __EMSCRIPTEN__
     {
-      std::string s;
-      #ifdef __EMSCRIPTEN__
-      {
-        char * const line{web_read_line()};
-        s = line;
-        std::free(line);
-      }
-      #else
-      std::getline(std::cin,s);
-      #endif
-      if (!Helper().IsInt(s))
-      {
-        ShowText("Please enter an integer\n");
-        continue;
-      }
-      const int i{Helper().ToInt(s)};
-      const auto iter = std::find(std::begin(valid_inputs),std::end(valid_inputs),i);
-      if (iter == std::end(valid_inputs))
-      {
-        std::stringstream t;
-        std::copy(std::begin(valid_inputs),std::end(valid_inputs),std::ostream_iterator<int>(t,", "));
-        std::string u{t.str()};
-        u.pop_back(); u.pop_back(); //Pop the tailing comma and space
-        ShowText("Please enter a valid input: " + u + "\n");
-        continue;
-      }
-      return *iter;
+      char * const line{web_read_line()};
+      s = line;
+      std::free(line);
     }
+    #else
+    std::getline(std::cin,s);
+    #endif
+    if (!Helper().IsInt(s))
+    {
+      ShowText("Please enter an integer\n");
+      continue;
+    }
+    const int i{Helper().ToInt(s)};
+    const auto iter = std::find(std::begin(valid_inputs),std::end(valid_inputs),i);
+    if (iter == std::end(valid_inputs))
+    {
+      std::stringstream t;
+      std::copy(std::begin(valid_inputs),std::end(valid_inputs),std::ostream_iterator<int>(t,", "));
+      std::string u{t.str()};
+      u.pop_back(); u.pop_back(); //Pop the tailing comma and space
+      ShowText("Please enter a valid input: " + u + "\n");
+      continue;
+    }
+    return *iter;
   }
 }
 

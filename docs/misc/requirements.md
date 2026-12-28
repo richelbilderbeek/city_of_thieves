@@ -211,10 +211,7 @@ After that, these follow the manual and the story, not the code.
 
 Requirement|Contradiction|Source
 ---|---|---
-R10.4|When fighting two monsters at the same time, the player is asked to use luck after wounding the first monster, also with auto combat|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/fightingchapter.cpp#L106)
 R10.8|According to the manual, luck can be used when escaping, but it marks this as a to-do. The code does not do this|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L34)
-R8.6|The code only allows this when the story gives at least two options|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/chapter.cpp#L314)
-R9.7|The choice of two random items uses a random number generator that never gets a random seed|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/consequence.cpp#L189)
-R4.4|The about text shows version 1.8, where the latest release is 1.10|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/About.txt#L2), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/docs/NEWS.md#L5)
+R8.6|The code only allows this when the story gives an option. When the story goes on without one, the player cannot eat or drink. For example, the fight in chapter 311 is directly followed by the fight in chapter 405|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/chapter.cpp#L314)
 
 <!-- markdownlint-enable MD013 -->
