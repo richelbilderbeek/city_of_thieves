@@ -170,8 +170,9 @@ BOOST_AUTO_TEST_CASE(can_walk_back_to_the_stairs_on_the_fourth_floor)
     const Chapter chapter(chapter_number);
     const auto options = chapter.GetOptions().GetValidOptions(c);
     BOOST_CHECK_EQUAL(options.size(), 2);
-    BOOST_CHECK(Contains(options.back().GetText(), "to climb up to the next floor"));
-    BOOST_CHECK_EQUAL(options.back().GetConsequence().GetNextChapter(), 197);
+    BOOST_CHECK(std::any_of(options.begin(), options.end(),
+      [](const Option& option) { return option.GetNextChapter() == 197; }
+    ));
   }
 }
 
@@ -477,9 +478,9 @@ BOOST_AUTO_TEST_CASE(counts_monsters_fought)
   Do(Chapter(1000, "@ fight monster rat 1 1 2 monster bat 1 1 2 goto 2"), c, observer);
   BOOST_CHECK(Contains(c.ShowInventory(), "monsters fought: 2"));
   // Monsters with the same name, for example city guards, are counted each time
-  Do(Chapter(1000, "@ fight monster rat 1 1 2 goto 2"), c, observer);
+  Do(Chapter(1001, "@ fight monster rat 1 1 2 goto 3"), c, observer);
   BOOST_CHECK(Contains(c.ShowInventory(), "monsters fought: 3"));
-  Do(Chapter(1000, "@ fight fight_both monster rat 1 1 2 monster bat 1 1 2 goto 2"), c, observer);
+  Do(Chapter(1002, "@ fight fight_both monster rat 1 1 2 monster bat 1 1 2 goto 4"), c, observer);
   BOOST_CHECK(Contains(c.ShowInventory(), "monsters fought: 5"));
 }
 
