@@ -1,0 +1,13 @@
+# Devlogs
+
+There is one devlog for each version of the game at
+[itch.io](https://richelbilderbeek.itch.io/city-of-thieves).
+The devlogs can be read
+[there](https://richelbilderbeek.itch.io/city-of-thieves/devlog) too.
+All changes are listed at [NEWS](../NEWS.md).
+
+| Date | Devlog | Version |
+| --- | --- | --- |
+| 2026-12-28 | [Play City of Thieves on your phone](phone.md) | `d7ac251` |
+| 2026-12-28 | [City of Thieves gets the look of an old monitor](green_theme.md) | `99a226a` |
+| 2026-12-28 | [City of Thieves is now on itch.io](first_version.md) | `295c864` |

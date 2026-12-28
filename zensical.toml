@@ -26,6 +26,12 @@ nav = [
     "acknowledgments.md",
     "CONTRIBUTING.md",
     "CODE_OF_CONDUCT.md",
+    { "Devlogs" = [
+      "devlogs/README.md",
+      "devlogs/first_version.md",
+      "devlogs/green_theme.md",
+      "devlogs/phone.md",
+    ]},
     "external_links.md",
     "misc/items.md",
     "misc/map.md",

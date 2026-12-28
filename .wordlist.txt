@@ -198,3 +198,7 @@ Salamons
 candlemaker
 jeweller
 armour
+Devlogs
+devlogs
+devlog
+scanlines
