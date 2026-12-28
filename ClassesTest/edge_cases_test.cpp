@@ -672,4 +672,39 @@ BOOST_AUTO_TEST_CASE(about_shows_the_newest_version)
   BOOST_CHECK(about.find("version " + version + "\n") != std::string::npos);
 }
 
+/// R8.6: The player can eat and drink at any time, except in a battle.
+/// Here tested for a fight that is directly followed by another fight
+BOOST_AUTO_TEST_CASE(can_eat_and_drink_between_fights)
+{
+  const Chapter chapter(311);
+  ScriptedObserver observer({ "Inventory", "Eat provision", "Drink potion", "Continue" });
+  chapter.SetObserver(&observer);
+  // Too strong to be hit
+  Character c(100, 20, 12, Item::luck_potion, true);
+  c.SetObserver(&observer);
+  c.ChangeCondition(-10);
+  chapter.Do(c);
+  BOOST_CHECK_EQUAL(observer.m_index, observer.m_script.size());
+  BOOST_CHECK_EQUAL(c.GetProvisions(), 9);
+  BOOST_CHECK_EQUAL(c.GetCondition(), 10 + 4);
+  BOOST_CHECK(!c.HasPotion());
+  BOOST_CHECK_EQUAL(GetCurrentChapter(c), 405);
+}
+
+/// R8.6: The player can eat and drink at any time, except in a battle.
+/// Without anything to eat or drink, the player is not asked to do so
+BOOST_AUTO_TEST_CASE(no_rest_after_a_fight_without_food_and_drinks)
+{
+  const Chapter chapter(311);
+  ScriptedObserver observer({ "Continue" });
+  chapter.SetObserver(&observer);
+  Character c(100, 20, 12, Item::luck_potion, true);
+  c.SetObserver(&observer);
+  c.ChangeProvisions(-c.GetProvisions());
+  c.DrinkPotion();
+  chapter.Do(c);
+  BOOST_CHECK_EQUAL(observer.m_index, 0);
+  BOOST_CHECK_EQUAL(GetCurrentChapter(c), 405);
+}
+
 #pragma GCC diagnostic pop
