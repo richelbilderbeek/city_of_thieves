@@ -1,0 +1,68 @@
+# Build both online versions of the game and check that these can be played
+name: check_online_versions
+
+on:
+  push:
+    branches-ignore:
+      # There, the website is created, which does the same check
+      - main
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # A version of Qt only works with one version of Emscripten, see
+  # https://doc.qt.io/qt-6/wasm.html#installing-emscripten
+  QT_VERSION: 6.8.3
+  EMSCRIPTEN_VERSION: 3.1.56
+
+jobs:
+  check_online_versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: all_os
+          target: wasm
+          arch: wasm_singlethread
+          cache: true
+
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: ${{ env.EMSCRIPTEN_VERSION }}
+
+      - name: Build the online console version
+        run: ./scripts/build_web.sh
+
+      - name: Build the online desktop version
+        run: ./scripts/build_web_desktop.sh
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+      - run: pip install pillow playwright zensical
+      - run: playwright install --with-deps chromium
+      - run: zensical build --clean --strict
+
+      - name: Play both versions on the website
+        run: |
+          python -m http.server 8000 --directory site &
+          sleep 1
+          python scripts/test_web_versions.py http://localhost:8000
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: web_desktop_*.png
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: site

@@ -18,6 +18,11 @@
 - Fix [#6](https://github.com/richelbilderbeek/city_of_thieves/issues/6):
   when the fight at the gate lasts more than six rounds,
   more guards are attracted, as in the book
+- Add [#29](https://github.com/richelbilderbeek/city_of_thieves/issues/29):
+  the desktop version can be played online too
+- Fix: the desktop version stops when pressing Escape,
+  instead of running invisibly
+- Fix: the desktop version uses less processor time
 - The inventory shows how many monsters are fought
 - Fix: monsters with the same name can be fought more than once
 - Fix: can always walk back to the stairs on the fourth floor of the tower

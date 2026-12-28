@@ -27,7 +27,7 @@ struct MenuDialog
 
   static const bool m_verbose{false};
 
-  Character CreateCharacter() const noexcept;
+  Character CreateCharacter() const;
 
   std::string GetAboutText() const noexcept { return "About"; }
   std::string GetCreateGraphText() const noexcept { return "Create graph"; }

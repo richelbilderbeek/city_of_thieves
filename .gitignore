@@ -63,3 +63,5 @@ site/
 
 # Online version, built by scripts/build_web.sh
 docs/play/
+build_web_desktop/
+web_desktop_*.png

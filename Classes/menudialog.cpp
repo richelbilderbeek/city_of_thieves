@@ -27,7 +27,7 @@ MenuDialog::MenuDialog()
   if (m_verbose) { std::clog << "Finished " << __func__ << std::endl; }
 }
 
-Character MenuDialog::CreateCharacter() const noexcept
+Character MenuDialog::CreateCharacter() const
 {
   ShowText("Character generation\n");
   ShowText("\n");

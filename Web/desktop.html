@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>City of Thieves, desktop version</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: black;
+      color: lime;
+      font-family: "DejaVu Sans Mono", Consolas, "Courier New", monospace;
+      font-size: 16px;
+    }
+    #menu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      height: 100%;
+      padding: 12px;
+      box-sizing: border-box;
+      text-align: center;
+      line-height: 1.5;
+    }
+    #menu p { margin: 0; }
+    #screen { height: 100%; }
+    button {
+      background: black;
+      color: lime;
+      border: 2px solid lime;
+      padding: 12px 28px;
+      font: inherit;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    button:hover, button:focus { background: lime; color: black; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="menu">
+    <p id="message">
+      City of Thieves plays music and needs a keyboard.<br>
+      Press the key of your choice, such as 0 or 1.<br>
+      Press any key to show a text at once.
+    </p>
+    <button id="start" type="button">Start</button>
+  </div>
+  <div id="screen" hidden></div>
+  <audio id="music" loop preload="none">
+    <source src="intro_theme.ogg" type="audio/ogg">
+    <source src="intro_theme.m4a" type="audio/mp4">
+  </audio>
+  <script>
+    const menu = document.getElementById("menu");
+    const message = document.getElementById("message");
+    const start = document.getElementById("start");
+    const screen = document.getElementById("screen");
+    const music = document.getElementById("music");
+
+    function showMenu(text) {
+      music.pause();
+      screen.hidden = true;
+      menu.hidden = false;
+      message.textContent = text;
+    }
+
+    // Called by the game when the player quits
+    window.onGameEnded = () => {
+      showMenu("The game has ended.");
+      start.textContent = "Play again";
+      start.hidden = false;
+      start.onclick = () => location.reload();
+      start.focus();
+    };
+
+    function loadScript(filename) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = filename;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error("cannot load " + filename));
+        document.body.appendChild(script);
+      });
+    }
+
+    // The game is only downloaded when the player starts it, as it is big.
+    // Also, web browsers only play music after a click
+    start.onclick = async () => {
+      start.hidden = true;
+      message.textContent = "Loading City of Thieves...";
+      music.volume = 0.5;
+      music.play().catch((error) => console.log("No music: " + error));
+      try {
+        await loadScript("CityOfThievesDesktop.js");
+        await loadScript("qtloader.js");
+        // Qt needs to know the size of the screen
+        menu.hidden = true;
+        screen.hidden = false;
+        await qtLoad({
+          qt: {
+            entryFunction: window.CityOfThievesDesktop_entry,
+            containerElements: [screen],
+            onExit: (data) => {
+              if (data.text) { showMenu("Error: " + data.text); }
+            }
+          }
+        });
+      } catch (error) {
+        showMenu("Error: " + error);
+        console.error(error);
+      }
+    };
+  </script>
+</body>
+</html>

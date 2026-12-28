@@ -2,23 +2,22 @@
 
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Weffc++"
+#include <QEventLoop>
 #include <QKeyEvent>
 #include <QTimer>
 #include <QTextCursor>
 #pragma GCC diagnostic pop
 
-#include <boost/lexical_cast.hpp>
-
-//#include "chapter.h"
 #include "menudialog.h"
-#include "helper.h"
 #include "dice.h"
 
-#define USE_MUSIC
-#ifdef USE_MUSIC
+//In a web browser, the web page plays the music, see 'Web/desktop.html'
+#if defined(__EMSCRIPTEN__)
+#include <emscripten.h>
+#else
 #include <QMediaPlayer>
 #include <QMediaPlaylist>
-#endif //f USE_MUSIC
+#endif
 
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Weffc++"
@@ -30,6 +29,8 @@
 QtGameDialog::QtGameDialog(QWidget *parent) :
   QDialog(parent),
   ui(new Ui::QtGameDialog),
+  m_event_loop{nullptr},
+  m_is_closed{false},
   m_key_pressed{-1},
   m_options{}
 {
@@ -37,7 +38,19 @@ QtGameDialog::QtGameDialog(QWidget *parent) :
 
   Dice::Get()->SetSeed(42);
 
-  #ifdef USE_MUSIC
+  PlayMusic();
+
+  QTimer::singleShot(100,this,SLOT(Start()));
+}
+
+QtGameDialog::~QtGameDialog()
+{
+  delete ui;
+}
+
+void QtGameDialog::PlayMusic()
+{
+  #if !defined(__EMSCRIPTEN__)
   auto *playlist = new QMediaPlaylist(this);
   playlist->addMedia(QUrl("qrc:/songs/intro_theme.ogg"));
   playlist->setPlaybackMode(QMediaPlaylist::Loop);   // loop background music
@@ -56,24 +69,38 @@ QtGameDialog::QtGameDialog(QWidget *parent) :
         << "\nTip:\n\nsudo apt install libqt5multimedia5-plugins";
       }
   );
-  #endif // USE_MUSIC
-
-  #ifdef QT5_TODO_FIND_CORRECT_DEFINE
-  QTimer::singleShot(100,Qt::VeryCoarseTimer,this,SLOT(Start()));
-  #else
-  QTimer::singleShot(100,this,SLOT(Start()));
   #endif
 }
 
-QtGameDialog::~QtGameDialog()
+void QtGameDialog::closeEvent(QCloseEvent * e)
 {
-  delete ui;
+  m_is_closed = true;
+  if (m_event_loop) { m_event_loop->quit(); }
+  QDialog::closeEvent(e);
+}
+
+void QtGameDialog::WaitForKey(const int n_msecs)
+{
+  QEventLoop event_loop;
+  if (n_msecs >= 0) { QTimer::singleShot(n_msecs, &event_loop, SLOT(quit())); }
+  m_event_loop = &event_loop;
+  event_loop.exec();
+  m_event_loop = nullptr;
+  if (m_is_closed) { throw WindowIsClosed(); }
 }
 
 void QtGameDialog::keyPressEvent(QKeyEvent * e)
 {
   int key_pressed = e->key();
-  if (key_pressed == Qt::Key_Escape) close();
+  if (key_pressed == Qt::Key_Escape)
+  {
+    //A web page cannot be closed
+    #if !defined(__EMSCRIPTEN__)
+    close();
+    #endif
+    return;
+  }
+  if (m_event_loop) { m_event_loop->quit(); }
   m_key_pressed = 999;
   if (m_options.size() > 0 && key_pressed == Qt::Key_0) { m_key_pressed = 0; return; }
   if (m_options.size() > 1 && key_pressed == Qt::Key_1) { m_key_pressed = 1; return; }
@@ -167,19 +194,11 @@ Option QtGameDialog::RequestOption(const std::vector<Option>& options)
 
   m_key_pressed = -1;
 
-  while(1)
-  {
-    qApp->processEvents();
-    if (m_key_pressed != -1)
-    {
-      int key_pressed = m_key_pressed;
-      assert(key_pressed >= 0);
-      if(key_pressed >= static_cast<int>(options.size())) continue;
-      assert(key_pressed < static_cast<int>(options.size()));
-      m_key_pressed = -1;
-      return options[key_pressed];
-    }
-  }
+  while (m_key_pressed < 0 || m_key_pressed >= n_options) { WaitForKey(); }
+
+  const int index{m_key_pressed};
+  m_key_pressed = -1;
+  return options[index];
 }
 
 void QtGameDialog::ShowText(const std::string& text)
@@ -187,36 +206,30 @@ void QtGameDialog::ShowText(const std::string& text)
   QTextCursor d(ui->plainTextEdit->textCursor());
 
   #ifdef NDEBUG
-  double waiting_time{0.05}; //Only have suspense in release mode
+  int n_msecs{50}; //Only have suspense in release mode
   #else
-  double waiting_time{0.00}; //No suspense in debug mode
+  int n_msecs{0}; //No suspense in debug mode
   #endif
 
   for (const char c: text)
   {
-    // Really need 'boost::lexical_cast' here,
-    // as using 'std::to_string' turns this into numbers only
-    const std::string s{boost::lexical_cast<std::string>(c)};
-    //const std::string s{std::to_string(c)}; // NO!
+    d.insertText(QString::fromStdString(std::string(1, c)));
+    ui->plainTextEdit->moveCursor(QTextCursor::End);
 
-    d.insertText(s.c_str());
-    Helper().Wait(waiting_time);
-    //TODO: Speed up text display when user presses a key
-    //This approach does not work:
+    //Show the rest of the text at once when the player presses a key
     if (m_key_pressed != -1)
     {
-      waiting_time = 0.0;
+      n_msecs = 0;
       m_key_pressed = -1;
     }
-    ui->plainTextEdit->moveCursor(QTextCursor::End);
-    qApp->processEvents();
+    if (n_msecs > 0) { WaitForKey(n_msecs); }
   }
 }
 
 void QtGameDialog::Wait()
 {
   #ifdef NDEBUG
-  Helper().Wait(1.0); //Only have suspense in release mode
+  WaitForKey(1000); //Only have suspense in release mode
   #endif
 }
 
@@ -226,7 +239,19 @@ void QtGameDialog::Start()
 
   menu.SetObserver(this);
 
-  menu.Execute();
+  try
+  {
+    menu.Execute();
+  }
+  catch (const WindowIsClosed&)
+  {
+    return;
+  }
 
+  #if defined(__EMSCRIPTEN__)
+  //Tell the web page that the player has quit
+  EM_ASM({ window.onGameEnded(); });
+  #else
   close();
+  #endif
 }

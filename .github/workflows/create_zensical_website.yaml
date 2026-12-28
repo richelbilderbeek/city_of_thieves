@@ -1,4 +1,7 @@
 # Adapted from https://zensical.org/docs/publish-your-site/#with-github-actions
+#
+# Builds the website with both online versions of the game,
+# checks that these can be played, then deploys the website
 name: Create Zensical website
 
 
@@ -8,14 +11,19 @@ on:
     branches:
       - main
     paths:
+      - .github/workflows/check_online_versions.yaml
       - .github/workflows/create_zensical_website.yaml
       - 'docs/**'
       - zensical.toml
-      # The online version of the game
+      # The online versions of the game
       - 'Classes/**'
+      - 'Desktop/**'
       - 'Files/**'
+      - 'QtClasses/**'
       - 'Web/**'
       - scripts/build_web.sh
+      - scripts/build_web_desktop.sh
+      - scripts/test_web_versions.py
 
 permissions:
   contents: read
@@ -23,25 +31,26 @@ permissions:
   id-token: write
 
 jobs:
+  check_online_versions:
+    uses: ./.github/workflows/check_online_versions.yaml
+
   create_zensical_website:
+    needs: check_online_versions
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/configure-pages@v5
-      - uses: actions/checkout@v5
-      # Create the online version of the game,
-      # using Emscripten to compile it to WebAssembly
-      - uses: mymindstorm/setup-emsdk@v14
-      - run: em++ --version
-      - run: ./scripts/build_web.sh
-      - uses: actions/setup-python@v5
+      - uses: actions/download-artifact@v4
         with:
-          python-version: 3.x
-      - run: pip install zensical
-      - run: zensical build --clean --strict
+          name: website
+          path: site
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
+      # GitHub does not always list a just-uploaded artifact directly
+      - name: Wait for the website artifact to be listed
+        run: sleep 30
       - uses: actions/deploy-pages@v4
+        id: deployment

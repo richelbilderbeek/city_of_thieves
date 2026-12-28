@@ -331,8 +331,8 @@ BOOST_AUTO_TEST_CASE(text_is_wrapped)
   BOOST_CHECK(std::regex_search(Read("Classes/observer.cpp"), both));
 }
 
-/// Tests R3.7: Text on the console appears character by character, except in the online version, where
-/// it is shown at once
+/// Tests R3.7: Text on the console appears character by character, except in the online console
+/// version, where it is shown at once
 BOOST_AUTO_TEST_CASE(text_appears_by_character)
 {
   const std::regex waits(
@@ -345,18 +345,24 @@ BOOST_AUTO_TEST_CASE(text_appears_by_character)
 /// Tests R3.8: The desktop version always shows the condition, skill, luck, gold, provisions and items
 /// of the player
 /// Tests R3.9: The desktop version plays background music in a loop
-/// Tests R3.10: The desktop version is closed by pressing Escape
+/// Tests R3.10: The desktop version is closed by pressing Escape, except online
 BOOST_AUTO_TEST_CASE(desktop_version_shows_the_player)
 {
   const std::string code{Read("QtClasses/qtgamedialog.cpp")};
   for (const std::string text: {
     "ui->label_condition->setText", "ui->label_skill->setText", "ui->label_luck->setText",
     "ui->label_gold->setText", "ui->label_provisions->setText", "ui->list_items->addItem",
-    "setPlaybackMode(QMediaPlaylist::Loop)", "key_pressed == Qt::Key_Escape) close();" }
+    "setPlaybackMode(QMediaPlaylist::Loop)" }
   )
   {
     BOOST_CHECK_MESSAGE(Contains(code, text), text);
   }
+  const std::regex closes(
+    "Qt::Key_Escape\\)\\s+\\{[^#]*#if !defined\\(__EMSCRIPTEN__\\)\\s+close\\(\\);"
+  );
+  BOOST_CHECK(std::regex_search(code, closes));
+  // Online, the web page plays the music
+  BOOST_CHECK(Contains(Read("Web/desktop.html"), "<audio id=\"music\" loop"));
 }
 
 /// Tests R12.1: Each chapter of the story is in its own text file, in the `Files` folder
@@ -383,7 +389,7 @@ BOOST_AUTO_TEST_CASE(manual_describes_differences)
 /// Tests R13.2: All code of the game is covered by tests, i.e. code coverage is 100%
 /// Tests R13.4: A CI script checks that the game can be built and that its tests pass
 /// Tests R13.5: CI scripts check the Markdown style, the spelling, the links and the Bash style
-/// Tests R13.6: A CI script deploys the website, including the online version of the game
+/// Tests R13.6: A CI script deploys the website, including the online versions of the game
 BOOST_AUTO_TEST_CASE(ci_scripts_check_the_repository)
 {
   const std::map<std::string, std::vector<std::string>> expected{
@@ -394,7 +400,11 @@ BOOST_AUTO_TEST_CASE(ci_scripts_check_the_repository)
     { "check_spelling", { "pyspelling" } },
     { "check_links", { "markdown-link-check" } },
     { "check_bash_style", { "shellcheck" } },
-    { "create_zensical_website", { "./scripts/build_web.sh", "zensical build", "deploy-pages" } }
+    { "check_online_versions", {
+      "./scripts/build_web.sh", "./scripts/build_web_desktop.sh", "zensical build",
+      "scripts/test_web_versions.py" }
+    },
+    { "create_zensical_website", { "check_online_versions.yaml", "deploy-pages" } }
   };
   for (const auto& p: expected)
   {
