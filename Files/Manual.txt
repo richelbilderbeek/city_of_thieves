@@ -6,9 +6,7 @@ SKILL, CONDITION AND LUCK
 
 You initial skill will be 3 plus one dice roll.
 
-You initial condition will be the sum two dice rolls.
-
-CORRECTION: the line above is incorrect. Your initial condition should be 12 plus the sum of two dice rolls. This is written down in the start of the book, which is considered canon. This version of the game does not add these 12 points yet.
+Your initial condition will be 12 plus the sum of two dice rolls.
 
 You initial luck will be 6 plus one dice roll
 

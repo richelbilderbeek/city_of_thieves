@@ -41,10 +41,10 @@ Character MenuDialog::CreateCharacter() const noexcept
     //In the original version, skill equals 6 plus a dice roll
     //In this version, however, 3 skill points are gained by the shield and Carralif's sword
     skill = 3 + Dice::Get()->Throw();
-    condition = Dice::Get()->Throw() + Dice::Get()->Throw();
+    condition = 12 + Dice::Get()->Throw() + Dice::Get()->Throw();
     luck = 6 + Dice::Get()->Throw();
-    const int min{3 + 1 + 1 + 1 + 6 + 1};
-    const int max{3 + 6 + 6 + 6 + 6 + 6};
+    const int min{3 + 1 + 12 + 1 + 1 + 6 + 1};
+    const int max{3 + 6 + 12 + 6 + 6 + 6 + 6};
     const int sum{skill + condition + luck};
     const double f{ static_cast<double>(sum - min) / static_cast<double>(max - min) };
     const int difficulty{static_cast<int>((1.0 - f) * 100.0)};

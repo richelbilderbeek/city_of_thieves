@@ -356,4 +356,19 @@ BOOST_AUTO_TEST_CASE(luck_helps_when_being_wounded)
   }
 }
 
+/// R12.7: The game is lost when the player dies,
+/// also when dying from a penalty in the story
+BOOST_AUTO_TEST_CASE(a_penalty_can_kill)
+{
+  ScriptedObserver observer({});
+  const Chapter chapter(291);
+  chapter.SetObserver(&observer);
+  // With a luck of zero, the player is always unlucky and loses 2 condition
+  Character c(12, 2, 0, Item::luck_potion);
+  c.SetObserver(&observer);
+  chapter.Do(c);
+  BOOST_CHECK(IsDead(c));
+  BOOST_CHECK(observer.m_text.find("GAME OVER") != std::string::npos);
+}
+
 #pragma GCC diagnostic pop

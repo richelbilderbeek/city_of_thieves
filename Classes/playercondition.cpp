@@ -2,7 +2,7 @@
 
 int GetBestInitialCondition() noexcept
 {
-  // You initial condition will be the sum two dice rolls.
-  return 12;
+  // Your initial condition will be 12 plus the sum of two dice rolls.
+  return 12 + 6 + 6;
 }
 

@@ -271,7 +271,7 @@ void Ai::Start(const int max_n_games)
   {
 
     const int skill = 3 + Dice::Get()->Throw();
-    const int condition = Dice::Get()->Throw() + Dice::Get()->Throw();
+    const int condition = 12 + Dice::Get()->Throw() + Dice::Get()->Throw();
     const int luck = 6 + Dice::Get()->Throw();
     const bool autoAttack{true};
     const Character character(skill,condition,luck,Item::luck_potion, autoAttack);
