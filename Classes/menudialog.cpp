@@ -188,15 +188,20 @@ void MenuDialog::ShowHints()
 void MenuDialog::StartGame()
 {
   #ifndef NDEBUG
-  const int seed{49};
+  const int character_seed{49};
+  const int game_seed{49};
   #else
+  // Use different seeds, else the game repeats the dice rolls
+  // that were used to create the character
   std::random_device rd;
-  const int seed{static_cast<int>(rd())};
+  const int character_seed{static_cast<int>(rd())};
+  const int game_seed{static_cast<int>(rd())};
   #endif
 
+  Dice::Get()->SetSeed(character_seed);
   const Character character = CreateCharacter();
 
-  Game game(seed,character);
+  Game game(game_seed,character);
   game.SetObserver(m_observer);
 
   m_observer->CharacterChanged(game.GetCharacter()); //Show initial status

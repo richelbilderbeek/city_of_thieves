@@ -460,7 +460,7 @@ bool Character::TestLuck() noexcept
       Dice::Get()->Throw()
     + Dice::Get()->Throw()
   };
-  const bool has_luck{dice < GetLuck()};
+  const bool has_luck{dice <= GetLuck()};
   --m_luck;
   m_observer->CharacterChanged(*this);
 

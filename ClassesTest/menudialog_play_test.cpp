@@ -88,4 +88,26 @@ BOOST_AUTO_TEST_CASE(test_solve_game)
   BOOST_CHECK(std::filesystem::exists("Payoffs.dot"));
 }
 
+/// Tests R6.1: the dice are seeded before the character is created
+BOOST_AUTO_TEST_CASE(dice_are_seeded_before_creating_a_character)
+{
+  // A debug version always uses the same seed.
+  // Hence, the state of the dice before starting a game must not matter
+  std::vector<std::string> texts;
+  for (const int seed: { 1, 2, 3 })
+  {
+    Dice::Get()->SetSeed(seed);
+    ScriptedObserver observer( { "Start game", "Yes", "Yes", "Quit" } );
+    MenuDialog menu;
+    menu.SetObserver(&observer);
+    menu.Execute();
+    const std::string& text{observer.m_text};
+    const auto from = text.find("Skill: ");
+    BOOST_REQUIRE(from != std::string::npos);
+    texts.push_back(text.substr(from, text.find("Keep this character?") - from));
+  }
+  BOOST_CHECK_EQUAL(texts[0], texts[1]);
+  BOOST_CHECK_EQUAL(texts[0], texts[2]);
+}
+
 #pragma GCC diagnostic pop

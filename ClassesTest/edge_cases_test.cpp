@@ -256,4 +256,104 @@ BOOST_AUTO_TEST_CASE(first_of_two_monsters_hurts_in_auto_combat)
   BOOST_CHECK(has_been_hit);
 }
 
+/// Tests R7.4: the player is lucky if the sum of the dice
+/// is equal to or less than the luck score
+BOOST_AUTO_TEST_CASE(dice_equal_to_luck_is_lucky)
+{
+  ScriptedObserver observer({});
+  for (int seed = 0; seed != 20; ++seed)
+  {
+    Dice::Get()->SetSeed(seed);
+    const int first_throw{Dice::Get()->Throw()};
+    const int sum{first_throw + Dice::Get()->Throw()};
+    Character lucky(12, 20, sum, Item::luck_potion);
+    lucky.SetObserver(&observer);
+    Dice::Get()->SetSeed(seed);
+    BOOST_CHECK(lucky.TestLuck());
+    Character unlucky(12, 20, sum - 1, Item::luck_potion);
+    unlucky.SetObserver(&observer);
+    Dice::Get()->SetSeed(seed);
+    BOOST_CHECK(!unlucky.TestLuck());
+  }
+}
+
+/// Tests R12.3: the story can change the condition of the player,
+/// also when being unlucky
+BOOST_AUTO_TEST_CASE(being_unlucky_has_a_penalty)
+{
+  ScriptedObserver observer({});
+  const Chapter chapter(291);
+  chapter.SetObserver(&observer);
+  // With a luck of zero, the player is always unlucky
+  Character unlucky(12, 20, 0, Item::luck_potion);
+  unlucky.SetObserver(&observer);
+  chapter.Do(unlucky);
+  BOOST_CHECK_EQUAL(unlucky.GetCondition(), 18);
+  BOOST_CHECK_EQUAL(GetCurrentChapter(unlucky), 10);
+  // With a luck of twelve, the player is always lucky
+  Character lucky(12, 20, 12, Item::luck_potion);
+  lucky.SetObserver(&observer);
+  chapter.Do(lucky);
+  BOOST_CHECK_EQUAL(lucky.GetCondition(), 20);
+  BOOST_CHECK_EQUAL(GetCurrentChapter(lucky), 74);
+}
+
+/// Tests R10.5: using luck after wounding a monster does more damage
+/// with luck and less damage without luck,
+/// also for the first of two monsters
+BOOST_AUTO_TEST_CASE(luck_helps_against_the_first_of_two_monsters)
+{
+  const Chapter chapter(326);
+  const std::string name{
+    Helper().ToPretty(chapter.GetFighting().GetMonsters()[0].GetName())
+  };
+  const std::string more_damage{"You did the " + name + " 3 points of damage"};
+  const std::string less_damage{"You did the " + name + " 1 points of damage"};
+  for (const bool is_lucky: { true, false })
+  {
+    // Always use luck
+    ScriptedObserver observer(std::vector<std::string>(100, "Yes"));
+    chapter.SetObserver(&observer);
+    Dice::Get()->SetSeed(42);
+    // Too strong to be hit
+    Character c(100, 100, is_lucky ? 1000 : 0, Item::luck_potion, false);
+    c.SetObserver(&observer);
+    chapter.Do(c);
+    const bool has_more_damage{observer.m_text.find(more_damage) != std::string::npos};
+    const bool has_less_damage{observer.m_text.find(less_damage) != std::string::npos};
+    BOOST_CHECK_EQUAL(has_more_damage, is_lucky);
+    BOOST_CHECK_EQUAL(has_less_damage, !is_lucky);
+  }
+}
+
+/// Tests R10.6: using luck after being wounded reduces the damage
+/// with luck and increases the damage without luck
+BOOST_AUTO_TEST_CASE(luck_helps_when_being_wounded)
+{
+  const Chapter chapter(392);
+  const std::string name{
+    Helper().ToPretty(chapter.GetFighting().GetMonsters()[0].GetName())
+  };
+  const std::string less_damage{"The " + name + " did 1 points of damage"};
+  const std::string more_damage{"The " + name + " did 3 points of damage"};
+  for (const bool is_lucky: { true, false })
+  {
+    // Always use luck and escape
+    ScriptedObserver observer(std::vector<std::string>(100, "Yes"));
+    chapter.SetObserver(&observer);
+    for (int seed = 0; seed != 10; ++seed)
+    {
+      Dice::Get()->SetSeed(seed);
+      // Weak, hence easy to hit
+      Character c(1, 100, is_lucky ? 1000 : 0, Item::luck_potion, false);
+      c.SetObserver(&observer);
+      chapter.Do(c);
+    }
+    const bool has_less_damage{observer.m_text.find(less_damage) != std::string::npos};
+    const bool has_more_damage{observer.m_text.find(more_damage) != std::string::npos};
+    BOOST_CHECK_EQUAL(has_less_damage, is_lucky);
+    BOOST_CHECK_EQUAL(has_more_damage, !is_lucky);
+  }
+}
+
 #pragma GCC diagnostic pop

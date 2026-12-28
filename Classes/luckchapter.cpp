@@ -30,7 +30,7 @@ void LuckChapter::Do(Character& character) const
   else
   {
     m_chapter.ShowText("No luck!\n" + GetNoLuckText() + "\n");
-    character.SetChapter(GetNoLuckChapter());
+    m_no_luck_consequence.Apply(character); // Includes going to the next chapter
   }
 }
 

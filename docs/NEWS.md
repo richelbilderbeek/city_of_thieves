@@ -2,6 +2,12 @@
 
 ## Unreleased: Version 1.11
 
+- Fix: when fighting two monsters at once, being lucky does more damage
+  to the first monster, instead of less
+- Fix: the penalty for being unlucky when testing luck is applied
+- Fix: the first characters differ each time the game is started
+- Fix: when testing luck, a dice roll equal to the luck score is lucky
+
 ## 2026-10-31: Version 1.10
 
 - Added Zensical website
