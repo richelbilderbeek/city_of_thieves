@@ -5,26 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>City of Thieves</title>
   <style>
+    /* The same theme as the website, see docs/stylesheets/text_adventure.css */
+    :root {
+      --phosphor_green: #33ff33;
+      --dim_green: #1fa31f;
+      --dark_green: #0b3d0b;
+      --bone: #e8dcc0;
+      --terminal_black: #000000;
+      color-scheme: dark;
+    }
     html, body {
       margin: 0;
       height: 100%;
-      background: #111;
-      color: #ddd;
-      font-family: "DejaVu Sans Mono", Consolas, "Courier New", monospace;
+      background: var(--terminal_black);
+      color: var(--phosphor_green);
+      font-family: "DejaVu Sans Mono", Menlo, Consolas, "Liberation Mono", monospace;
       font-size: 15px;
+      scrollbar-color: var(--dim_green) var(--terminal_black);
+    }
+    /* Faint scanlines, like an old monitor */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.18) 3px
+      );
     }
     #game {
       display: flex;
       flex-direction: column;
       height: 100%;
       box-sizing: border-box;
-      padding: 12px;
+      padding: 8px;
     }
     #output {
       flex: 1;
       overflow-y: auto;
       white-space: pre-wrap;
       line-height: 1.4;
+      padding: 8px;
+      border: 1px solid var(--dim_green);
+      text-shadow: 0 0 2px rgba(51, 255, 51, 0.6);
     }
     #input-form {
       display: flex;
@@ -33,20 +59,29 @@
     }
     #input {
       flex: 1;
-      background: #222;
-      color: #fff;
-      border: 1px solid #555;
-      padding: 6px;
+      min-width: 0;
+      background: var(--terminal_black);
+      color: var(--phosphor_green);
+      border: 1px solid var(--dim_green);
+      border-radius: 0;
+      padding: 6px 8px;
       font: inherit;
     }
+    #input::placeholder { color: var(--dim_green); opacity: 1; }
+    #input:focus { outline: 1px solid var(--bone); border-color: var(--bone); }
     #input:disabled { opacity: 0.5; }
     button {
-      background: #a00;
-      color: #fff;
-      border: none;
+      background: var(--dark_green);
+      color: var(--phosphor_green);
+      border: 1px solid var(--dim_green);
       padding: 6px 14px;
       font: inherit;
       cursor: pointer;
+    }
+    button:hover, button:focus {
+      background: var(--bone);
+      color: var(--terminal_black);
+      outline: none;
     }
     button:disabled { opacity: 0.5; cursor: default; }
   </style>
