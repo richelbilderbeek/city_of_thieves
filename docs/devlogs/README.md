@@ -8,6 +8,7 @@ All changes are listed at [NEWS](../NEWS.md).
 
 | Date | Devlog | Version |
 | --- | --- | --- |
+| 2026-12-29 | [The spirit stalker no longer keeps you busy](spirit_stalker.md) | `390f6cf` |
 | 2026-12-28 | [Play City of Thieves on your phone](phone.md) | `d7ac251` |
 | 2026-12-28 | [City of Thieves gets the look of an old monitor](green_theme.md) | `99a226a` |
 | 2026-12-28 | [City of Thieves is now on itch.io](first_version.md) | `295c864` |
