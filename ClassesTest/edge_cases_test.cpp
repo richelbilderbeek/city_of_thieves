@@ -707,4 +707,40 @@ BOOST_AUTO_TEST_CASE(no_rest_after_a_fight_without_food_and_drinks)
   BOOST_CHECK_EQUAL(GetCurrentChapter(c), 405);
 }
 
+/// R10.8: The player can only escape when the story allows it.
+/// Escaping costs 2 condition points. The player can use luck on this wound:
+/// with luck it costs 1 point less, without luck 1 more
+BOOST_AUTO_TEST_CASE(can_use_luck_when_escaping)
+{
+  const auto escape = [](
+    const int chapter_number, const int luck, const bool auto_combat
+  )
+  {
+    const Chapter chapter(chapter_number);
+    // Always use luck and escape
+    ScriptedObserver observer(std::vector<std::string>(100, "Yes"));
+    chapter.SetObserver(&observer);
+    Dice::Get()->SetSeed(42);
+    // Too strong to be hit
+    Character c(100, 100, luck, Item::luck_potion, auto_combat);
+    c.SetObserver(&observer);
+    chapter.Do(c);
+    return observer.m_text;
+  };
+  const auto has_damage = [](const std::string& text, const int damage)
+  {
+    return text.find(
+      "You escaped and took " + std::to_string(damage) + " damage."
+    ) != std::string::npos;
+  };
+  // One monster and two monsters at the same time
+  for (const int chapter_number: { 392, 326 })
+  {
+    BOOST_CHECK(has_damage(escape(chapter_number, 1000, false), 1));
+    BOOST_CHECK(has_damage(escape(chapter_number, 0, false), 3));
+    // Auto combat does not use luck
+    BOOST_CHECK(has_damage(escape(chapter_number, 1000, true), 2));
+  }
+}
+
 #pragma GCC diagnostic pop
