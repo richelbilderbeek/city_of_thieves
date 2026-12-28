@@ -51,6 +51,8 @@
 - Fix: the initial condition is 12 plus the sum of two dice rolls,
   as in the book
 - Fix: when testing luck, a dice roll equal to the luck score is lucky
+- The online console version wraps its text at the width of the screen,
+  so that it can be read on a phone
 
 ## 2026-10-31: Version 1.10
 

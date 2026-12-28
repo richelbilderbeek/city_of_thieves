@@ -59,7 +59,12 @@ void Terminal::CharacterChanged(const Character& /* character */)
 
 int Terminal::GetNumberOfCharsPerLine() const noexcept
 {
+  #ifdef __EMSCRIPTEN__
+  // The web page wraps the text at the width of the screen
+  return 2000000000;
+  #else
   return GetDefaultNumberOfCharsPerLine();
+  #endif
 }
 
 Option Terminal::RequestOption(const std::vector<Option>& options)
