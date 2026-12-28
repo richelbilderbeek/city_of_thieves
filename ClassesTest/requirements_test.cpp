@@ -262,13 +262,14 @@ BOOST_AUTO_TEST_CASE(website_helps_users)
 /// Tests R3.1: There is a console version
 /// Tests R3.2: There is a desktop version, which starts at full screen
 /// Tests R3.3: There is a Nintendo DS version
-/// Tests R3.4: There is an online version, which is the console version playable in a browser, without
-/// installing anything
+/// Tests R3.4: City of Thieves has two online playable versions: (1) the console version, (2) the desktop
+/// version. Both can be played in a browser, without installing anything
 /// Tests R3.5: All versions use the same game code and the same story
 BOOST_AUTO_TEST_CASE(there_are_four_versions)
 {
   BOOST_CHECK(Contains(Read("Desktop/qtmain.cpp"), "Qt::WindowFullScreen"));
   BOOST_CHECK(Contains(Read("docs/play.md"), "src=\"play/game.html\""));
+  BOOST_CHECK(Contains(Read("docs/play.md"), "src=\"play/desktop/index.html\""));
   BOOST_CHECK(Contains(Read("Web/main.cpp"), "Terminal dialog;"));
   for (const std::string file: { "Console/main.cpp", "Web/main.cpp" })
   {
