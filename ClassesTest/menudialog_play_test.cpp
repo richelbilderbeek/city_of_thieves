@@ -88,7 +88,7 @@ BOOST_AUTO_TEST_CASE(test_solve_game)
   BOOST_CHECK(std::filesystem::exists("Payoffs.dot"));
 }
 
-/// Tests R6.1: the dice are seeded before the character is created
+/// R6.1: the dice are seeded before the character is created
 BOOST_AUTO_TEST_CASE(dice_are_seeded_before_creating_a_character)
 {
   // A debug version always uses the same seed.

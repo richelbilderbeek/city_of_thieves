@@ -180,6 +180,9 @@ R13.3|Games with the same random number generator seed give the same results|[1]
 R13.4|A CI script checks that the game can be built and that its tests pass|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/.github/workflows/check_build.yaml#L21)
 R13.5|CI scripts check the Markdown style, the spelling, the links and the Bash style|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/.github/workflows/check_markdown.yaml#L2), [2](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/.github/workflows/check_spelling.yaml#L2), [3](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/.github/workflows/check_links.yaml#L10), [4](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/.github/workflows/check_bash_style.yaml#L1)
 R13.6|A CI script deploys the website, including the online version of the game|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/.github/workflows/create_zensical_website.yaml#L18)
+R13.7|The game is developed using Test-Driven Development: write a minimal test first, commit, confirm that the code is broken, fix the code, confirm that the code works again, then commit and push|Richel Bilderbeek
+R13.8|All requirements that can be tested by code, are tested by code|Richel Bilderbeek
+R13.9|The in-code tests of requirements refer to the requirement number and description in a docstring, e.g. `/// R1.2: title`|Richel Bilderbeek
 
 ## Contradictions
 

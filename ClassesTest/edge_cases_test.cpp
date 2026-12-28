@@ -256,7 +256,7 @@ BOOST_AUTO_TEST_CASE(first_of_two_monsters_hurts_in_auto_combat)
   BOOST_CHECK(has_been_hit);
 }
 
-/// Tests R7.4: the player is lucky if the sum of the dice
+/// R7.4: the player is lucky if the sum of the dice
 /// is equal to or less than the luck score
 BOOST_AUTO_TEST_CASE(dice_equal_to_luck_is_lucky)
 {
@@ -277,7 +277,7 @@ BOOST_AUTO_TEST_CASE(dice_equal_to_luck_is_lucky)
   }
 }
 
-/// Tests R12.3: the story can change the condition of the player,
+/// R12.3: the story can change the condition of the player,
 /// also when being unlucky
 BOOST_AUTO_TEST_CASE(being_unlucky_has_a_penalty)
 {
@@ -298,7 +298,7 @@ BOOST_AUTO_TEST_CASE(being_unlucky_has_a_penalty)
   BOOST_CHECK_EQUAL(GetCurrentChapter(lucky), 74);
 }
 
-/// Tests R10.5: using luck after wounding a monster does more damage
+/// R10.5: using luck after wounding a monster does more damage
 /// with luck and less damage without luck,
 /// also for the first of two monsters
 BOOST_AUTO_TEST_CASE(luck_helps_against_the_first_of_two_monsters)
@@ -326,7 +326,7 @@ BOOST_AUTO_TEST_CASE(luck_helps_against_the_first_of_two_monsters)
   }
 }
 
-/// Tests R10.6: using luck after being wounded reduces the damage
+/// R10.6: using luck after being wounded reduces the damage
 /// with luck and increases the damage without luck
 BOOST_AUTO_TEST_CASE(luck_helps_when_being_wounded)
 {
