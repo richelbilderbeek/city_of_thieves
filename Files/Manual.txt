@@ -59,6 +59,10 @@ You skill score consists out of a base skill level and skill added by equipment.
 
 Equipment adds additional skill points. For example, a magic weapon may increase your skill, but remember that only one weapon can be used at a time! You cannot claim 2 skill bonuses for carrying two magic swords. The character automatically equips the best equipment, unless the equipment has been cursed. In the inventory screen you can see the effect of your equipment on your skill level.
 
+TESTING YOUR SKILL
+
+On some pages you must test your skill. The procedure is as follows: roll two dice. If the number rolled is equal to or less than your current skill score, you succeed. If the number rolled is greater than your current skill score, you fail. Unlike with luck, testing your skill does not change your skill score.
+
 CONDITION AND PROVISIONS 
 
 Your condition score will change a lot during your adventure as you fight monsters and undertake arduous tasks. As you near your goal, your condition level may be dangerously low and battles may be particularly risky, so be careful! 

@@ -9,6 +9,9 @@
 - Fix: in the dice game, everyone rolls two dice, instead of one
 - Fix: the cursed shield adds no skill, instead of taking 1 away.
   Replacing the initial shield by it hence costs 1 skill
+- Fix [#26](https://github.com/richelbilderbeek/city_of_thieves/issues/26):
+  when testing skill, a dice roll equal to the skill score succeeds
+- Manual: describe how to test your skill
 - Fix: the penalty for being unlucky when testing luck is applied
 - Fix: the first characters differ each time the game is started
 - Fix: the initial condition is 12 plus the sum of two dice rolls,

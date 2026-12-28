@@ -451,7 +451,7 @@ bool Character::TestSkill() noexcept
       Dice::Get()->Throw()
     + Dice::Get()->Throw()
   };
-  return dice < GetSkill();
+  return dice <= GetSkill();
 }
 
 bool Character::TestLuck() noexcept
