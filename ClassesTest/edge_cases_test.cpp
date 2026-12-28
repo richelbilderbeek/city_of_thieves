@@ -134,13 +134,13 @@ BOOST_AUTO_TEST_CASE(character_shows_inventory_with_all_shields_and_swords)
   c.RemoveItem(Item::carralifs_sword);
   BOOST_CHECK(c.ShowInventory().find(ordinary_sword + ": +1 (equipped)") != std::string::npos);
   c.AddItem(Item::magnificent_shield);
-  BOOST_CHECK(c.ShowInventory().find(magnificent + ": +1 (equipped)") != std::string::npos);
+  BOOST_CHECK(c.ShowInventory().find(magnificent + ": +2 (equipped)") != std::string::npos);
   c.AddItem(Item::shield_with_unicorn_crest);
   BOOST_CHECK(c.ShowInventory().find(unicorn_crest + ": +3 (equipped)") != std::string::npos);
   c.AddItem(Item::shield_with_tower_crest);
   BOOST_CHECK(c.ShowInventory().find(tower_crest + ": +0 (equipped, cursed)") != std::string::npos);
   BOOST_CHECK(c.ShowInventory().find(unicorn_crest + ": +3\n") != std::string::npos);
-  BOOST_CHECK(c.ShowInventory().find(magnificent + ": +1\n") != std::string::npos);
+  BOOST_CHECK(c.ShowInventory().find(magnificent + ": +2\n") != std::string::npos);
 }
 
 BOOST_AUTO_TEST_CASE(play_ball_without_enough_gold)
@@ -556,20 +556,35 @@ BOOST_AUTO_TEST_CASE(innkeeper_gives_a_room_key)
   BOOST_CHECK(introduction.find("iron key") == std::string::npos);
 }
 
-/// R14.3: The magnificent shield increases the attack strength by 1.
-/// It adds 1 skill, just like the initial shield that it replaces
-BOOST_AUTO_TEST_CASE(magnificent_shield_adds_attack_strength)
+/// R7.8: The shields add this much skill: the cursed shield 0, the initial
+/// shield 1, the magnificent shield 2 and the unicorn shield 3.
+/// R7.9: The magnificent shield and the unicorn shield also add 1 to the
+/// attack strength
+BOOST_AUTO_TEST_CASE(shields_add_skill_and_attack_strength)
 {
   ScriptedObserver observer({});
-  const Character before(7, 20, 12, Item::luck_potion);
-  Character after(before);
-  after.SetObserver(&observer);
-  after.AddItem(Item::magnificent_shield);
-  BOOST_CHECK_EQUAL(after.GetSkill(), before.GetSkill());
+  Character without_shield(7, 20, 12, Item::luck_potion);
+  without_shield.SetObserver(&observer);
+  without_shield.RemoveItem(Item::shield);
   Dice::Get()->SetSeed(42);
-  const int attack_strength_before{before.CalcAttackStrength()};
-  Dice::Get()->SetSeed(42);
-  BOOST_CHECK_EQUAL(after.CalcAttackStrength(), attack_strength_before + 1);
+  const int attack_strength_without_shield{without_shield.CalcAttackStrength()};
+
+  const auto check = [&](const Item shield, const int skill, const int attack)
+  {
+    Character c(without_shield);
+    c.SetObserver(&observer);
+    c.AddItem(shield);
+    BOOST_CHECK_EQUAL(c.GetSkill(), without_shield.GetSkill() + skill);
+    // Skill is part of the attack strength
+    Dice::Get()->SetSeed(42);
+    BOOST_CHECK_EQUAL(
+      c.CalcAttackStrength(), attack_strength_without_shield + skill + attack
+    );
+  };
+  check(Item::shield_with_tower_crest, 0, 0); // Cursed
+  check(Item::shield, 1, 0);
+  check(Item::magnificent_shield, 2, 1);
+  check(Item::shield_with_unicorn_crest, 3, 1);
 }
 
 /// R10.4: After each wound, the player can use luck, unless auto combat is used.
