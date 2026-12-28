@@ -76,7 +76,7 @@ struct Observer
 };
 
 /// Get the default number of characters per line,
-/// which is 80 on a terminal and 32 on an NDS
+/// which is 80 on a terminal and 31 on an NDS
 int GetDefaultNumberOfCharsPerLine() noexcept;
 
 #endif // OBSERVER_H

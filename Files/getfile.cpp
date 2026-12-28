@@ -338,7 +338,6 @@
 #include "3.h"
 #include "400.h"
 #include "401.h"
-#include "402.h"
 #include "403.h"
 #include "404.h"
 #include "405.h"
@@ -361,6 +360,8 @@
 #include "432.h"
 #include "433.h"
 #include "434.h"
+#include "435.h"
+#include "436.h"
 #include "43.h"
 #include "44.h"
 #include "45.h"
@@ -771,7 +772,6 @@ std::string GetFile(const std::string& s)
   if (s == "3") return Get3();
   if (s == "400") return Get400();
   if (s == "401") return Get401();
-  if (s == "402") return Get402();
   if (s == "403") return Get403();
   if (s == "404") return Get404();
   if (s == "405") return Get405();
@@ -794,6 +794,8 @@ std::string GetFile(const std::string& s)
   if (s == "432") return Get432();
   if (s == "433") return Get433();
   if (s == "434") return Get434();
+  if (s == "435") return Get435();
+  if (s == "436") return Get436();
   if (s == "43") return Get43();
   if (s == "44") return Get44();
   if (s == "45") return Get45();

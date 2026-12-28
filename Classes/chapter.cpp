@@ -840,7 +840,6 @@ std::string SummarizeChapter(const int chapter_number)
     case 399: return "Outside ship";
     case 400: return "Game won";
     case 401: return "Beaten Sourbelly";
-    case 402: return "Throwing shield at Fatnose";
     case 403: return "Beaten Sourbelly";
     case 404: return "Draw sword";
     case 408: return "Big jump";
@@ -852,6 +851,8 @@ std::string SummarizeChapter(const int chapter_number)
     case 432: return "May see magic candle";
     case 433: return "Give second item to silversmith";
     case 434: return "Unconscious";
+    case 435: return "Ring of ice was useless too";
+    case 436: return "Stalker is still unaffected";
     default: return ""; //No description
   }
 }

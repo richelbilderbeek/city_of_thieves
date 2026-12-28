@@ -54,6 +54,10 @@
 - The online console version wraps its text at the width of the screen,
   so that it can be read on a phone
 - Website: add [devlogs](devlogs/README.md)
+- Fix: the mirror and the ring of ice can each be used once
+  against the spirit stalker, instead of again and again
+- Manual: use the same names for the potions as the game
+- Remove chapter 402, as it could not be reached
 
 ## 2026-10-31: Version 1.10
 

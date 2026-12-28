@@ -55,7 +55,7 @@ Remember that always when you use luck, 1 point will be subtracted from your luc
 
 RESTORING SKILL, CONDITION AND LUCK
 
-You skill score consists out of a base skill level and skill added by equipment. Your base skill score will not change much during your adventure. Occasionally, an event may increase or decrease your skill score. Your base skill score can never excited its initial value. Drinking the potion of skill (see later) will restore your base skill to its initial level at any time.
+You skill score consists out of a base skill level and skill added by equipment. Your base skill score will not change much during your adventure. Occasionally, an event may increase or decrease your skill score. Your base skill score can never excited its initial value. Drinking the dexterity potion (see later) will restore your base skill to its initial level at any time.
 
 Equipment adds additional skill points. For example, a magic weapon may increase your skill, but remember that only one weapon can be used at a time! You cannot claim 2 skill bonuses for carrying two magic swords. The character automatically equips the best equipment, unless the equipment has been cursed. In the inventory screen you can see the effect of your equipment on your skill level.
 
@@ -69,11 +69,11 @@ Your condition score will change a lot during your adventure as you fight monste
 
 Your backpack contains enough provisions for ten meals. You may rest and eat at any time except when engaged in a battle. Eating a meal restores 4 condition points. Remember that you have a long way to go, so use your provisions wisely! 
 
-Remember also that your condition score may never exceed its Initial value. Drinking the potion of strength (see later) will restore your condition to its initial level at any time. 
+Remember also that your condition score may never exceed its Initial value. Drinking the stamina potion (see later) will restore your condition to its initial level at any time. 
 
 LUCK
 
-Additions to your luck score are awarded through the adventure when you have been particularly lucky. Remember that as with skill and condition, your luck score may never exceed its initial value. Drinking the potion of fortune will adds one to initial luck value, then restores all luck points.
+Additions to your luck score are awarded through the adventure when you have been particularly lucky. Remember that as with skill and condition, your luck score may never exceed its initial value. Drinking the luck potion adds one to initial luck value, then restores all luck points.
 
 EQUIPMENT AND POTIONS 
 
@@ -81,9 +81,9 @@ You will start your adventure with a bare minimum of equipment, but you may find
 
 In addition, you may take one bottle of a magic potion which will aid you on your quest. You may choose to take a bottle of any of the following: 
 
-(1) A potion of skill: restores all skill points.
-(2) A potion of strength: restores all condition points.
-(3) A potion of fortune: adds one to initial luck value, then restores all luck points.
+(1) A dexterity potion: restores all skill points.
+(2) A stamina potion: restores all condition points.
+(3) A luck potion: adds one to initial luck value, then restores all luck points.
 
 These potions may be taken once at any time during your adventure, except when engaged in a battle.
 
@@ -102,3 +102,7 @@ Cursed shield: in the book, you can get a cursed shield, that decreases your ski
 Less loops: in the book, some events could occur multiple times. For example, you could reach the roof of Zanbar Bone's tower multiple times and experience the consequences multiple times. In the computer game, this is prevented and all events can only occur once.
 
 Random losses: in some chapters the character loses a random object. In the book it was unclear if you could select which object you lost. In the game, a truly random object is chosen. This can have some major impact, as this can even be the mighty Carralif's sword.
+
+Potions: in the book, the dexterity potion is called the potion of skill, the stamina potion is called the potion of strength and the luck potion is called the potion of fortune.
+
+Spirit stalker: in the computer game, you can use the mirror and the ring of ice only once each against the spirit stalker.

@@ -911,7 +911,7 @@ digraph CityOfThieves {
 304[label="304 End of first split" shape=ellipse color=black];
 304->148;
 305[label="305 Stalker is unaffected" shape=ellipse color=black];
-305->382 [ label="Fire your ring of ice at him"];
+305->435 [ label="Fire your ring of ice at him"];
 305->189 [ label="Fire your silver arrow at him"];
 306[label="306 Guards flee and get merchant pass" shape=ellipse color=black];
 306->74;
@@ -1113,7 +1113,7 @@ digraph CityOfThieves {
 381->261 [ label="Buy the guard's advice"];
 381->74 [ label="Head straight into the city"];
 382[label="382 Ring of ice was useless" shape=ellipse color=black];
-382->305 [ label="Reflect his stare in your mirror"];
+382->436 [ label="Reflect his stare in your mirror"];
 382->189 [ label="Fire your silver arrow at him"];
 383[label="383 Corridor" shape=ellipse color=black];
 383->78 [ label="Leave the ship to continue your search of Port Blacksand, walking north up Harbour Street"];
@@ -1165,8 +1165,6 @@ digraph CityOfThieves {
 401[label="401 Beaten Sourbelly" shape=ellipse color=black];
 401->403 [ label="Fight Fatnose"];
 401->239 [ label="Escape by throwing your shield at Fatnose and run off west along Mill Street"];
-402[label="402 Throwing shield at Fatnose" shape=ellipse color=black];
-402->239;
 403[label="403 Fatnose 11 12 2" shape=ellipse color=red];
 403->110;
 404[label="404 serpent_queen 9 7 2" shape=ellipse color=red];
@@ -1222,4 +1220,8 @@ digraph CityOfThieves {
 433->85 [ label="Pay with two magic items, second item is invisibility ring"];
 434[label="434 Unconscious" shape=ellipse color=black];
 434->24;
+435[label="435 Ring of ice was useless too" shape=ellipse color=black];
+435->189 [ label="Fire your silver arrow at him"];
+436[label="436 Stalker is still unaffected" shape=ellipse color=black];
+436->189 [ label="Fire your silver arrow at him"];
 }
