@@ -212,7 +212,6 @@ After that, these follow the manual and the story, not the code.
 Requirement|Contradiction|Source
 ---|---|---
 R14.3|The magnificent shield also adds 2 skill|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/0ada62d5388ac350b2096efb32f83cae6e1b373b/Classes/character.cpp#L231)
-R14.9|The introduction calls this key an iron key|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/0ada62d5388ac350b2096efb32f83cae6e1b373b/Files/Introduction.txt#L1)
 R10.4|When fighting two monsters at the same time, the player is asked to use luck after wounding the first monster, also with auto combat|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/fightingchapter.cpp#L106)
 R10.8|According to the manual, luck can be used when escaping, but it marks this as a to-do. The code does not do this|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Files/Manual.txt#L34)
 R8.6|The code only allows this when the story gives at least two options|[1](https://github.com/richelbilderbeek/city_of_thieves/blob/d06f7bb2a6397fba38cbd02b91083df6bab7add3/Classes/chapter.cpp#L314)
