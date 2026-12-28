@@ -158,6 +158,23 @@ BOOST_AUTO_TEST_CASE(only_valid_options_are_shown)
   BOOST_CHECK_EQUAL(chapter.GetOptions().GetValidOptions(c).size(), 4);
 }
 
+/// Helps to test R5.4: having inspected the suit of armor on the fifth floor
+/// does not prevent the player from walking back to the stairs on the fourth floor
+BOOST_AUTO_TEST_CASE(can_walk_back_to_the_stairs_on_the_fourth_floor)
+{
+  Character c(7, 20, 12, Item::luck_potion);
+  c.AddItem(Item::has_inspected_suit_of_armor);
+  c.AddItem(Item::seen_mummy);
+  for (const int chapter_number: { 96, 231 })
+  {
+    const Chapter chapter(chapter_number);
+    const auto options = chapter.GetOptions().GetValidOptions(c);
+    BOOST_CHECK_EQUAL(options.size(), 2);
+    BOOST_CHECK(Contains(options.back().GetText(), "to climb up to the next floor"));
+    BOOST_CHECK_EQUAL(options.back().GetConsequence().GetNextChapter(), 197);
+  }
+}
+
 /// Tests R6.1: The initial skill is 3 plus one dice roll
 /// Tests R6.2: The player's initial condition is 12 plus the sum of two dice rolls
 /// Tests R6.3: The initial luck is 6 plus one dice roll
@@ -447,6 +464,23 @@ BOOST_AUTO_TEST_CASE(silver_brooch_heals_but_does_not_resurrect)
     Do(chapter, c, observer);
     BOOST_CHECK_EQUAL(c.GetCondition(), skill == 100 ? 11 : 0);
   }
+}
+
+/// Tests R10.12: The game keeps track of how many monsters are fought
+BOOST_AUTO_TEST_CASE(counts_monsters_fought)
+{
+  ScriptedObserver observer({});
+  // Too strong to be hit
+  Character c(100, 20, 12, Item::stamina_potion, true);
+  c.SetObserver(&observer);
+  BOOST_CHECK(Contains(c.ShowInventory(), "monsters fought: 0"));
+  Do(Chapter(1000, "@ fight monster rat 1 1 2 monster bat 1 1 2 goto 2"), c, observer);
+  BOOST_CHECK(Contains(c.ShowInventory(), "monsters fought: 2"));
+  // Monsters with the same name, for example city guards, are counted each time
+  Do(Chapter(1000, "@ fight monster rat 1 1 2 goto 2"), c, observer);
+  BOOST_CHECK(Contains(c.ShowInventory(), "monsters fought: 3"));
+  Do(Chapter(1000, "@ fight fight_both monster rat 1 1 2 monster bat 1 1 2 goto 2"), c, observer);
+  BOOST_CHECK(Contains(c.ShowInventory(), "monsters fought: 5"));
 }
 
 /// Tests R11.2: A pawn shop only offers to buy items that the player has
