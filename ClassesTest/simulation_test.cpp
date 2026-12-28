@@ -211,7 +211,8 @@ BOOST_AUTO_TEST_CASE(actual_game_cannot_be_simulated)
 }
 
 /// Tests R15.11: The simulation supports all features of the game: shops, the pawn shop, the ball, dice
-/// and pill games, fighting two monsters at once, fights with a maximum number of rounds, random monsters,
+/// and pill games, fighting two monsters at once, fights with a maximum number of rounds, fights with a changed
+/// attack strength, random monsters,
 /// random changes and options that depend on the monsters fought
 BOOST_AUTO_TEST_CASE(simulation_supports_all_features)
 {

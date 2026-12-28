@@ -138,6 +138,13 @@ class Game:
 
     # Fights
 
+    # What the story adds to the attack strength of the player, per chapter
+    attack_strength_changes = {}
+
+    def get_attack(self, chapter, state):
+        """The attack strength of the player, without the dice"""
+        return total_skill(state) + self.attack_strength_changes.get(chapter, 0)
+
     def hit_monster(self, chapter, state, monster_condition, fight, after):
         """The player hits a monster"""
         def normal():
@@ -219,7 +226,7 @@ class Game:
                 return 0.5 * end(after) + 0.5 * end(wound(after, 2))
             return end(after)
 
-        hits, is_hit, equal = attack_chances(total_skill(state), monster_skill)
+        hits, is_hit, equal = attack_chances(self.get_attack(chapter, state), monster_skill)
         fight = (index, condition, "", rounds, in_time)
         value = 0.0
         for _ in range(10000):
@@ -260,11 +267,11 @@ class Game:
                     return 0.0
                 return self.end_round(chapter, after, escape, (0, shown, second[0], until, ""),
                                       lambda: next_round(after, left, value))
-            _, is_hit, _ = attack_chances(total_skill(now), second[2])
+            _, is_hit, _ = attack_chances(self.get_attack(chapter, now), second[2])
             return (is_hit * self.be_hit(chapter, now, second[3], (1, second[0], shown, until, ""), end)
                     + (1 - is_hit) * end(now))
 
-        hits, is_hit, equal = attack_chances(total_skill(state), first[2])
+        hits, is_hit, equal = attack_chances(self.get_attack(chapter, state), first[2])
         fight = (0, condition, second[0], until, "")
         value = 0.0
         for _ in range(10000):
@@ -283,6 +290,7 @@ class Game:
 class Fights(Game):
     lost = ()
     escape_after = 2
+    attack_strength_changes = {2: -2}
 
     def options(self, chapter, state):
         if chapter != 3:

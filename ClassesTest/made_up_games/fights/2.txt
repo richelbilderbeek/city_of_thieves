@@ -1,5 +1,6 @@
 Something attacks you. @
 fight
+attack_strength -2
 random_monsters
   monster rat 3 2 2
   monster snake 4 3 2

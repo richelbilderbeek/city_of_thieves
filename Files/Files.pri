@@ -352,13 +352,7 @@ SOURCES += \
   $$PWD/41.cpp \
   $$PWD/420.cpp \
   $$PWD/421.cpp \
-  $$PWD/422.cpp \
-  $$PWD/423.cpp \
-  $$PWD/424.cpp \
   $$PWD/425.cpp \
-  $$PWD/426.cpp \
-  $$PWD/427.cpp \
-  $$PWD/428.cpp \
   $$PWD/42.cpp \
   $$PWD/430.cpp \
   $$PWD/431.cpp \
@@ -790,13 +784,7 @@ HEADERS += \
   $$PWD/41.h \
   $$PWD/420.h \
   $$PWD/421.h \
-  $$PWD/422.h \
-  $$PWD/423.h \
-  $$PWD/424.h \
   $$PWD/425.h \
-  $$PWD/426.h \
-  $$PWD/427.h \
-  $$PWD/428.h \
   $$PWD/42.h \
   $$PWD/430.h \
   $$PWD/431.h \

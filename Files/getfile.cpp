@@ -354,13 +354,7 @@
 #include "41.h"
 #include "420.h"
 #include "421.h"
-#include "422.h"
-#include "423.h"
-#include "424.h"
 #include "425.h"
-#include "426.h"
-#include "427.h"
-#include "428.h"
 #include "42.h"
 #include "430.h"
 #include "431.h"
@@ -793,13 +787,7 @@ std::string GetFile(const std::string& s)
   if (s == "41") return Get41();
   if (s == "420") return Get420();
   if (s == "421") return Get421();
-  if (s == "422") return Get422();
-  if (s == "423") return Get423();
-  if (s == "424") return Get424();
   if (s == "425") return Get425();
-  if (s == "426") return Get426();
-  if (s == "427") return Get427();
-  if (s == "428") return Get428();
   if (s == "42") return Get42();
   if (s == "430") return Get430();
   if (s == "431") return Get431();

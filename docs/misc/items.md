@@ -22,14 +22,14 @@ All silver items can be stolen (343).
 ## Swords
 
 Only the best sword is used.
-Without a sword, for example when the pirate surprises you (152),
-you miss the skill it adds.
+When the pirate surprises you, you have no time to draw your sword.
+This costs 2 attack strength, whatever sword you have (152).
 
 <!-- markdownlint-disable MD013 --><!-- Tables cannot be split up over lines, hence will break 80 characters per line -->
 
 Name                      |Skill|Attack strength|Description
 --------------------------|-----|---------------|--------------------------------
-carralifs_sword           |+2   |               |:smile: The initial sword, a broadsword given by Owen Carralif. Can be lost at 126, 151 and 152. When lost in jail or on the pirate ship, you can get it back
+carralifs_sword           |+2   |               |:smile: The initial sword, a broadsword given by Owen Carralif. Can be lost at 126 and 151. When lost in jail, you can get it back
 ordinary_sword            |+1   |               |:angry: Given in exchange for the initial sword, after an old man has healed your arrow wounds (126)
 
 <!-- markdownlint-enable MD013 -->

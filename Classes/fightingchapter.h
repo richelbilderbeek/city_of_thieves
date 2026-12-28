@@ -33,6 +33,9 @@ struct FightingChapter
   ///To which chapter does the story continue when the player wins too late? -1 if there is no hurry
   int GetTooLateChapter() const noexcept { return m_too_late_chapter; }
 
+  ///Set what the story adds to the attack strength of the player in this fight
+  void SetAttackStrengthChange(const int change) { m_attack_strength_change = change; }
+
   void SetEscapeToChapter(const int escape_to_chapter);
 
   void SetFightSequentially(const bool fight_sequentially) { m_fight_sequentially = fight_sequentially; }
@@ -47,6 +50,9 @@ struct FightingChapter
   void SetRoundsToEscape(const int rounds_to_escape);
 
   private:
+
+  ///What the story adds to the attack strength of the player in this fight
+  int m_attack_strength_change;
 
   Chapter& m_chapter;
 

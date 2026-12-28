@@ -11,7 +11,8 @@
 #include "helper.h"
 
 FightingChapter::FightingChapter(Chapter& chapter)
-  : m_chapter{chapter},
+  : m_attack_strength_change{0},
+    m_chapter{chapter},
     m_escape_chapter{-1},
     m_first_monster_index{0},
     m_fight_sequentially{true},
@@ -109,7 +110,7 @@ void FightingChapter::DoFightTwoMonsters(std::vector<Monster> monsters,Character
     {
       const Question question{CreateQuestion(0, monsters[0], &monsters[1], round)};
       const int monster_attack{monsters[0].CalcAttackStrength()};
-      const int player_attack{character.CalcAttackStrength()};
+      const int player_attack{character.CalcAttackStrength() + m_attack_strength_change};
       if (player_attack > monster_attack)
       {
         m_chapter.ShowText("You hit the " + monster_name_0 + ".\n");
@@ -141,7 +142,7 @@ void FightingChapter::DoFightTwoMonsters(std::vector<Monster> monsters,Character
     {
       const Question question{CreateQuestion(1, monsters[1], &monsters[0], round)};
       const int monster_attack{monsters[1].CalcAttackStrength()};
-      const int player_attack{character.CalcAttackStrength()};
+      const int player_attack{character.CalcAttackStrength() + m_attack_strength_change};
       if (player_attack >= monster_attack)
       {
         m_chapter.ShowText("You resisted the " + monster_name_1 + ".\n");
@@ -209,7 +210,7 @@ void FightingChapter::DoFight(
     }
 
     const int monster_attack{monster.CalcAttackStrength()};
-    const int player_attack{character.CalcAttackStrength()};
+    const int player_attack{character.CalcAttackStrength() + m_attack_strength_change};
 
     if (m_chapter.ShowsText())
     {

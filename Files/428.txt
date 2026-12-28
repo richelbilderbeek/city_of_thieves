@@ -1,4 +1,0 @@
-After beating the pirate, you get hold of your ordinary sword again. @
-normal
-change add ordinary_sword
-goto 20

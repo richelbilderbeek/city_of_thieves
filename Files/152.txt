@@ -1,4 +1,5 @@
-The pirate draws his cutlass. As he approaches, his toothless grin unnerves you a little. @
-normal
-option You do not have time to draw your sword and must fight the pirate with a wooden stick @ if has carralifs_sword change remove carralifs_sword goto 422
-option You do not have Carralif's sword anymore @ if has_not carralifs_sword goto 426
+The pirate draws his cutlass. As he approaches, his toothless grin unnerves you a little. You do not have time to draw your sword and must fight the pirate with a wooden stick. During each Attack Round you must deduct 2 points from your Attack Strength. @
+fight
+monster pirate 7 5 2
+attack_strength -2
+goto 20
