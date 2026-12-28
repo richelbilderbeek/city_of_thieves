@@ -62,6 +62,7 @@ Where the game can be played.
 | R3.9 | The desktop version plays background music in a loop | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L364) |
 | R3.10 | The desktop version is closed by pressing Escape, except online | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L365) |
 | R3.11 | The website describes all items and all status effects. The swords and the armour have their own sections | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L292) |
+| R3.12 | The online console version can also be played at [itch.io](https://itch.io). A CI script uploads each new version to there | To do | [1](https://github.com/richelbilderbeek/city_of_thieves/issues/33) |
 
 ## 4. Main menu
 

@@ -475,7 +475,10 @@ BOOST_AUTO_TEST_CASE(ci_scripts_check_the_repository)
       "./scripts/build_web.sh", "./scripts/build_web_desktop.sh", "zensical build",
       "scripts/test_web_versions.py" }
     },
-    { "create_zensical_website", { "check_online_versions.yaml", "deploy-pages" } }
+    { "create_zensical_website", {
+      "check_online_versions.yaml", "deploy-pages",
+      "richelbilderbeek/city-of-thieves:html5" } // Helps to test R3.12
+    }
   };
   for (const auto& p: expected)
   {
