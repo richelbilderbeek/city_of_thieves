@@ -240,8 +240,8 @@ int Character::GetSkill() const noexcept
   else if (HasItem(*this, Item::shield)) { shield_value = 1; }
 
   int sword_value = 0;
-  if (HasItem(*this, Item::ordinary_sword)) { sword_value = 1; }
-  else if (HasItem(*this, Item::carralifs_sword)) { sword_value = 2; }
+  if (HasItem(*this, Item::carralifs_sword)) { sword_value = 2; }
+  else if (HasItem(*this, Item::ordinary_sword)) { sword_value = 1; }
 
   return
     GetSkillBase()

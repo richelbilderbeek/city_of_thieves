@@ -460,7 +460,7 @@ digraph CityOfThieves {
 151->29 [ label="Ignore the old man"];
 151->351 [ label="Give the old man 10 gold pieces"];
 152[label="152 Pirate fight" shape=ellipse color=black];
-152->424 [ label="You fight the pirate with your bare hands as you do not have Carralif's sword anymore"];
+152->426 [ label="You do not have Carralif's sword anymore"];
 152->422 [ label="You do not have time to draw your sword and must fight the pirate with a wooden stick"];
 153[label="153 The golden owls saves you" shape=ellipse color=black];
 153->65;
@@ -1208,6 +1208,13 @@ digraph CityOfThieves {
 424->20;
 425[label="425 mummy 7 12 2" shape=ellipse color=red];
 425->163;
+426[label="426 No time to draw another sword" shape=ellipse color=black];
+426->424 [ label="You fight the pirate with your bare hands"];
+426->427 [ label="You fight the pirate with a wooden stick, instead of your ordinary sword"];
+427[label="427 pirate 7 5 2" shape=ellipse color=red];
+427->428;
+428[label="428 Retrieved ordinary sword again" shape=ellipse color=black];
+428->20;
 430[label="430" shape=ellipse color=green];
 430->313 [ label="Skill"];
 430->81 [ label="No skill"];

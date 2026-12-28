@@ -23,6 +23,9 @@
 - Fix: the desktop version stops when pressing Escape,
   instead of running invisibly
 - Fix: the desktop version uses less processor time
+- Fix [#30](https://github.com/richelbilderbeek/city_of_thieves/issues/30):
+  when the pirate surprises a player with an ordinary sword,
+  that sword is not used in the fight
 - The inventory shows how many monsters are fought
 - Fix: monsters with the same name can be fought more than once
 - Fix: can always walk back to the stairs on the fourth floor of the tower

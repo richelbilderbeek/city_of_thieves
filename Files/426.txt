@@ -1,0 +1,4 @@
+You have no time to draw another sword either. @
+normal
+option You fight the pirate with a wooden stick, instead of your ordinary sword @ if has ordinary_sword change remove ordinary_sword goto 427
+option You fight the pirate with your bare hands @ if has_not ordinary_sword goto 424

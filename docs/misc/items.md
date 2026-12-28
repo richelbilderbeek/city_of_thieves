@@ -19,24 +19,58 @@ that want to have toys (113).
 A pawnbroker buys some items, only to pay for the tattoo (354).
 All silver items can be stolen (343).
 
+## Swords
+
+Only the best sword is used.
+Without a sword, for example when the pirate surprises you (152),
+you miss the skill it adds.
+
+<!-- markdownlint-disable MD013 --><!-- Tables cannot be split up over lines, hence will break 80 characters per line -->
+
+Name                      |Skill|Attack strength|Description
+--------------------------|-----|---------------|--------------------------------
+carralifs_sword           |+2   |               |:smile: The initial sword, a broadsword given by Owen Carralif. Can be lost at 126, 151 and 152. When lost in jail or on the pirate ship, you can get it back
+ordinary_sword            |+1   |               |:angry: Given in exchange for the initial sword, after an old man has healed your arrow wounds (126)
+
+<!-- markdownlint-enable MD013 -->
+
+## Armour
+
+All armour is used at the same time, except for the shields:
+only the best shield is used, unless you have a cursed shield.
+
+<!-- markdownlint-disable MD013 --><!-- Tables cannot be split up over lines, hence will break 80 characters per line -->
+
+Name                      |Skill|Attack strength|Description
+--------------------------|-----|---------------|--------------------------------
+chainmail_coat            |+2   |               |:smile: Bought from the blacksmith (46). Must be taken off to jump from the tree to the city wall (408). Can be traded with Mrs Pipe (293)
+cursed_white_silk_glove   |-2   |               |:angry: Cannot be taken off. Found in a box, together with two gems (89)
+magic_elven_boots         |+1   |               |:smile: Make you sure-footed (362). Can be used to pay the silversmith (248), Mrs Pipe (293) or the guards (187)
+magic_helmet              |     |+1             |:smile: Fits perfectly (376). Can be sold for 10 gold (354), or used to pay the silversmith (248), Mrs Pipe (293) or the guards (187)
+shield                    |+1   |               |:smile: The initial shield. Is lost when put in jail (151), after which you can get it back. Can be traded with Mrs Pipe (293)
+shield_with_tower_crest   |0    |               |:angry: A cursed shield: it is used even when you have a better one. Found in the tower of Zanbar Bone (125)
+magnificent_shield        |+2   |+1             |:smile: Found in a locked chest (340). Can be traded with Mrs Pipe (293)
+shield_with_unicorn_crest |+3   |+1             |:smile: Found in the tower of Zanbar Bone (374)
+
+<!-- markdownlint-enable MD013 -->
+
+## Other items
+
 <!-- markdownlint-disable MD013 --><!-- Tables cannot be split up over lines, hence will break 80 characters per line -->
 
 Name                          |Description
 ------------------------------|--------------------------------
 black_pearls                  |:exclamation: Six black pearls. One of the five items needed to slay Zanbar Bone. Found in the pouch of a sleeping pirate (7, 111)
-carralifs_sword               |:smile: The initial sword, a broadsword given by Owen Carralif: +2 skill. Can be lost at 126, 151 and 152. When lost in jail or on the pirate ship, you can get it back
-chainmail_coat                |:smile: +2 skill. Bought from the blacksmith (46). Must be taken off to jump from the tree to the city wall (408)
 climbing_rope                 |:no_mouth: Used to climb down the city wall (358). Costs 2 gold at the market (52)
 coloured_candle               |:neutral_face: Has no use. Costs 1 gold at the candlemaker (241)
 copper_scorpion_brooch        |:angry: -1 luck, which the game does not tell you. Found at 387. Can be used to pay the silversmith (248)
-cursed_white_silk_glove       |:angry: -2 skill and it cannot be taken off. Found in a box, together with two gems (89)
 dexterity_potion              |:smile: One of the three potions to choose from at the start. Drinking it restores the skill to its initial value. Can be used to bribe the guards (187)
 eye_patch                     |:neutral_face: Can only be sold, for 5 gold (354). Won in a ball game (359)
 garlic                        |:no_mouth: Scares away the vampire (292). Found on a goblin (208)
 glass_ball                    |:neutral_face: Has no use. The smoke in it disappears when you take it (194)
 golden_owl                    |:no_mouth: A talisman to see in the dark: shows the trap in the dark room of the tower (263). Found in the fist of the ape man (312)
 golden_scorpion_brooch        |:smile: +2 luck. Bought (8) or found (273). Can be sold for 10 gold (354) or used to pay the silversmith (248)
-gold_flower                   |:confused: Its ten petals change into 10 gold in the blood of a dog (184). Can also be given to the serpent queen, for 2 gold (61). Mrs Pipe trades it for a magic item, a piece of armor or two provisions (293)
+gold_flower                   |:confused: Its ten petals change into 10 gold in the blood of a dog (184). Can also be given to the serpent queen, for 2 gold (61). Mrs Pipe trades it for a magic item, a piece of armour or two provisions (293)
 hags_hair                     |:exclamation: One of the five items needed to slay Zanbar Bone. Cut from the hag in the sewers (82, 303)
 invisibility_ring             |:neutral_face: Never makes you invisible. Can be sold for 15 gold (354), or used to pay the silversmith (248), Mrs Pipe (293) or the guards (187). Costs 10 gold (36) or is found (114)
 iron_key                      |:confused: Opens the locked door of a rich house (353), in which one can find gold and the magnificent shield. Found in a dog kennel, where it also gives +1 luck (97)
@@ -46,22 +80,15 @@ knucklebones                  |:neutral_face: Can only be sold, for 1 gold (354)
 lantern                       |:smile: Kills the mummy without a fight, after which the lantern is broken (352). Costs 3 gold at the market (52)
 lotus_flower                  |:exclamation: One of the five items needed to slay Zanbar Bone. Picked in the garden with the leaf beasts (191, 237)
 luck_potion                   |:smile: One of the three potions to choose from at the start. Drinking it increases the initial luck by 1 and restores the luck to that value. Can be used to bribe the guards (187)
-magic_elven_boots             |:smile: +1 skill (362). Can be used to pay the silversmith (248), Mrs Pipe (293) or the guards (187)
-magic_helmet                  |:smile: +1 attack strength (376). Can be sold for 10 gold (354), or used to pay the silversmith (248), Mrs Pipe (293) or the guards (187)
-magnificent_shield            |:smile: +2 skill and +1 attack strength. Found in a locked chest (340)
 meat_hook                     |:neutral_face: Has no use. Costs 2 gold at the market (52)
 merchant_pass                 |:smile: Shows that you may be in Port Blacksand: the trolls (290) and guards (334) ask for it. Found in the guardhouse (54, 306)
 mirror                        |:neutral_face: Does not work against the spirit stalker (305). Can be sold for 1 gold (354). Found in the sewers (92)
-ordinary_sword                |:angry: +1 skill, where the initial sword gives +2. Given in exchange for the initial sword, after an old man has healed your arrow wounds (126)
 piece_of_chalk                |:neutral_face: Has no use. Won in a ball game (359)
 potion_of_mind_control        |:smile: Protects against the spell of the hag (265). Won in a ball game (359)
 ring_of_fire                  |:smile: Kills the mummy (193) and scares away the leaf beasts (14). Can be sold for 15 gold (354), or used to pay the silversmith (248), Mrs Pipe (293) or the guards (187). Costs 8 gold (36) or is found (114)
 ring_of_ice                   |:neutral_face: Does not work against the spirit stalker (382). Can be sold for 15 gold (354), or used to pay the silversmith (248), Mrs Pipe (293) or the guards (187). Costs 7 gold (36) or is found (114)
 ring_of_the_golden_eye        |:exclamation: Detects illusions. Without it, Zanbar Bone kills you (257). Found in the sarcophagus of the mummy, where it also gives +2 luck (163)
 set_of_keys                   |:neutral_face: Has no use. Taken from the guards (285)
-shield                        |:smile: The initial shield: +1 skill. Is lost when put in jail (151), after which you can get it back. Can be traded with Mrs Pipe (293)
-shield_with_tower_crest       |:angry: A cursed shield: adds no skill, where the initial shield adds 1. Found in the tower of Zanbar Bone (125)
-shield_with_unicorn_crest     |:smile: +3 skill and +1 attack strength. Found in the tower of Zanbar Bone (374)
 silver_arrow                  |:exclamation: One of the five items needed to slay Zanbar Bone. Also kills the spirit stalker (189). Made by the silversmith, for 10 gold, two magic items or all your provisions (42, 85)
 silver_chalice                |:neutral_face: Can only be given to the serpent queen (53). Found in a locked glass cupboard (220)
 silver_flute                  |:neutral_face: Can be sold for 5 gold (354) or given to the serpent queen (53). Won in a ball game (359)
@@ -91,7 +118,7 @@ Status effect                                 |Name in the code                |
 ----------------------------------------------|--------------------------------|--------------------------------
 Having followed the sewer to the north        |`followed_sewer_north`          |You cannot walk north in this sewer again (174). Starts when meeting the giant rats (356)
 Having followed the sewer to the south        |`followed_sewer_south`          |You cannot walk south in this sewer again (104). Starts when meeting the giant centipede (118)
-Having inspected the suit of armor            |`has_inspected_suit_of_armor`   |You cannot inspect the suit of armor again (197). Starts at 301
+Having inspected the suit of armour           |`has_inspected_suit_of_armor`   |You cannot inspect the suit of armour again (197). Starts at 301
 Having lifted goblet A                        |`lifted_goblet_a`               |You cannot lift goblet A, with the scorpion, again (43, 209). Starts at 204 or 373
 Having lifted goblet B                        |`lifted_goblet_b`               |You cannot lift goblet B, with the 12 gold, again (43, 204, 373). Starts at 209
 Having lifted goblet C                        |`lifted_goblet_c`               |You cannot lift goblet C, which burns your hand, again (204, 209, 373). Starts at 43

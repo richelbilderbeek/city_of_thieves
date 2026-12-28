@@ -197,3 +197,4 @@ Salamonis
 Salamons
 candlemaker
 jeweller
+armour

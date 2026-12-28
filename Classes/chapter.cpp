@@ -846,6 +846,9 @@ std::string SummarizeChapter(const int chapter_number)
     case 417: return "May buy tattoo";
     case 423: return "Retrieved sword again";
     case 425: return "No ring of fire";
+    case 426: return "No time to draw another sword";
+    case 427: return "Fight pirate without ordinary sword";
+    case 428: return "Retrieved ordinary sword again";
     case 432: return "May see magic candle";
     case 433: return "Give second item to silversmith";
     case 434: return "Unconscious";
