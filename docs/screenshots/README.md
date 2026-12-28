@@ -3,6 +3,7 @@
 ## Version 1.11
 
 ![Desktop version 1.11](city_of_thieves_desktop_1_11.png)
+![Online desktop version 1.11](city_of_thieves_online_desktop_1_11.png)
 
 ## Version 1.0
 
