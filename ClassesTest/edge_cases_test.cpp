@@ -431,4 +431,29 @@ BOOST_AUTO_TEST_CASE(dice_game_uses_two_dice_each)
   }
 }
 
+/// R11.4: Ball game: the player and the man take turns in rolling a die.
+/// Whoever first rolls a one, pays the other 5 gold pieces
+BOOST_AUTO_TEST_CASE(ball_game_changes_gold_by_five)
+{
+  const Chapter chapter(378);
+  bool has_won{false};
+  bool has_lost{false};
+  for (int seed = 0; seed != 20; ++seed)
+  {
+    Dice::Get()->SetSeed(seed);
+    ScriptedObserver observer({}, seed);
+    chapter.SetObserver(&observer);
+    Character c{CreateRichCharacter()};
+    c.SetObserver(&observer);
+    const int gold_before{c.GetGold()};
+    chapter.Do(c);
+    const int gold_change{c.GetGold() - gold_before};
+    BOOST_CHECK(gold_change == 5 || gold_change == -5);
+    if (gold_change == 5) has_won = true;
+    if (gold_change == -5) has_lost = true;
+  }
+  BOOST_CHECK(has_won);
+  BOOST_CHECK(has_lost);
+}
+
 #pragma GCC diagnostic pop

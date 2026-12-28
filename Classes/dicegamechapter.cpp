@@ -31,11 +31,11 @@ void DiceGameChapter::Do(Character& character) const
   for (int round = 0; round != 4; ++round)
   {
     m_chapter.ShowText("Round #" + h.ToStr(round + 1) + "/" + h.ToStr(n_rounds) + "\n");
-    //You
-    const int dice_you{Dice::Get()->Throw()};
-    const int dice_1{Dice::Get()->Throw()};
-    const int dice_2{Dice::Get()->Throw()};
-    const int dice_3{Dice::Get()->Throw()};
+    //Everyone rolls two dice
+    const int dice_you{Dice::Get()->Throw() + Dice::Get()->Throw()};
+    const int dice_1{Dice::Get()->Throw() + Dice::Get()->Throw()};
+    const int dice_2{Dice::Get()->Throw() + Dice::Get()->Throw()};
+    const int dice_3{Dice::Get()->Throw() + Dice::Get()->Throw()};
     m_chapter.ShowText("You throw: " + h.ToStr(dice_you) + "\n");
     m_chapter.Wait();
     m_chapter.ShowText("Dwarf 1 throws: " + h.ToStr(dice_1) + "\n");
