@@ -24,10 +24,14 @@ jobs:
       - name: Run CityOfThievesConsoleTest
         run: ./Console/CityOfThievesConsoleTest
 
-      - name: Measure code coverage, fail if below 100%
+      - name: Measure code coverage, fail if below 100% (requirement R13.2)
         run: |
           pip install gcovr
-          gcovr --root . --filter 'Classes/' --exclude-noncode-lines --print-summary --xml coverage.xml --fail-under-line 100
+          # Measure line coverage of the game's code and story.
+          # Branches are ignored, as Codecov counts a line with an untaken
+          # branch as not covered. In C++, most lines have such branches,
+          # e.g. for exceptions that are never thrown
+          gcovr --root . --filter 'Classes/' --filter 'Files/' --exclude-noncode-lines --exclude-branches-by-pattern '.*' --print-summary --xml coverage.xml --fail-under-line 100
 
       - name: Upload code coverage to Codecov
         if: always()

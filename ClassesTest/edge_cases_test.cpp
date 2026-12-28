@@ -8,6 +8,7 @@
 #include "chapter.h"
 #include "character.h"
 #include "dice.h"
+#include "getfile.h"
 #include "helper.h"
 #include "monster.h"
 #include "observer.h"
@@ -454,6 +455,16 @@ BOOST_AUTO_TEST_CASE(ball_game_changes_gold_by_five)
   }
   BOOST_CHECK(has_won);
   BOOST_CHECK(has_lost);
+}
+
+/// R13.2: All code of the game is covered by tests, i.e. code coverage is 100%.
+/// The pictures of Zanbar Bone are not used by the console version
+BOOST_AUTO_TEST_CASE(pictures_of_zanbar_bone_are_present)
+{
+  for (const std::string name: { "ZanbarBone58", "ZanbarBone59", "ZanbarBone80" })
+  {
+    BOOST_CHECK(!GetFile(name).empty());
+  }
 }
 
 #pragma GCC diagnostic pop
