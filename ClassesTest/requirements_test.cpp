@@ -668,6 +668,14 @@ BOOST_AUTO_TEST_CASE(game_has_a_doi)
   BOOST_CHECK(Contains(Read("docs/README.md"), link));
 }
 
+/// Tests R13.10: The game needs a DOI, because it is used in a scientific paper
+BOOST_AUTO_TEST_CASE(website_links_to_the_paper_that_uses_the_game)
+{
+  BOOST_CHECK(Contains(
+    Read("docs/README.md"), "https://richelbilderbeek.github.io/article_city_of_thieves"
+  ));
+}
+
 /// Tests R15.1: The console version can play by itself, using choices from a file
 /// Tests R15.5: The simulation uses the same code for the rules as the normal game
 BOOST_AUTO_TEST_CASE(simulation_uses_the_game)
