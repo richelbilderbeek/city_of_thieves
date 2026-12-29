@@ -18,5 +18,8 @@ Its texts are at
 - [Screenshots](screenshots/README.md)
 - [Wikipedia](https://en.wikipedia.org/wiki/City_of_Thieves_%28gamebook%29)
 
+This game is used in
+[a scientific paper](https://richelbilderbeek.github.io/article_city_of_thieves),
+which is still being written.
 To cite this game, please use its DOI,
 [10.5281/zenodo.25760370](https://doi.org/10.5281/zenodo.25760370).
