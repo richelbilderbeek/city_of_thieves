@@ -660,7 +660,7 @@ BOOST_AUTO_TEST_CASE(pill_game_kills_one_in_six)
 /// Tests R12.2: A chapter can be visited only once, except for a few that are allowed to be revisited
 BOOST_AUTO_TEST_CASE(chapters_are_visited_once)
 {
-  const std::set<int> revisitable{ 65, 96, 122, 197, 231, 232, 234, 284, 314, 319, 383 };
+  const std::set<int> revisitable{ 65, 96, 122, 197, 231, 232, 234, 277, 284, 314, 319, 383 };
   const bool silent{true};
   Walkthrough w(0, GetBestCharacter(), silent, GetWinningRoute());
   const Character final_character{w.Run()};
@@ -669,6 +669,22 @@ BOOST_AUTO_TEST_CASE(chapters_are_visited_once)
   {
     BOOST_CHECK(visited.insert(chapter).second || revisitable.count(chapter) == 1);
   }
+}
+
+/// Helps to test R12.2: the player can back out of the room of the zombies, both before and after
+/// having been at the roof
+BOOST_AUTO_TEST_CASE(can_back_out_of_the_room_of_the_zombies_twice)
+{
+  Character c(7, 20, 12, Item::luck_potion);
+  const std::string choice{"Back out of the room and shut them in"};
+  RecordingObserver observer( { choice, choice } );
+  Do(Chapter(122), c, observer);
+  BOOST_CHECK_EQUAL(GetCurrentChapter(c), 277);
+  c.AddHasFought("first_death_hawk");
+  Do(Chapter(122), c, observer);
+  BOOST_CHECK_EQUAL(GetCurrentChapter(c), 277);
+  Do(Chapter(277), c, observer);
+  BOOST_CHECK_EQUAL(GetCurrentChapter(c), 65);
 }
 
 /// Helps to test R12.2: the mirror and the ring of ice can each be used once against the spirit
