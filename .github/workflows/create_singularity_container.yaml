@@ -1,0 +1,43 @@
+# Build the Singularity container of the console version, play the game in it
+# and upload it to the GitHub Container Registry (requirement R3.16).
+#
+# The container is at
+# https://github.com/richelbilderbeek/city_of_thieves/pkgs/container/city_of_thieves
+name: create_singularity_container
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  create_singularity_container:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: eWaterCycle/setup-apptainer@v2
+
+      - name: Build the container
+        run: sudo singularity build city_of_thieves.sif Singularity
+
+      - name: Play the game in the container
+        run: ./scripts/test_singularity_container.sh city_of_thieves.sif
+
+      - name: Upload the container
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | singularity registry login --username "${{ github.actor }}" --password-stdin oras://ghcr.io
+          singularity push city_of_thieves.sif oras://ghcr.io/richelbilderbeek/city_of_thieves:latest
+          singularity registry logout oras://ghcr.io
+
+      # This fails if the container is not public
+      - name: Download the container, as a player does, and play the game in it
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          singularity pull downloaded.sif oras://ghcr.io/richelbilderbeek/city_of_thieves:latest
+          ./scripts/test_singularity_container.sh downloaded.sif

@@ -66,3 +66,6 @@ docs/play/
 build_web_desktop/
 web_desktop_*.png
 web_console_*.png
+
+# Singularity containers
+*.sif
