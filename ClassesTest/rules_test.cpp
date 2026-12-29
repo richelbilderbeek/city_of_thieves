@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <cmath>
+#include <filesystem>
 #include <iostream>
 #include <map>
 #include <set>
@@ -13,6 +14,7 @@
 #include "consequence.h"
 #include "dice.h"
 #include "game.h"
+#include "getfile.h"
 #include "helper.h"
 #include "menudialog.h"
 #include "monster.h"
@@ -174,6 +176,38 @@ BOOST_AUTO_TEST_CASE(can_walk_back_to_the_stairs_on_the_fourth_floor)
       [](const Option& option) { return option.GetNextChapter() == 197; }
     ));
   }
+}
+
+/// Helps to test R5.4: against the spirit stalker, firing the silver arrow is always possible,
+/// as the forest that leads there can only be entered with all items needed to slay Zanbar Bone
+BOOST_AUTO_TEST_CASE(forest_can_only_be_entered_with_the_silver_arrow)
+{
+  Character c(7, 20, 12, Item::luck_potion);
+  for (const Item item: { Item::tattoo, Item::lotus_flower, Item::black_pearls, Item::hags_hair })
+  {
+    c.AddItem(item);
+  }
+  Character with_arrow(c);
+  with_arrow.AddItem(Item::silver_arrow);
+  int n_entrances{0};
+  for (int i = 1; i != 450; ++i)
+  {
+    const std::string filename{"Files/" + std::to_string(i) + ".txt"};
+    if (!std::filesystem::exists(filename)) { continue; }
+    if (!Contains(GetFile(std::to_string(i)), "goto 201")) { continue; }
+    ++n_entrances;
+    const Chapter chapter(i);
+    const auto can_enter = [&chapter](const Character& character)
+    {
+      const auto options = chapter.GetOptions().GetValidOptions(character);
+      return std::any_of(options.begin(), options.end(),
+        [](const Option& option) { return option.GetNextChapter() == 201; }
+      );
+    };
+    BOOST_CHECK_MESSAGE(!can_enter(c), filename);
+    BOOST_CHECK_MESSAGE(can_enter(with_arrow), filename);
+  }
+  BOOST_CHECK_EQUAL(n_entrances, 4);
 }
 
 /// Tests R6.1: The initial skill is 3 plus one dice roll
