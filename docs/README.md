@@ -3,6 +3,10 @@
 City Of Thieves is a text adventure game after the English gamebook
 with the same name by Ian Livingstone.
 
+The game originated with a Dutch version, 'Het Roversnest'.
+Its texts are at
+[the GitHub repository of 'Het Roversnest'](https://github.com/richelbilderbeek/HetRoversnest).
+
 ![Screenshot](screenshots/city_of_thieves_desktop_1_11.png)
 
 [Play online](play.md), also at [itch.io](https://richelbilderbeek.itch.io/city-of-thieves).

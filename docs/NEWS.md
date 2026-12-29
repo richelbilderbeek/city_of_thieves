@@ -4,6 +4,8 @@
 
 - Add [#37](https://github.com/richelbilderbeek/city_of_thieves/issues/37):
   the game has a [DOI](https://doi.org/10.5281/zenodo.25760370)
+- Fix [#38](https://github.com/richelbilderbeek/city_of_thieves/issues/38):
+  the website mentions that the game originated with a Dutch version
 
 ## 2026-12-29: Version 1.11
 
