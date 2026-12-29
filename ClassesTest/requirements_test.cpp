@@ -657,6 +657,17 @@ BOOST_AUTO_TEST_CASE(salamonis_is_spelled_correctly)
   }
 }
 
+/// Tests R13.9: The game has a DOI
+BOOST_AUTO_TEST_CASE(game_has_a_doi)
+{
+  const std::string citation{Read("CITATION.cff")};
+  const auto dois = FindAll(citation, "\ndoi: (10\\.5281/zenodo\\.[0-9]+)\n");
+  BOOST_REQUIRE_EQUAL(dois.size(), 1);
+  const std::string link{"https://doi.org/" + dois[0]};
+  BOOST_CHECK(Contains(Read("README.md"), link));
+  BOOST_CHECK(Contains(Read("docs/README.md"), link));
+}
+
 /// Tests R15.1: The console version can play by itself, using choices from a file
 /// Tests R15.5: The simulation uses the same code for the rules as the normal game
 BOOST_AUTO_TEST_CASE(simulation_uses_the_game)
