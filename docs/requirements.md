@@ -217,6 +217,7 @@ Requirements about the code.
 | R13.6 | A CI script deploys the website, including the online versions of the game | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L613) |
 | R13.7 | The game is developed using Test-Driven Development: write a minimal test first, commit, confirm that the code is broken, fix the code, confirm that the code works again, then commit and push | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L638) |
 | R13.8 | All requirements that can be tested by code, are tested by code | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L220) |
+| R13.9 | The game has a DOI | To do | [1](https://github.com/richelbilderbeek/city_of_thieves/issues/37) |
 
 ## 14. Errors in the book
 

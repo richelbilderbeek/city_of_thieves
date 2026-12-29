@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this game, please cite it as below."
+type: software
+title: "City of Thieves"
+abstract: "A free text adventure game, after the 5th Fighting Fantasy gamebook 'City of Thieves' by Ian Livingstone. The original text is by Ian Livingstone and is used with permission."
+authors:
+  - family-names: Bilderbeek
+    given-names: "Richèl J.C."
+    orcid: "https://orcid.org/0000-0003-1107-7049"
+keywords:
+  - City of Thieves
+  - Fighting Fantasy
+  - game
+  - gamebook
+  - text adventure
+version: "1.11"
+date-released: 2026-12-29
+license: GPL-3.0
+repository-code: "https://github.com/richelbilderbeek/city_of_thieves"
+url: "https://richelbilderbeek.github.io/city_of_thieves/"

@@ -1,6 +1,6 @@
 # NEWS
 
-## Unreleased: Version 1.11
+## 2026-12-29: Version 1.11
 
 - Fix: when fighting two monsters at once, being lucky does more damage
   to the first monster, instead of less
@@ -64,6 +64,8 @@
 - Website: remove the download for Windows, as it did not exist anymore
 - Add a Singularity container with the latest console version,
   hosted on the GitHub Container Registry
+- Add [CITATION.cff](https://github.com/richelbilderbeek/city_of_thieves/blob/main/CITATION.cff),
+  which describes how to cite the game
 
 ## 2026-10-31: Version 1.10
 
