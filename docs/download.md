@@ -4,7 +4,7 @@ The latest version can be [played online](play.md),
 also at [itch.io](https://richelbilderbeek.itch.io/city-of-thieves),
 without downloading anything.
 
-The downloads are older versions.
+Most downloads are older versions.
 [NEWS](NEWS.md) shows what has changed since then.
 
 | System | Version | Download |
@@ -12,14 +12,22 @@ The downloads are older versions.
 | Arch Linux, console version only | 1.8 | [AUR package](https://aur.archlinux.org/packages/cityofthieves-cli/) |
 | Linux, console and desktop version | 1.8 | [Zip file](https://github.com/richelbilderbeek/city_of_thieves/releases/download/v1.8/CityOfThieves.zip) |
 | Nintendo DS | 1.8 | [Same zip file](https://github.com/richelbilderbeek/city_of_thieves/releases/download/v1.8/CityOfThieves.zip) |
-| Singularity | Unknown | See below |
+| Singularity, console version only | Latest | See below |
 
 There is no download for Windows: there, please [play online](play.md).
 
 The versions in the zip file from GitHub call themselves version 1.7 by mistake.
 
-To download the Singularity image:
+## Singularity container
+
+To download the [Singularity container](https://github.com/richelbilderbeek/city_of_thieves/pkgs/container/city_of_thieves):
 
 ```bash
-singularity pull library://richelbilderbeek/default/city_of_thieves 
+singularity pull oras://ghcr.io/richelbilderbeek/city_of_thieves:latest
+```
+
+To play the game in it:
+
+```bash
+./city_of_thieves_latest.sif
 ```

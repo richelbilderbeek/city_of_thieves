@@ -484,6 +484,18 @@ BOOST_AUTO_TEST_CASE(website_and_online_console_version_have_the_same_theme)
   }
 }
 
+/// Tests R3.15: The downloads are the latest version, or the website shows which version these are
+BOOST_AUTO_TEST_CASE(website_shows_the_versions_of_the_downloads)
+{
+  const std::string page{Read("docs/download.md")};
+  BOOST_REQUIRE(Contains(page, "| System | Version | Download |\n| --- | --- | --- |\n"));
+  const auto rows = FindAll(page, "\n(\\|[^\n]*\\|)(?=\n)");
+  const auto versions = FindAll(page, "\n\\| [^|\n]+ \\| (Latest|1\\.[0-9]+) \\| [^|\n]+ \\|(?=\n)");
+  // All rows have a version, except for the two rows of the header
+  BOOST_CHECK(versions.size() >= 4);
+  BOOST_CHECK_EQUAL(versions.size() + 2, rows.size());
+}
+
 /// Tests R3.16: The game provides a Singularity container hosted on the GitHub Container Registry that
 /// contains the console version of the game
 BOOST_AUTO_TEST_CASE(singularity_container_is_at_the_github_container_registry)
@@ -500,6 +512,11 @@ BOOST_AUTO_TEST_CASE(singularity_container_is_at_the_github_container_registry)
   BOOST_REQUIRE(upload != std::string::npos);
   BOOST_CHECK(build < play);
   BOOST_CHECK(play < upload);
+
+  // The website shows how to download it
+  BOOST_CHECK(Contains(Read("docs/download.md"),
+    "singularity pull oras://ghcr.io/richelbilderbeek/city_of_thieves:latest"
+  ));
 }
 
 /// Tests R4.5: Each new game has different dice rolls, except in debug versions
