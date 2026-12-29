@@ -13,7 +13,8 @@ The downloads are older versions.
 | Linux, console and desktop version | 1.8 | [Zip file](https://github.com/richelbilderbeek/city_of_thieves/releases/download/v1.8/CityOfThieves.zip) |
 | Nintendo DS | 1.8 | [Same zip file](https://github.com/richelbilderbeek/city_of_thieves/releases/download/v1.8/CityOfThieves.zip) |
 | Singularity | Unknown | See below |
-| Windows | Unknown | [Zip file](http://richelbilderbeek.nl/CityOfThievesExe.zip) |
+
+There is no download for Windows: there, please [play online](play.md).
 
 The versions in the zip file from GitHub call themselves version 1.7 by mistake.
 

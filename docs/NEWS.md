@@ -61,6 +61,7 @@
 - Fix [#35](https://github.com/richelbilderbeek/city_of_thieves/issues/35):
   backing out of the room of the zombies leads to chapter 277, as in the book
 - Website: show the versions of the downloads
+- Website: remove the download for Windows, as it did not exist anymore
 
 ## 2026-10-31: Version 1.10
 
