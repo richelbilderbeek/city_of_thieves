@@ -13,3 +13,6 @@ with the same name by Ian Livingstone.
 - [Misc](misc/README.md)
 - [Screenshots](screenshots/README.md)
 - [Wikipedia](https://en.wikipedia.org/wiki/City_of_Thieves_%28gamebook%29)
+
+To cite this game, please use its DOI,
+[10.5281/zenodo.25760370](https://doi.org/10.5281/zenodo.25760370).

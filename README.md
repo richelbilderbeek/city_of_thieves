@@ -8,6 +8,7 @@
 [![Check spelling](https://github.com/richelbilderbeek/city_of_thieves/actions/workflows/check_spelling.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/city_of_thieves/actions/workflows/check_spelling.yaml)
 [![codecov](https://codecov.io/gh/richelbilderbeek/city_of_thieves/branch/main/graph/badge.svg)](https://codecov.io/gh/richelbilderbeek/city_of_thieves)
 [![Create the Zensical website](https://github.com/richelbilderbeek/city_of_thieves/actions/workflows/create_zensical_website.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/city_of_thieves/actions/workflows/create_zensical_website.yaml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25760370.svg)](https://doi.org/10.5281/zenodo.25760370)
 
 <!-- markdownlint-enable MD013 -->
 

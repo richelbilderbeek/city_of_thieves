@@ -1,5 +1,10 @@
 # NEWS
 
+## Unreleased
+
+- Add [#37](https://github.com/richelbilderbeek/city_of_thieves/issues/37):
+  the game has a [DOI](https://doi.org/10.5281/zenodo.25760370)
+
 ## 2026-12-29: Version 1.11
 
 - Fix: when fighting two monsters at once, being lucky does more damage

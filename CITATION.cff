@@ -15,6 +15,7 @@ keywords:
   - text adventure
 version: "1.11"
 date-released: 2026-12-29
+doi: 10.5281/zenodo.25760370
 license: GPL-3.0
 repository-code: "https://github.com/richelbilderbeek/city_of_thieves"
 url: "https://richelbilderbeek.github.io/city_of_thieves/"
