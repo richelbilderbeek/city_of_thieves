@@ -484,6 +484,24 @@ BOOST_AUTO_TEST_CASE(website_and_online_console_version_have_the_same_theme)
   }
 }
 
+/// Tests R3.16: The game provides a Singularity container hosted on the GitHub Container Registry that
+/// contains the console version of the game
+BOOST_AUTO_TEST_CASE(singularity_container_is_at_the_github_container_registry)
+{
+  const std::string recipe{Read("Singularity")};
+  BOOST_CHECK(Contains(recipe, "make console"));
+  BOOST_CHECK(Contains(recipe, "exec /usr/local/bin/CityOfThievesConsole"));
+
+  // The CI script builds the container, plays the game in it and uploads it
+  const std::string script{Read(".github/workflows/create_singularity_container.yaml")};
+  const auto build = script.find("singularity build city_of_thieves.sif Singularity");
+  const auto play = script.find("./scripts/test_singularity_container.sh city_of_thieves.sif");
+  const auto upload = script.find("singularity push city_of_thieves.sif oras://ghcr.io/");
+  BOOST_REQUIRE(upload != std::string::npos);
+  BOOST_CHECK(build < play);
+  BOOST_CHECK(play < upload);
+}
+
 /// Tests R4.5: Each new game has different dice rolls, except in debug versions
 BOOST_AUTO_TEST_CASE(each_new_game_has_different_dice_rolls)
 {
