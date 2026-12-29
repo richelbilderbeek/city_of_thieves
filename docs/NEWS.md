@@ -58,6 +58,8 @@
   against the spirit stalker, instead of again and again
 - Manual: use the same names for the potions as the game
 - Remove chapter 402, as it could not be reached
+- Fix [#35](https://github.com/richelbilderbeek/city_of_thieves/issues/35):
+  backing out of the room of the zombies leads to chapter 277, as in the book
 
 ## 2026-10-31: Version 1.10
 

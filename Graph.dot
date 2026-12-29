@@ -381,7 +381,7 @@ digraph CityOfThieves {
 121->282 [ label="Obey the ungrateful ogre, and leave the house heading north"];
 122[label="122 Two men with sticks" shape=ellipse color=black];
 122->361 [ label="Attack them"];
-122->197 [ label="Back out of the room and shut them in"];
+122->277 [ label="Back out of the room and shut them in"];
 123[label="123 Get skeleton key" shape=ellipse color=black];
 123->300;
 124[label="124 In front of alleyway" shape=ellipse color=black];

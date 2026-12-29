@@ -340,7 +340,7 @@ void Character::RemoveItem(Item item)
 {
   //These chapters can be legally visited more often
   const std::vector<int> revisitable_chapters{
-    65, 96, 122, 197, 231, 232, 234, 284, 314, 319, 383
+    65, 96, 122, 197, 231, 232, 234, 277, 284, 314, 319, 383
   };
   return std::find(std::begin(visited_chapters), std::end(visited_chapters), chapter) == std::end(visited_chapters)
     || std::find(std::begin(revisitable_chapters), std::end(revisitable_chapters), chapter) != std::end(revisitable_chapters)
