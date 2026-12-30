@@ -16,7 +16,8 @@ Click on it to see it at full size, then zoom in:
 - Green: a test of skill
 - A double circle: something needed to defeat Zanbar Bone
 
-The graph is created by the game itself, by 'Create graph' in the main menu of the debug version.
+The graph is created by the game itself,
+by 'Create graph' in the main menu of the debug version.
 It is also available as [a DOT file](graph.dot),
 which can be viewed with [Graphviz](https://graphviz.org).
 
