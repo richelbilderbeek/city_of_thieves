@@ -32,13 +32,13 @@ Terminal::Terminal()
     m_silent{false},
 #if defined(__EMSCRIPTEN__)
     // On the web, text is shown at once: per-character timers are too slow
-    m_wait_character_msec{0.0},
+    m_wait_character_secs{0.0},
     m_wait_suspense{0.5}
 #elif !defined(NDEBUG)
-    m_wait_character_msec{0.0},
+    m_wait_character_secs{0.0},
     m_wait_suspense{0.0}
 #else
-    m_wait_character_msec{0.05},
+    m_wait_character_secs{0.05},
     m_wait_suspense{0.5}
 #endif
 {
@@ -144,7 +144,7 @@ void Terminal::ShowText(const std::string& text)
   for (const char c: lines)
   {
     Helper().Cout(c); // Flushes on NDS
-    Helper().Wait(m_wait_character_msec);
+    Helper().Wait(m_wait_character_secs);
   }
 }
 
