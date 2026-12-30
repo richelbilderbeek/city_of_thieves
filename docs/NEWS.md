@@ -17,6 +17,7 @@
   the website shows [a solution](misc/solution.md)
   and [a graph of all chapters](misc/graph.md)
 - Each chapter that the website mentions links to the text file of that chapter
+- Remove files that were not used
 - Add [#42](https://github.com/richelbilderbeek/city_of_thieves/issues/42):
   the console version can be quit by pressing Ctrl+D
 - Do [#43](https://github.com/richelbilderbeek/city_of_thieves/issues/43):

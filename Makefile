@@ -16,7 +16,7 @@ Desktop/CityOfThievesDesktop: Desktop/CityOfThievesDesktop.pro
 	cd Desktop && qmake CityOfThievesDesktop.pro && $(MAKE) release
 
 Files/ZanbarBone80.cpp:
-	cd Files && $(MAKE)
+	cd Files && ./FilesToFunctions.sh
 
 zip:
 	zip CityOfThieves.zip \
@@ -25,7 +25,7 @@ zip:
 	  Desktop/CityOfThievesDesktop
 
 clean:
-	cd Files && $(MAKE) clean
+	cd Files && rm -f *.cpp *.h && git checkout getfile.cpp getfile.h
 	cd Console && $(MAKE) clean
 	cd Desktop && $(MAKE) clean
 

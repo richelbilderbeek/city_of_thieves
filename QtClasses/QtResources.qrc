@@ -1,7 +1,6 @@
 <RCC>
     <qresource prefix="/images">
         <file>ZanbarBone.jpg</file>
-        <file>ZanbarBoneGrey.png</file>
     </qresource>
     <qresource prefix="/songs">
         <file>intro_theme.m4a</file>
