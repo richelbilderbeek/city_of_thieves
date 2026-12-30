@@ -5,6 +5,8 @@
 #   ./scripts/build_docker_image.sh
 # Run:
 #   docker run --rm --interactive --tty city_of_thieves
+# Run the uploaded image:
+#   docker run --rm --interactive --tty richelbilderbeek314/city_of_thieves
 
 FROM ubuntu:24.04 AS build
 

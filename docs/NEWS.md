@@ -18,7 +18,7 @@
   and [a graph of all chapters](misc/graph.md)
 - Each chapter that the website mentions links to the text file of that chapter
 - Remove files that were not used
-- Add a Docker image with the latest console version
+- Add [a Docker image](download.md#docker-image) with the latest console version
 - OCLint checks the code: the build fails if it finds a problem
 - Add [#42](https://github.com/richelbilderbeek/city_of_thieves/issues/42):
   the console version can be quit by pressing Ctrl+D
