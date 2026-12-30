@@ -1,7 +1,8 @@
 #!/bin/bash
 #
 # Play the console version in the Docker image:
-# view the 'About' screen, then quit
+# view the 'About' screen, then quit.
+# After that, check that Ctrl+C quits the game
 #
 # Usage:
 #
@@ -29,5 +30,16 @@ do
     exit 1
   fi
 done
+
+# Ctrl+C sends the signal SIGINT
+container=$(docker run --detach --rm --interactive --tty "$1")
+sleep 3
+docker kill --signal SIGINT "$container" > /dev/null
+sleep 3
+if [ -n "$(docker ps --quiet --no-trunc --filter "id=$container")" ]; then
+  echo "ERROR: Ctrl+C does not quit the game"
+  docker kill "$container" > /dev/null
+  exit 1
+fi
 
 echo "OK: the game can be played in the Docker image"

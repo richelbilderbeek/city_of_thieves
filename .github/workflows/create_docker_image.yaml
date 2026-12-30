@@ -1,9 +1,11 @@
 # Build the Docker image of the console version, play the game in it
 # and upload it to Docker Hub.
+# The page at Docker Hub shows .github/docker_hub_overview.md
 #
 # The upload needs these secrets of the repository:
 # - DOCKERHUB_USERNAME: the Docker Hub username
-# - DOCKERHUB_TOKEN: a Docker Hub access token with read and write access
+# - DOCKERHUB_TOKEN: a Docker Hub access token with read, write
+#   and delete access, as Docker Hub needs that to change the page
 name: create_docker_image
 
 on:
@@ -49,3 +51,4 @@ jobs:
           docker tag city_of_thieves "${DOCKERHUB_USERNAME}/city_of_thieves:latest"
           docker push "${DOCKERHUB_USERNAME}/city_of_thieves:latest"
           docker logout
+          python3 scripts/update_docker_hub_page.py || echo "::warning::Cannot update the page at Docker Hub, see the log"

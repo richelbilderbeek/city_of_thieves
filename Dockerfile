@@ -25,9 +25,10 @@ LABEL org.opencontainers.image.title="City of Thieves" \
   org.opencontainers.image.url="https://richelbilderbeek.github.io/city_of_thieves"
 
 RUN apt-get update \
-  && apt-get install --yes --no-install-recommends libstdc++6 \
+  && apt-get install --yes --no-install-recommends libstdc++6 tini \
   && rm -rf /var/lib/apt/lists/*
 COPY --from=build /city_of_thieves/Console/CityOfThievesConsole /usr/local/bin/CityOfThievesConsole
 USER ubuntu
 WORKDIR /home/ubuntu
-ENTRYPOINT ["/usr/local/bin/CityOfThievesConsole"]
+# Without tini, one cannot quit the game with Ctrl+C
+ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/CityOfThievesConsole"]
