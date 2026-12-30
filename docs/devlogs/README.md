@@ -8,6 +8,7 @@ All changes are listed at [NEWS](../NEWS.md).
 
 | Date | Devlog | Version |
 | --- | --- | --- |
+| 2026-12-30 | [Stuck in Port Blacksand? There is a solution now](solution.md) | `18a8e42` |
 | 2026-12-30 | [Cleaner code behind the story](cleaner_code.md) | `8cd2585` |
 | 2026-12-29 | [Run away from the zombies, as in the book](zombies.md) | `f145fd8` |
 | 2026-12-29 | [The spirit stalker no longer keeps you busy](spirit_stalker.md) | `390f6cf` |
