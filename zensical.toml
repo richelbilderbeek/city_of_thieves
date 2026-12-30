@@ -28,6 +28,7 @@ nav = [
     "CODE_OF_CONDUCT.md",
     { "Devlogs" = [
       "devlogs/README.md",
+      "devlogs/cleaner_code.md",
       "devlogs/first_version.md",
       "devlogs/green_theme.md",
       "devlogs/phone.md",
