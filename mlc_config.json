@@ -10,6 +10,9 @@
   ],
   "ignorePatterns": [
     {
+      "pattern": "^https://github.com/richelbilderbeek/city_of_thieves/blob/main/Files/"
+    },
+    {
       "pattern": "^https://rackham-gui.uppmax.uu.se"
     },
     {

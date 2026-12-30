@@ -412,15 +412,16 @@ BOOST_AUTO_TEST_CASE(website_links_to_each_chapter_it_mentions)
     "[Cc]hapters?\\s+[0-9]|\\.txt\\)(,|,? and|,? or)\\s+[0-9]|\n\\| [0-9]+ \\|"
   );
   // A link to a chapter: the text must be the number of the file
-  const std::regex link(R"(\[([^\]]*)\]\([^)]*/Files/([0-9]+)\.txt\))");
+  const std::regex link(R"(\[([^\]]{0,99})\]\([^)]{0,99}/Files/([0-9]+)\.txt\))");
   int n_links{0};
   for (const auto& entry: std::filesystem::recursive_directory_iterator("docs"))
   {
     if (entry.path().extension() != ".md") { continue; }
     const std::string page{Read(entry.path().string())};
     std::smatch match;
-    BOOST_CHECK_MESSAGE(!std::regex_search(page, match, no_link),
-      entry.path().string() + " has no link at '" + match.str() + "'"
+    const bool has_no_link{std::regex_search(page, match, no_link)};
+    BOOST_CHECK_MESSAGE(!has_no_link, entry.path().string() + " has a chapter without a link at '"
+      + (has_no_link ? match.str() : "") + "'"
     );
     for (auto i = std::sregex_iterator(std::begin(page), std::end(page), link);
       i != std::sregex_iterator(); ++i)

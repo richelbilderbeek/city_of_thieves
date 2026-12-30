@@ -5,7 +5,8 @@
     This graph shows where each choice leads to.
 
 This graph gives an overview of all the chapters of the game.
-Click on it to see it at full size, then zoom in:
+Click on it to see it at full size, then zoom in.
+There, click on a chapter to read its text:
 
 [![Graph of all chapters](graph.svg)](graph.svg)
 
