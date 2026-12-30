@@ -360,7 +360,7 @@ std::string Character::ShowInventory()
   }
   else if (HasItem(*this, Item::shield))
   {
-    if (HasItem(*this, Item::shield)) { s << " * " << ToPrettyStr(Item::shield) << ": +1 (equipped)\n"; }
+    s << " * " << ToPrettyStr(Item::shield) << ": +1 (equipped)\n";
   }
 
   //Sword
@@ -371,7 +371,7 @@ std::string Character::ShowInventory()
   }
   else if (HasItem(*this, Item::ordinary_sword))
   {
-    if (HasItem(*this, Item::ordinary_sword)) { s << " * " << ToPrettyStr(Item::ordinary_sword) << ": +1 (equipped)\n"; }
+    s << " * " << ToPrettyStr(Item::ordinary_sword) << ": +1 (equipped)\n";
   }
 
   //Boots

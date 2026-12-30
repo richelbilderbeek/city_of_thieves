@@ -81,6 +81,7 @@ void Helper::CreateGraph() const
         case ChapterType::normal:
           labeltext += std::string(" ")
             + SummarizeChapter(chapter.GetChapterNumber());
+          break;
         default: break; //OK
       }
       //Shape for special chapter
@@ -94,6 +95,7 @@ void Helper::CreateGraph() const
         case 279: //Tattoo
         case 163: //Ring of the golden eye
           shape = "doublecircle";
+          break;
         default: break;
       }
       f << i
@@ -145,7 +147,7 @@ void Helper::CreateGraph() const
     }
     catch (const std::logic_error& )
     {
-      //Ignore chapters that do not exist
+      continue; //Ignore chapters that do not exist
     }
   }
   f << "}\n";

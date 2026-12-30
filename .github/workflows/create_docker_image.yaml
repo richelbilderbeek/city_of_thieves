@@ -1,0 +1,51 @@
+# Build the Docker image of the console version, play the game in it
+# and upload it to Docker Hub.
+#
+# The upload needs these secrets of the repository:
+# - DOCKERHUB_USERNAME: the Docker Hub username
+# - DOCKERHUB_TOKEN: a Docker Hub access token with read and write access
+name: create_docker_image
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  create_docker_image:
+    runs-on: ubuntu-24.04
+    env:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build the image
+        run: ./scripts/build_docker_image.sh
+
+      - name: Play the game in the image
+        run: ./scripts/test_docker_image.sh city_of_thieves
+
+      # The image can be downloaded from the page of this run,
+      # then be used after 'docker load --input city_of_thieves_docker_image.tar.gz'
+      - name: Save the image
+        run: docker save city_of_thieves | gzip > city_of_thieves_docker_image.tar.gz
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: city_of_thieves_docker_image
+          path: city_of_thieves_docker_image.tar.gz
+
+      - name: Upload the image to Docker Hub, warn if one cannot log in
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          if ! docker login --username "${DOCKERHUB_USERNAME}" --password-stdin <<< "${DOCKERHUB_TOKEN}"; then
+            echo "::warning::Cannot log in to Docker Hub: update the secrets DOCKERHUB_USERNAME and DOCKERHUB_TOKEN"
+            exit 0
+          fi
+          docker tag city_of_thieves "${DOCKERHUB_USERNAME}/city_of_thieves:latest"
+          docker push "${DOCKERHUB_USERNAME}/city_of_thieves:latest"
+          docker logout

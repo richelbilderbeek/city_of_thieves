@@ -1,33 +1,31 @@
-FROM ubuntu:latest
+# Recipe for the Docker image of the console version.
+# GitHub Actions builds and uploads it, see .github/workflows/create_docker_image.yaml
+#
+# Build:
+#   ./scripts/build_docker_image.sh
+# Run:
+#   docker run --rm --interactive --tty city_of_thieves
 
-LABEL description = "Image for the game City Of Thieves"
-MAINTAINER "Richèl Bilderbeek" richel@richelbilderbeek.nl
+FROM ubuntu:24.04 AS build
 
-# Use bash as shell
-SHELL ["/bin/bash", "--login", "-c"]
-
-# Set timezone
-ENV TZ="Europe/Stockholm"
-ENV DEBIAN_FRONTEND=noninteractive
-
-COPY Makefile ./
-COPY Classes ./
-COPY ClassesTest ./
-COPY Console ./
-COPY Files ./
-
-# Install package for setting timezone
-RUN apt-get update && apt-get install -y tzdata
-
-COPY install_packages.sh ./
-
-RUN ./install_packages.sh
-
-RUN cat Makefile > temp_makefile.txt
-RUN find . > temp_all_files.txt
-
-RUN make console_test
-
-RUN Console/CityOfThievesConsoleTest
-
+RUN apt-get update \
+  && apt-get install --yes --no-install-recommends g++ make qtbase5-dev libboost-all-dev
+COPY . /city_of_thieves
+WORKDIR /city_of_thieves
 RUN make console
+
+FROM ubuntu:24.04
+
+LABEL org.opencontainers.image.title="City of Thieves" \
+  org.opencontainers.image.description="The console version of City of Thieves, a text adventure game" \
+  org.opencontainers.image.authors="Richel Bilderbeek" \
+  org.opencontainers.image.source="https://github.com/richelbilderbeek/city_of_thieves" \
+  org.opencontainers.image.url="https://richelbilderbeek.github.io/city_of_thieves"
+
+RUN apt-get update \
+  && apt-get install --yes --no-install-recommends libstdc++6 \
+  && rm -rf /var/lib/apt/lists/*
+COPY --from=build /city_of_thieves/Console/CityOfThievesConsole /usr/local/bin/CityOfThievesConsole
+USER ubuntu
+WORKDIR /home/ubuntu
+ENTRYPOINT ["/usr/local/bin/CityOfThievesConsole"]

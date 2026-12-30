@@ -112,7 +112,7 @@ void Ai::CreateGraph() const noexcept
     }
     catch (const std::logic_error&)
     {
-      //Ignore chapters that do not exist
+      continue; //Ignore chapters that do not exist
     }
   }
   f << "}\n";
@@ -152,8 +152,8 @@ double Ai::CalcFinalPayoff(const Character& character) const noexcept
   values[Item::tattoo] = average  / static_cast<double>(m_tally[Item::tattoo]);
 
   const auto visited = character.GetChapters();
-  const bool got_in_city{std::count(std::begin(visited),std::end(visited),74) == 1 ? true : false};
-  const bool got_in_forest{std::count(std::begin(visited),std::end(visited),201) == 1 ? true : false};
+  const bool got_in_city{std::count(std::begin(visited),std::end(visited),74) == 1};
+  const bool got_in_forest{std::count(std::begin(visited),std::end(visited),201) == 1};
 
   const double final_payoff{
     std::pow(
@@ -290,43 +290,26 @@ Option Ai::RequestOption(const std::vector<Option>& options)
 
   const int n_options{static_cast<int>(options.size())};
 
-  const bool choose_probabilisticly{true};
-  if (choose_probabilisticly)
+  //Choose an option, with a chance proportional to its payoff
+  const double sum{std::accumulate(std::begin(expected_payoffs),std::end(expected_payoffs),0.0)};
+  if (sum != 0.0)
   {
-    const double sum{std::accumulate(std::begin(expected_payoffs),std::end(expected_payoffs),0.0)};
-    if (sum != 0.0)
+    double f{m_distribution(m_engine) * sum};
+    for (int i=0; i!=n_options; ++i)
     {
-      double f{m_distribution(m_engine) * sum};
-      for (int i=0; i!=n_options; ++i)
+      const auto text = options[i].GetText();
+      if (f < GetPayoff(text))
       {
-        const auto text = options[i].GetText();
-        if (f < GetPayoff(text))
-        {
-          m_keys.push_back(text);
-          return options[i];
-        }
-        f -= GetPayoff(text);
+        m_keys.push_back(text);
+        return options[i];
       }
-      //Should not get here often
+      f -= GetPayoff(text);
     }
-    //Choose first option
-    m_keys.push_back(options[0].GetText());
-    return options[0];
+    //Should not get here often
   }
-  //Choose best
-  int best_option{0};
-  double expected_payoff{GetPayoff(options[0].GetText())};
-  for (int i=1; i!=n_options; ++i)
-  {
-    double this_expected_payoff{GetPayoff(options[i].GetText())};
-    if (this_expected_payoff > expected_payoff)
-    {
-      best_option = i;
-      expected_payoff = this_expected_payoff;
-    }
-  }
-  m_keys.push_back(options[best_option].GetText());
-  return options[best_option];
+  //Choose first option
+  m_keys.push_back(options[0].GetText());
+  return options[0];
 }
 
 void Ai::ShowText(const std::string& /* text */)

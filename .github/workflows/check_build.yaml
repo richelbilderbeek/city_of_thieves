@@ -51,10 +51,8 @@ jobs:
       - name: cppcheck, always passes
         run: cppcheck --quiet --error-exitcode=1 . || true
 
-      - name: Install OCLint, always passes
-        continue-on-error: true
+      - name: Install OCLint
         run: ./install_oclint.sh
 
-      - name: Do OCLint, always passes
-        continue-on-error: true
+      - name: Do OCLint, fail if there is a problem
         run: ./do_oclint.sh

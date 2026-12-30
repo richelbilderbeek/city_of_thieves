@@ -1,41 +1,54 @@
 #!/bin/bash
+#
+# Check the code of the game with OCLint.
+# Gives an error if OCLint finds a problem or if it cannot read the code
+#
+# Usage, from the repository's root folder:
+#
+#   ./install_oclint.sh
+#   make console desktop
+#   ./do_oclint.sh
+#
+# 'make' creates files that are needed to read the code.
+set -euo pipefail
 
-mapfile -t cpp_files < <(find . | grep -E -v "Files" | grep -E -v "oclint-0.10.3" | grep -E "\.cpp$" | grep -E -v "^qrc_.*\.cpp$" | grep -E -v "^moc_.*\.cpp$" | grep -E -v "^.*_test\.cpp$" | grep -E -v "^wt.*\.cpp$")
-mapfile -t h_files < <(find . | grep -E -v "Files" | grep -E -v "oclint-0.10.3" | grep -E "\.h$" | grep -E -v "^ui_.*\.h$" | grep -E -v "^wt.*\.h$")
+mapfile -t cpp_files < <(git ls-files 'Classes/*.cpp' 'Console/main.cpp' 'Desktop/*.cpp' 'QtClasses/*.cpp')
 
-./oclint-0.10.3/bin/oclint -o oclint.log \
-  -disable-rule ShortVariableName \
+# These rules are about style, not about problems in the code:
+#
+# - The size and complexity of functions: some functions
+#   are long lists of chapters or items
+# - The length of names and lines
+# - The use of static data members, 'if (!a) {} else {}'
+#   and a loop that ends with a 'return'
+style_rules=(
+  AvoidBranchingStatementAsLastInLoop
+  AvoidPrivateStaticMembers
+  HighCyclomaticComplexity
+  HighNPathComplexity
+  HighNcssMethod
+  InvertedLogic
+  LongLine
+  LongMethod
+  LongVariableName
+  ShortVariableName
+)
+disable_style_rules=()
+for rule in "${style_rules[@]}"; do
+  disable_style_rules+=("-disable-rule" "${rule}")
+done
+
+read -r -a qt_flags <<< "$(pkg-config --cflags Qt5Widgets Qt5Multimedia | sed 's/-I/-isystem /g')"
+
+if ./oclint-22.02/bin/oclint \
+  "${disable_style_rules[@]}" \
+  -max-priority-1=0 -max-priority-2=0 -max-priority-3=0 \
   "${cpp_files[@]}" \
-  "${h_files[@]}" \
   -- \
-  -c -std=c++11 -fPIC \
-  -I../BoostGraphTutorial \
-  -I./Files \
-  -I/usr/include/c++/5 \
-  -I/usr/include/x86_64-linux-gnu/c++/5
-
-cat oclint.log
-
-# Will be 0 if success
-# Will be 1 if fail
-fail=$(grep -c -E "Compiler Errors" oclint.log)
-
-if [ "$fail" -eq 1 ]; 
-then
-  echo "OCLint: Compiler error"
-  exit 0 # For now
-else
-  echo "OCLint: OK"
-fi
-
-# Will be 1 if success
-# Will be 0 if fail
-success=$(grep -c -E "FilesWithViolations=0 P1=0 P2=0 P3=0" oclint.log)
-
-if [ "$success" -eq 1 ]; 
+  -c -std=c++17 -fPIC -IClasses -IFiles -IQtClasses -IDesktop -IDesktop/release "${qt_flags[@]}"
 then
   echo "OCLint: OK"
 else
-  echo "OCLint: Fail"
-  exit 0
+  echo "OCLint: found a problem, see above"
+  exit 1
 fi

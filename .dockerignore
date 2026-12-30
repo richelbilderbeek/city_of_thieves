@@ -1,0 +1,12 @@
+# Files that are not needed to build the Docker image
+.git
+.github
+build
+docs
+site
+**/*.o
+Console/CityOfThievesConsole
+Console/CityOfThievesConsoleTest
+Desktop
+QtClasses
+oclint-22.02*

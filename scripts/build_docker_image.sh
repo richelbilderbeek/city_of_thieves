@@ -1,10 +1,9 @@
 #!/bin/bash
 #
-# Build a Docker image
+# Build the Docker image of the console version
 #
-# Usage:
+# Usage, from the repository's root folder:
 #
 #   ./scripts/build_docker_image.sh
 #
-#
-sudo docker build -f Dockerfile -t city_of_thieves .
+docker build --tag city_of_thieves .
