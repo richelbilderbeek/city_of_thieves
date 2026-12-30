@@ -457,6 +457,14 @@ BOOST_AUTO_TEST_CASE(files_in_misc_have_a_snake_case_filename)
   }
 }
 
+/// Tests R13.12: The game's code coverage is displayed as a badge in the root `README.md` file
+BOOST_AUTO_TEST_CASE(readme_shows_code_coverage_badge)
+{
+  const std::string readme{Read("README.md")};
+  BOOST_CHECK(Contains(readme, "codecov.io/gh/richelbilderbeek/"));
+  BOOST_CHECK(Contains(readme, "badge.svg"));
+}
+
 /// Tests R3.1: There is a console version
 /// Tests R3.2: There is a desktop version, which starts at full screen
 /// Tests R3.4: City of Thieves has two online playable versions: (1) the console version, (2) the desktop
