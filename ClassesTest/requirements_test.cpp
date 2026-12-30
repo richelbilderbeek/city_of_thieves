@@ -402,35 +402,39 @@ BOOST_AUTO_TEST_CASE(solution_finishes_the_game)
 }
 
 /// Tests R17.5: Whenever the website mentions a chapter (e.g. '201'), it provides a direct link to the
-/// text file of that chapter (e.g. `Files/201.txt`)
+/// text file of that chapter (e.g. `Files/201.txt`). A chapter that has been removed has no link
 BOOST_AUTO_TEST_CASE(website_links_to_each_chapter_it_mentions)
 {
   const std::string files{"https://github.com/richelbilderbeek/city_of_thieves/blob/main/Files/"};
+  const auto exists = [](const std::string& chapter)
+  {
+    return std::filesystem::exists("Files/" + chapter + ".txt");
+  };
   // A chapter without a link, such as 'chapter 201', 'chapters 18, 168 and 190' or a table's '| 201 |'.
   // For the later ones in an enumeration, the ones before it are links
-  const std::regex no_link(
-    "[Cc]hapters?\\s+[0-9]|\\.txt\\)(,|,? and|,? or)\\s+[0-9]|\n\\| [0-9]+ \\|"
-  );
+  const std::string no_link{
+    "(?:[Cc]hapters?\\s+|\\.txt\\)(?:,|,? and|,? or)\\s+|\n\\| (?=[0-9]+ \\|))([0-9]+)"
+  };
   // A link to a chapter: the text must be the number of the file
-  const std::regex link(R"(\[([^\]]{0,99})\]\([^)]{0,99}/Files/([0-9]+)\.txt\))");
+  const std::regex link(R"(\[([^\]]{0,99})\]\(([^)]{0,99}/Files/)([0-9]+)\.txt\))");
   int n_links{0};
   for (const auto& entry: std::filesystem::recursive_directory_iterator("docs"))
   {
     if (entry.path().extension() != ".md") { continue; }
     const std::string page{Read(entry.path().string())};
-    std::smatch match;
-    const bool has_no_link{std::regex_search(page, match, no_link)};
-    BOOST_CHECK_MESSAGE(!has_no_link, entry.path().string() + " has a chapter without a link at '"
-      + (has_no_link ? match.str() : "") + "'"
-    );
+    for (const auto& chapter: FindAll(page, no_link))
+    {
+      BOOST_CHECK_MESSAGE(!exists(chapter),
+        entry.path().string() + " mentions chapter " + chapter + " without a link"
+      );
+    }
     for (auto i = std::sregex_iterator(std::begin(page), std::end(page), link);
       i != std::sregex_iterator(); ++i)
     {
       ++n_links;
-      BOOST_CHECK_EQUAL((*i)[1], (*i)[2]);
-      const std::string filename{"Files/" + (*i)[2].str() + ".txt"};
-      // Links to a chapter that has been removed go to an older version
-      BOOST_CHECK(std::filesystem::exists(filename) != !Contains((*i)[0], files));
+      BOOST_CHECK_EQUAL((*i)[1], (*i)[3]);
+      BOOST_CHECK_EQUAL((*i)[2], files);
+      BOOST_CHECK(exists((*i)[3]));
     }
   }
   BOOST_CHECK(n_links > 100);
