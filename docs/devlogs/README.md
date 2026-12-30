@@ -8,6 +8,7 @@ All changes are listed at [NEWS](../NEWS.md).
 
 | Date | Devlog | Version |
 | --- | --- | --- |
+| 2026-12-30 | [A tidier game, checked more strictly](tidier_repository.md) | `ee6090f` |
 | 2026-12-30 | [Stuck in Port Blacksand? There is a solution now](solution.md) | `18a8e42` |
 | 2026-12-30 | [Cleaner code behind the story](cleaner_code.md) | `8cd2585` |
 | 2026-12-29 | [Run away from the zombies, as in the book](zombies.md) | `f145fd8` |
