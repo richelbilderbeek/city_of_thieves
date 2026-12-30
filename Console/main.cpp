@@ -34,6 +34,12 @@ int main(int argc, char* argv[])
     menu.SetObserver(&dialog);
     menu.Execute();
   }
+  catch (const InputEnded&)
+  {
+    // The player quits the game
+    std::cout << std::endl;
+    return 0;
+  }
   catch (std::logic_error& e)
   {
     std::cerr << e.what() << std::endl;

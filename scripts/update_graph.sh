@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # Update the graph of all chapters on the website,
-# at docs/misc/Graph.dot and docs/misc/Graph.svg
+# at docs/misc/graph.dot and docs/misc/graph.svg
 #
 # Usage, from the repository's root folder, after running the tests,
 # which create Graph.dot:
@@ -18,6 +18,6 @@ if [[ "$PWD" =~ scripts$ ]]; then
   exit 42
 fi
 
-mv Graph.dot docs/misc/Graph.dot
-dot -Tsvg docs/misc/Graph.dot > docs/misc/Graph.svg
+mv Graph.dot docs/misc/graph.dot
+dot -Tsvg docs/misc/graph.dot > docs/misc/graph.svg
 rm -f Graph.png

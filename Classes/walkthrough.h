@@ -29,6 +29,9 @@ struct Walkthrough final : public Observer
   /// Has the end of the route been reached?
   bool IsDone() const noexcept { return m_game.HasWon() || m_game.HasLost(); }
 
+  /// Has the route won the game?
+  bool HasWon() const noexcept { return m_game.HasWon(); }
+
   /// Run the route, get the change in character
   Character Run();
 

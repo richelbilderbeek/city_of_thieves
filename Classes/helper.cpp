@@ -14,11 +14,6 @@
 #include "fightingchapter.h"
 #include "monster.h"
 
-#ifdef ARM9
-#include <nds.h>
-#include <stdio.h>
-#endif
-
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
 
@@ -34,12 +29,7 @@ Helper::Helper()
 
 void Helper::Cout(const char c) const
 {
-  #ifdef ARM9
-  char buffer[2];
-  buffer[0] = c;
-  buffer[1] = '\0';
-  printf(buffer);
-  #elif defined(__EMSCRIPTEN__)
+  #if defined(__EMSCRIPTEN__)
   const char buffer[2] = { c, '\0' };
   web_append_text(buffer);
   #else
@@ -50,10 +40,7 @@ void Helper::Cout(const char c) const
 
 void Helper::Cout(const std::string& s) const
 {
-  #ifdef ARM9
-  printf(s.c_str());
-  fflush(stdout);
-  #elif defined(__EMSCRIPTEN__)
+  #if defined(__EMSCRIPTEN__)
   web_append_text(s.c_str());
   #else
   std::cout << s;
@@ -253,11 +240,7 @@ std::vector<std::string> Helper::StripFirstChar(std::vector<std::string> v) cons
 
 int Helper::ToInt(const std::string& s) const
 {
-  #ifndef ARM9
   return std::stoi(s);
-  #else
-  return std::atoi(s.c_str());
-  #endif
 }
 
 std::string Helper::StrToLines(std::string s, const int length) const
@@ -325,13 +308,7 @@ std::string Helper::ToPretty(std::string s) const
 
 std::string Helper::ToStr(const int i) const
 {
-  #ifndef ARM9
   return std::to_string(i);
-  #else
-  std::ostringstream s;
-  if (!(s << i)) throw std::logic_error("IntToStr failed");
-  return s.str();
-  #endif
 }
 
 std::string Helper::Trim(const std::string& s) const
@@ -362,7 +339,7 @@ void Helper::Wait(const double n_secs) const noexcept
   #if defined(__EMSCRIPTEN__)
   // Yield to the browser instead of busy-waiting, so the page stays responsive
   if (n_secs > 0.0) { emscripten_sleep(static_cast<unsigned int>(n_secs * 1000.0)); }
-  #elif !defined(ARM9)
+  #else
   const auto t = std::chrono::high_resolution_clock::now();
 
   while (1)
@@ -371,13 +348,6 @@ void Helper::Wait(const double n_secs) const noexcept
     const long long int n_msecs_passed{std::chrono::duration_cast<std::chrono::milliseconds>(d).count()};
     const double secs_passed{static_cast<double>(n_msecs_passed) / 1000.0};
     if (secs_passed > n_secs) return;
-  }
-  #else
-  //std::chrono::high_resolution_clock does not work on NDS
-  const int n{static_cast<int>(n_secs * 200.0)};
-  for (int i=0; i!=n; ++i)
-  {
-    __asm__ volatile(""); //Prevents the compiler from removing this loop
   }
   #endif
 }

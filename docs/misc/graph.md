@@ -7,7 +7,7 @@
 This graph gives an overview of all the chapters of the game.
 Click on it to see it at full size, then zoom in:
 
-[![Graph of all chapters](Graph.svg)](Graph.svg)
+[![Graph of all chapters](graph.svg)](graph.svg)
 
 - An arrow goes from a chapter to a next chapter,
   with the choice that leads to it
@@ -16,8 +16,8 @@ Click on it to see it at full size, then zoom in:
 - Green: a test of skill
 - A double circle: something needed to defeat Zanbar Bone
 
-The graph is created by the game itself, by 'Create graph' in the main menu.
-It is also available as [a DOT file](Graph.dot),
+The graph is created by the game itself, by 'Create graph' in the main menu of the debug version.
+It is also available as [a DOT file](graph.dot),
 which can be viewed with [Graphviz](https://graphviz.org).
 
 One route through this graph is shown at [the solution](solution.md).

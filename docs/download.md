@@ -11,7 +11,7 @@ Most downloads are older versions.
 | --- | --- | --- |
 | Arch Linux, console version only | 1.8 | [AUR package](https://aur.archlinux.org/packages/cityofthieves-cli/) |
 | Linux, console and desktop version | 1.8 | [Zip file](https://github.com/richelbilderbeek/city_of_thieves/releases/download/v1.8/CityOfThieves.zip) |
-| Nintendo DS | 1.8 | [Same zip file](https://github.com/richelbilderbeek/city_of_thieves/releases/download/v1.8/CityOfThieves.zip) |
+| Nintendo DS, no longer maintained | 1.8 | [Same zip file](https://github.com/richelbilderbeek/city_of_thieves/releases/download/v1.8/CityOfThieves.zip) |
 | Singularity, console version only | Latest | See below |
 
 There is no download for Windows: there, please [play online](play.md).

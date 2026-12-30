@@ -16,6 +16,13 @@
 - Add [#41](https://github.com/richelbilderbeek/city_of_thieves/issues/41):
   the website shows [a solution](misc/solution.md)
   and [a graph of all chapters](misc/graph.md)
+- Add [#42](https://github.com/richelbilderbeek/city_of_thieves/issues/42):
+  the console version can be quit by pressing Ctrl+D
+- Do [#43](https://github.com/richelbilderbeek/city_of_thieves/issues/43):
+  the article is moved to
+  [its own repository](https://github.com/richelbilderbeek/article_city_of_thieves_by_team_spoiler)
+- Do [#44](https://github.com/richelbilderbeek/city_of_thieves/issues/44):
+  remove the Nintendo DS version, as it is no longer maintained
 
 ## 2026-12-29: Version 1.11
 

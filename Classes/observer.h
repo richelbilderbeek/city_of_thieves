@@ -62,21 +62,20 @@ struct Observer
   /// Slot that is called when a character is changed
   virtual void CharacterChanged(const Character& character) = 0;
 
-  /// Get the number of character for the terminal/NDS
+  /// Get the number of character for the terminal
   virtual int GetNumberOfCharsPerLine() const noexcept = 0;
 
-  /// Show text in the way of a terminal/NDS
+  /// Show text in the way of a terminal
   virtual void ShowText(const std::string& text) = 0;
 
-  /// Wait in the way of a terminal/NDS
+  /// Wait in the way of a terminal
   virtual void Wait() = 0;
 
-  /// Wait in the way of a terminal/NDS
+  /// Wait in the way of a terminal
   virtual Option RequestOption(const std::vector<Option>& options) = 0;
 };
 
-/// Get the default number of characters per line,
-/// which is 80 on a terminal and 31 on an NDS
+/// Get the default number of characters per line
 int GetDefaultNumberOfCharsPerLine() noexcept;
 
 #endif // OBSERVER_H

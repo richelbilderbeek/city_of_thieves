@@ -112,7 +112,7 @@ int Terminal::SlotRequestInput(const std::vector<int>& valid_inputs)
       std::free(line);
     }
     #else
-    std::getline(std::cin,s);
+    if (!std::getline(std::cin, s)) { throw InputEnded(); }
     #endif
     if (!Helper().IsInt(s))
     {
@@ -141,7 +141,7 @@ void Terminal::ShowText(const std::string& text)
   const std::string lines = Helper().StrToLines(text,GetNumberOfCharsPerLine());
   for (const char c: lines)
   {
-    Helper().Cout(c); // Flushes on NDS
+    Helper().Cout(c); // Flushes
     Helper().Wait(m_wait_character_secs);
   }
 }
