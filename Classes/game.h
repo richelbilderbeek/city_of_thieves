@@ -38,9 +38,6 @@ struct Game
   bool m_has_won;
 
   mutable Observer * m_observer;
-
-  static const bool m_verbose{false};
-
 };
 
 #endif // GAME_H

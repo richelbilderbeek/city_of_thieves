@@ -24,7 +24,6 @@ struct LuckChapter
   void SetLuckText(const std::string& luck_text) noexcept { m_luck_text = luck_text; }
   void SetNoLuckText(const std::string& no_luck_text) noexcept { m_no_luck_text = no_luck_text; }
   void SetLuckChapter(const int luck_chapter) noexcept;
-  void SetNoLuckChapter(const int no_luck_chapter) noexcept;
   void SetNoLuckConsequence(const Consequence& no_luck_consequence) noexcept { m_no_luck_consequence = no_luck_consequence; }
 
   private:
@@ -35,7 +34,6 @@ struct LuckChapter
   std::string m_luck_text;
   Consequence m_no_luck_consequence;
   std::string m_no_luck_text;
-
 };
 
 #endif // LUCKCHAPTER_H

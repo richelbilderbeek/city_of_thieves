@@ -38,8 +38,3 @@ void LuckChapter::SetLuckChapter(const int luck_chapter) noexcept
 {
   m_luck_consequence.SetNextChapter(luck_chapter);
 }
-
-void LuckChapter::SetNoLuckChapter(const int no_luck_chapter) noexcept
-{
-  m_no_luck_consequence.SetNextChapter(no_luck_chapter);
-}

@@ -9,6 +9,8 @@
 - Add [#39](https://github.com/richelbilderbeek/city_of_thieves/issues/39):
   the website mentions the scientific paper that uses the game
 - Fix: characters that only differ in their initial luck are different
+- Split the code that reads a chapter into one function per keyword
+- Remove code that was never used
 
 ## 2026-12-29: Version 1.11
 

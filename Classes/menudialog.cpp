@@ -23,8 +23,6 @@ MenuDialog::MenuDialog()
   : m_max_n_solve_games{std::numeric_limits<int>::max()},
     m_observer{nullptr}
 {
-  if (m_verbose) { std::clog << __func__ << std::endl; }
-  if (m_verbose) { std::clog << "Finished " << __func__ << std::endl; }
 }
 
 Character MenuDialog::CreateCharacter() const
@@ -152,7 +150,6 @@ void MenuDialog::ShowIntroduction()
   ShowText(text);
   #endif
   ShowText(GetFile("Introduction"));
-
 }
 
 void MenuDialog::ShowManual()

@@ -30,12 +30,10 @@ EM_JS(void, web_append_text, (const char* text), {
 
 Helper::Helper()
 {
-
 }
 
 void Helper::Cout(const char c) const
 {
-
   #ifdef ARM9
   char buffer[2];
   buffer[0] = c;
@@ -141,7 +139,6 @@ void Helper::CreateGraph() const
       {
         for (const auto& option: chapter.GetOptions().GetOptions())
         {
-          //f << i << "->" << option.GetNextChapter() << " [ label=\"Choice\"];\n";
           f << i << "->" << option.GetNextChapter() << " [ label=\""<< option.GetText() <<  "\"];\n";
         }
       }
@@ -161,7 +158,7 @@ void Helper::CreateGraph() const
     }
     catch (const std::logic_error& )
     {
-      //f << i << ": FAIL" << std::endl;
+      //Ignore chapters that do not exist
     }
   }
   f << "}\n";
@@ -226,7 +223,6 @@ std::string Helper::ReadText(std::stringstream& s) const
   s << std::noskipws; //Obligatory
   //Show text until @
   std::string text;
-  //int pos = 0;
   char prev_c = ' ';
   while (1)
   {
@@ -310,57 +306,6 @@ std::string Helper::StrToLines(std::string s, const int length) const
     ;
     this_line_start = this_line_start + length + 1;
   }
-  /*
-
-  while (1)
-  {
-    if (pos >= sz) break;
-    assert(pos >= 0 && pos < sz);
-    if (s[pos] == '\n')
-    {
-      if (verbose) { std::clog << "Found newline at pos " << pos << std::endl; }
-      this_line_start = pos + 1;
-      pos = this_line_start + length;
-
-      if (verbose) { std::clog << "New pos: " << pos << std::endl; }
-      if (verbose) { std::clog << "New this_line_start: " << this_line_start << std::endl; }
-      continue;
-    }
-    if (s[pos] == ' ')
-    {
-      if (verbose) { std::clog << "Found space at pos " << pos << " which is replaced by a newline" << std::endl; }
-
-      s[pos] = '\n';
-      this_line_start = pos + 1;
-      pos = this_line_start + length;
-
-      if (verbose) { std::clog << "New pos: " << pos << std::endl; }
-      if (verbose) { std::clog << "New this_line_start: " << this_line_start << std::endl; }
-    }
-    if (pos >= sz) break;
-    --pos;
-    assert(pos >= this_line_start);
-    if (pos == this_line_start)
-    {
-      if (verbose) { std::clog << "Word is longer than length, insert a newline in the word" << std::endl; }
-      s = s.substr(0,this_line_start+length)
-        + "\n"
-        + s.substr(this_line_start+length,sz-this_line_start-length)
-      ;
-
-      if (verbose) { std::clog << "New string: " << s << std::endl; }
-
-      this_line_start = this_line_start + length + 1;
-      pos = this_line_start + length;
-
-      if (verbose) { std::clog << "New pos: " << pos << std::endl; }
-      if (verbose) { std::clog << "New this_line_start: " << this_line_start << std::endl; }
-
-      assert(pos >= this_line_start);
-    }
-  }
-  return s;
-  */
 }
 
 std::string Helper::ToPretty(std::string s) const
@@ -412,9 +357,8 @@ std::string Helper::Trim(const std::string& s) const
   return s.substr(pos_begin,pos_end-pos_begin+1);
 }
 
-void Helper::Wait(const double n_secs, const bool verbose) const noexcept
+void Helper::Wait(const double n_secs) const noexcept
 {
-  if (verbose) { std::clog << __func__ << std::endl; }
   #if defined(__EMSCRIPTEN__)
   // Yield to the browser instead of busy-waiting, so the page stays responsive
   if (n_secs > 0.0) { emscripten_sleep(static_cast<unsigned int>(n_secs * 1000.0)); }
@@ -431,12 +375,9 @@ void Helper::Wait(const double n_secs, const bool verbose) const noexcept
   #else
   //std::chrono::high_resolution_clock does not work on NDS
   const int n{static_cast<int>(n_secs * 200.0)};
-  if (verbose) { std::clog << "n: " << n << std::endl; }
   for (int i=0; i!=n; ++i)
   {
-    //swiWaitForVBlank();
-    if (verbose) std::cout << i << ' ';
+    __asm__ volatile(""); //Prevents the compiler from removing this loop
   }
   #endif
-  if (verbose) { std::clog << "End of " << __func__ << std::endl; }
 }

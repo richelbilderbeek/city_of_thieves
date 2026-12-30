@@ -75,8 +75,6 @@ struct FightingChapter
   ///The chapter that follows if the player wins too late, -1 if there is no hurry
   int m_too_late_chapter;
 
-  mutable bool m_verbose;
-
   void DoFight(std::vector<Monster> monsters,Character& character) const;
   void DoFight(Monster monster, const int monster_index, Character& character) const;
 

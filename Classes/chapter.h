@@ -69,8 +69,6 @@ struct Chapter
 
   void SetObserver(Observer * const observer) const noexcept { m_observer = observer; }
 
-  void SetVerbose(const bool verbose) const noexcept { m_verbose = verbose; }
-
   ///Tell which question RequestOption will ask next
   void SetQuestion(const Question& question) const;
 
@@ -119,14 +117,31 @@ struct Chapter
 
   std::string m_text;
 
-  mutable bool m_verbose;
-
   ///Add the options to show the inventory, eat a provision and drink a potion
   static void AddRestOptions(std::vector<Option>& options, const Character& character);
 
   ///Show the inventory, eat a provision or drink a potion.
   ///Returns false if the option is something else
   bool DoRestOption(const Option& option, Character& character) const;
+
+  ///Parse a keyword of the story, such as 'option', and what follows it
+  void ParseKeyword(std::string keyword, std::stringstream& s);
+  void ParseAttackStrength(std::stringstream& s);
+  void ParseBye(std::stringstream& s);
+  void ParseChange(std::stringstream& s);
+  void ParseEscape(std::stringstream& s);
+  void ParseFightBoth(std::stringstream& s);
+  void ParseGoto(std::stringstream& s);
+  void ParseLuck(std::stringstream& s);
+  void ParseMaxRounds(std::stringstream& s);
+  void ParseNoLuck(std::stringstream& s);
+  void ParseNoSkill(std::stringstream& s);
+  void ParseOption(std::stringstream& s);
+  void ParseRandomMonsters(std::stringstream& s);
+  void ParseSellItems(std::stringstream& s);
+  void ParseShopItems(std::stringstream& s);
+  void ParseSingleMonster(std::stringstream& s);
+  void ParseSkill(std::stringstream& s);
 
   ///Let the player eat and drink at the start of a chapter without options,
   ///if this restores or increases anything

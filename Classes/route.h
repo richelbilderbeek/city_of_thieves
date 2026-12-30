@@ -11,6 +11,4 @@ std::vector<int> GetWinningRoute() noexcept;
 /// Collect all routes that make sense
 std::vector<std::vector<int>> GetSaneRoutes() noexcept;
 
-
-
 #endif // ROUTE_H

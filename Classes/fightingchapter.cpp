@@ -19,8 +19,7 @@ FightingChapter::FightingChapter(Chapter& chapter)
     m_max_rounds{0},
     m_monsters{},
     m_rounds_to_escape{1000},
-    m_too_late_chapter{-1},
-    m_verbose{false}
+    m_too_late_chapter{-1}
 {
 
 }

@@ -35,9 +35,7 @@ struct Terminal final : public Observer
 
   bool m_silent;
 
-  static const bool m_verbose{false};
-
-  ///Waiting time between characters in millisecs
+  ///Waiting time between characters in seconds
   double m_wait_character_secs;
 
   ///Waiting time to increase the suspense

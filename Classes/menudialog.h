@@ -25,8 +25,6 @@ struct MenuDialog
   int m_max_n_solve_games;
   Observer * m_observer;
 
-  static const bool m_verbose{false};
-
   Character CreateCharacter() const;
 
   std::string GetAboutText() const noexcept { return "About"; }

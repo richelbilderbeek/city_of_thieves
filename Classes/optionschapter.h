@@ -17,7 +17,6 @@ struct OptionsChapter
 
   void AddOption(const Option& option);
 
-
   const Options& GetOptions() const noexcept { return m_options; }
 
   Options GetValidOptions(const Character& character) const noexcept;

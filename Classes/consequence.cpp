@@ -9,7 +9,6 @@
 #include "helper.h"
 
 namespace {
-
 ///Events in the story are remembered as items, but these cannot be lost
 std::vector<Item> GetItemsThatCanBeLost(const Character& character)
 {
@@ -36,7 +35,6 @@ Consequence::Consequence()
     m_remove_items{},
     m_type{ConsequenceType::normal}
 {
-
 }
 
 void Consequence::Add(const Consequence& other)
@@ -56,7 +54,6 @@ void Consequence::Add(const Consequence& other)
   {
     this->m_remove_items.push_back(item_to_remove);
   }
-
 }
 
 void Consequence::AddItemToAdd(const Item& item)
@@ -71,12 +68,6 @@ void Consequence::AddItemToRemove(const Item& item)
 
 void Consequence::Apply(Character& character) const
 {
-  #ifndef NDEBUG
-  const bool verbose{false};
-  #else
-  const bool verbose{false};
-  #endif
-
   if (GetNextChapter() != -1)
   {
     character.SetChapter(GetNextChapter());
@@ -87,18 +78,14 @@ void Consequence::Apply(Character& character) const
     const int change_arrows{GetChangeArrows()};
     if (change_arrows > 0)
     {
-      if (verbose) { std::clog << "Changing arrows by " << change_arrows << std::endl; }
       character.ChangeArrows(change_arrows);
       const int delta_condition{-3 * change_arrows}; //Each arrow damages three condition
-      if (verbose) { std::clog << "Changing condition due to arrows by " << delta_condition << std::endl; }
       character.ChangeCondition(delta_condition);
     }
     else if (change_arrows < 0)
     {
-      if (verbose) { std::clog << "Changing arrows by " << character.GetArrows() << std::endl; }
       const int delta_condition{2 * character.GetArrows()}; //Each arrow is healed by two condition
       character.ChangeArrows(-character.GetArrows());
-      if (verbose) { std::clog << "Changing condition due to arrows by " << delta_condition << std::endl; }
       character.ChangeCondition(delta_condition);
     }
   }
@@ -107,7 +94,6 @@ void Consequence::Apply(Character& character) const
     const int change_dex{GetChangeSkill()};
     if (change_dex != 0)
     {
-      if (verbose) { std::clog << "Changing skill by " << change_dex << std::endl; }
       character.ChangeSkill(change_dex);
     }
   }
@@ -116,7 +102,6 @@ void Consequence::Apply(Character& character) const
     const int change_gold{GetChangeGold()};
     if (change_gold != 0)
     {
-      if (verbose) { std::clog << "Changing gold by " << change_gold << std::endl; }
       character.ChangeGold(change_gold);
     }
   }
@@ -125,7 +110,6 @@ void Consequence::Apply(Character& character) const
     const int change_luck{GetChangeLuck()};
     if (change_luck != 0)
     {
-      if (verbose) { std::clog << "Changing luck by " << change_luck << std::endl; }
       character.ChangeLuck(change_luck);
     }
   }
@@ -134,7 +118,6 @@ void Consequence::Apply(Character& character) const
     const int change_provisions{GetChangeProvisions()};
     if (change_provisions != 0)
     {
-      if (verbose) { std::clog << "Changing provisions by " << change_provisions << std::endl; }
       character.ChangeProvisions(change_provisions);
     }
   }
@@ -143,44 +126,34 @@ void Consequence::Apply(Character& character) const
     const int change_sta{GetChangeCondition()};
     if (change_sta != 0)
     {
-      if (verbose) { std::clog << "Changing condition by " << change_sta << std::endl; }
       character.ChangeCondition(change_sta);
     }
   }
   for (const auto& item: this->GetItemsToAdd())
   {
-    if (verbose) { std::clog << "Obtained item " << ToPrettyStr(item) << std::endl; }
     character.AddItem(item);
   }
   for (const auto& item: this->GetItemsToRemove())
   {
     if (item == Item::all_gold)
     {
-      if (verbose) { std::clog << "Removing all gold" << std::endl; }
       character.ChangeGold(-character.GetGold());
       continue;
     }
     if (item == Item::all_provisions)
     {
-      if (verbose) { std::clog << "Removing all provisions" << std::endl; }
       character.ChangeProvisions(-character.GetProvisions());
       continue;
     }
     if (item == Item::random_item_or_one_gold)
     {
-      //if (verbose) { std::clog << "Removing random item or 1 gold" << std::endl; }
       auto items = GetItemsThatCanBeLost(character);
       const int n_items{static_cast<int>(items.size())};
       if (n_items == 0 || Dice::Get()->Throw() <= 3)
       {
         if (character.GetGold() > 0)
         {
-          if (verbose) { std::clog << "Removed 1 gold" << std::endl; }
           character.ChangeGold(-1);
-        }
-        else
-        {
-          //if (verbose) { std::clog << "Removing random item or 1 gold failed: character has neither" << std::endl; }
         }
       }
       else
@@ -193,7 +166,6 @@ void Consequence::Apply(Character& character) const
     }
     else if (item == Item::two_random_items)
     {
-      //if (verbose) { std::clog << "Removing two random items" << std::endl; }
       for (int i=0; i!=2; ++i)
       {
         const auto items = GetItemsThatCanBeLost(character);
@@ -201,7 +173,6 @@ void Consequence::Apply(Character& character) const
         if (n_items == 0) continue;
         std::uniform_int_distribution<int> distribution(0, n_items - 1);
         const Item item_lost{items[distribution(Dice::Get()->GetEngine())]};
-        if (verbose) { std::clog << "Lost  " << ToPrettyStr(item_lost) << std::endl; }
         character.RemoveItem(item_lost);
       }
       continue;
@@ -215,7 +186,6 @@ void Consequence::Apply(Character& character) const
       }
       continue;
     }
-    if (verbose) { std::clog << "Removed item " << ToPrettyStr(item) << std::endl; }
     character.RemoveItem(item);
   }
 }
@@ -310,7 +280,6 @@ Consequence CreateEatProvisionConsequence()
   c.SetType(ConsequenceType::eat_provision);
   return c;
 }
-
 
 Consequence CreateLeaveConsequence()
 {

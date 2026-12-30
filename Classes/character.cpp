@@ -31,7 +31,6 @@ Character::Character(const Character& other)
     m_provisions{other.m_provisions},
     m_skill{other.m_skill}
 {
-  if (m_verbose) { std::clog << __func__ << std::endl; }
 }
 
 Character::Character(
@@ -79,7 +78,6 @@ void Character::AddItem(const Item item)
   assert(!HasItem(*this, item)); // Must not be added a second time
   m_items.push_back(item);
   if (m_observer) { m_observer->CharacterChanged(*this); }
-
 }
 
 int Character::CalcAttackStrength() const noexcept
@@ -113,7 +111,6 @@ void Character::ChangeArrows(const int change)
   if (change != 0)
   {
     m_observer->CharacterChanged(*this);
-
   }
 }
 
@@ -126,7 +123,6 @@ void Character::ChangeSkill(const int change)
   if (skill_before != skill_after)
   {
     m_observer->CharacterChanged(*this);
-
   }
 }
 
@@ -135,16 +131,11 @@ void Character::ChangeGold(const int change)
   m_gold += change;
   if (m_gold < 0)
   {
-    #ifndef NDEBUG
-    //std::cerr << "WARNING: Character's gold became negative, set to zero instead" << std::endl;
-    #endif
     m_gold = 0;
-    //assert(m_gold >= 0);
   }
   if (change != 0 && m_observer)
   {
     m_observer->CharacterChanged(*this);
-
   }
 }
 
@@ -155,7 +146,6 @@ void Character::ChangeProvisions(const int change)
   if (change != 0 && m_observer)
   {
     m_observer->CharacterChanged(*this);
-
   }
 }
 
@@ -173,7 +163,6 @@ void Character::ChangeCondition(const int change)
   if (condition_before != condition_after && m_observer)
   {
     m_observer->CharacterChanged(*this);
-
   }
 }
 
@@ -186,7 +175,6 @@ void Character::ChangeLuck(const int change)
   if (luck_before != luck_after && m_observer)
   {
     m_observer->CharacterChanged(*this);
-
   }
 }
 
@@ -281,18 +269,6 @@ bool Character::HasFought(const std::string& monster_name) const noexcept
   ) > 0;
 }
 
-/*
-bool Character::HasItem(const Item item) const
-{
-  const int n{static_cast<int>(
-      std::count(std::begin(m_items),std::end(m_items),item)
-    )
-  };
-  assert(n == 0 || n == 1);
-  return n;
-}
-*/
-
 bool HasItem(const Character& c, const Item item) noexcept
 {
   const auto& items{c.GetItems()};
@@ -330,7 +306,6 @@ void Character::RemoveItem(Item item)
   m_items.pop_back();
 
   if (m_observer) { m_observer->CharacterChanged(*this); }
-
 }
 
 [[maybe_unused]] static bool CanEnterChapter(
@@ -351,10 +326,8 @@ void Character::SetChapter(const int chapter)
 {
   assert(chapter != -1);
   assert(CanEnterChapter(m_chapters, chapter));
-  //assert(std::find(std::begin(m_chapters),std::end(m_chapters),chapter) == std::end(m_chapters));
   m_chapters.push_back(chapter);
   m_observer->CharacterChanged(*this);
-
 }
 
 std::string Character::ShowInventory()

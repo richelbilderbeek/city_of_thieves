@@ -806,4 +806,10 @@ BOOST_AUTO_TEST_CASE(gold_never_becomes_negative)
   BOOST_CHECK_EQUAL(c.GetGold(), 0);
 }
 
+/// An unknown keyword in a story file gives a clear error, also in release versions
+BOOST_AUTO_TEST_CASE(unknown_keyword_in_a_chapter_is_an_error)
+{
+  BOOST_CHECK_THROW(Chapter(1, "You are here. @ normal nonsense 123"), std::runtime_error);
+}
+
 #pragma GCC diagnostic pop

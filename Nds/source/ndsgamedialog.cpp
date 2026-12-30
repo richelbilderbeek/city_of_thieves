@@ -20,7 +20,7 @@
 #include "dice.h"
 #include "ZanbarBoneBackground.h"
 
-NdsGameDialog::NdsGameDialog(const int argc, char* argv[])
+NdsGameDialog::NdsGameDialog(const int /* argc */, char* /* argv */[])
   : m_key_pressed{-1},
     m_options{},
     m_screen_bottom{}
@@ -37,59 +37,12 @@ NdsGameDialog::NdsGameDialog(const int argc, char* argv[])
 
   consoleSelect(&m_screen_bottom);
 
-  const Helper h;
-
-  if (m_verbose) { h.CoutNl("Console mode initialized"); }
-
-  if (m_verbose)
-  {
-    h.CoutNl("Test waiting: wait 1 second");
-    h.Wait(1.0, m_verbose);
-  }
-
-  if (m_verbose)
-  {
-    std::stringstream s;
-    s << "argc:" << argc << '\n';
-    for (int i=0; i!=argc; ++i)
-    {
-      s << "argv[" << i << "]:" << std::string(argv[i]) << '\n';
-    }
-    Helper().CoutNl(s.str());
-  }
-
-  if (m_verbose) { Helper().CoutNl("Drawing Zandar Bone picture"); }
-
   ZanbarBoneBackground().Draw(VRAM_A,0,0);
-
-  if (m_verbose) { Helper().CoutNl("Done showing picture"); }
 }
 
-
-void NdsGameDialog::CharacterChanged(const Character &character)
+void NdsGameDialog::CharacterChanged(const Character& /* character */)
 {
   //Keep showing Zanbar Bone's head
-  /*
-  //The maximum x coordinat
-  const int maxx = 256;
-  //The maximum y coordinat
-  const int maxy = 192;
-  //The maximum R/G/B color value
-  const int max_color = 32;
-  //Counter for the scroll effect
-  int z = character.GetCondition();
-  for (int y=0; y!=maxy; ++y)
-  {
-    for (int x=0; x!=maxx; ++x)
-    {
-      VRAM_A[(y*maxx)+x]
-        = RGB15(
-          (x+z  ) % max_color,
-          (y+z  ) % max_color,
-          (x+y+z) % max_color);
-    }
-  }
-  */
 }
 
 std::string NdsGameDialog::IntToKey(const int i) const
@@ -114,8 +67,6 @@ std::string NdsGameDialog::IntToKey(const int i) const
 
 Option NdsGameDialog::RequestOption(const std::vector<Option>& options)
 {
-  if (m_verbose) { Helper().CoutNl(__func__); }
-
   swiWaitForVBlank();
 
   m_options = options;
@@ -159,9 +110,6 @@ void NdsGameDialog::ShowText(const std::string& text)
   // Human:
   double wait_character_msec{2500.0};
 
-  //Debug
-  //double wait_character_msec{0.01};
-
   const std::string lines = Helper().StrToLines(text,GetNumberOfCharsPerLine());
   for (const char c: lines)
   {
@@ -170,7 +118,7 @@ void NdsGameDialog::ShowText(const std::string& text)
     if (keys_down) { wait_character_msec = 0.0; }
 
     Helper().Cout(c);
-    Helper().Wait(wait_character_msec, m_verbose);
+    Helper().Wait(wait_character_msec);
   }
 }
 
@@ -207,7 +155,6 @@ void NdsGameDialog::ProcessEvents()
 
   swiWaitForVBlank();
 }
-
 
 void NdsGameDialog::Wait()
 {

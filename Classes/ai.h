@@ -63,7 +63,6 @@ struct Ai final : public Observer
   Option RequestOption(const std::vector<Option>& options) override;
   void ShowText(const std::string& text) override;
   void Wait() override;
-
 };
 
 /// Let an AI try to solve the game in at most max_n_games games

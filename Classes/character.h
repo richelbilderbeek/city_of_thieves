@@ -41,7 +41,6 @@ struct Character
   bool GetAutoAttack() const noexcept { return m_auto_attack; }
   const std::vector<int>& GetChapters() const noexcept { return m_chapters; }
   int GetCondition() const noexcept { return m_condition; }
-  //int GetCurrentChapter() const noexcept { return m_chapters.back(); }
   const auto& GetFought() const noexcept { return m_fought; }
 
   ///The number of monsters defeated, where monsters with the same name are counted each time
@@ -87,8 +86,6 @@ struct Character
   Observer * m_observer;
   int m_provisions;
   int m_skill;
-
-  static const bool m_verbose{false};
 };
 
 bool operator==(const Character& lhs, const Character& rhs);
@@ -104,6 +101,5 @@ int GetCurrentChapter(const Character& c) noexcept;
 bool HasItem(const Character& c, const Item item) noexcept;
 
 bool IsDead(const Character& c) noexcept;
-
 
 #endif // CHARACTER_H

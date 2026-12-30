@@ -45,14 +45,13 @@ struct Helper
   ///Replace 'two_words' by 'two words'
   std::string ToPretty(std::string s) const;
 
-
   std::string ToStr(const int i) const;
 
   ///Trim leading and trailing whitespace
   //From http://www.richelbilderbeek.nl/CppTrim.htm
   std::string Trim(const std::string& s) const;
 
-  void Wait(const double n_secs, const bool verbose = false) const noexcept;
+  void Wait(const double n_secs) const noexcept;
 };
 
 #endif // HELPER_H

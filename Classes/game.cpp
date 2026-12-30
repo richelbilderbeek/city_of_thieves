@@ -22,7 +22,6 @@ Game::Game(
 )
   : Game(character)
 {
-  if (m_verbose) { std::clog << __func__ << std::endl; }
   Dice::Get()->SetSeed(rng_seed);
 }
 
@@ -33,7 +32,6 @@ Game::Game(const Character& character)
     m_has_won{false},
     m_observer{nullptr}
 {
-
 }
 
 void Game::DoChapter()
@@ -67,5 +65,4 @@ int Game::GetCurrentChapterNumber() const noexcept
 {
   return GetCurrentChapter(m_character);
 }
-
 

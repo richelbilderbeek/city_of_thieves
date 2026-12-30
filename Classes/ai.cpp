@@ -92,8 +92,6 @@ void Ai::CreateGraph() const noexcept
       {
         for (const auto& option: chapter.GetOptions().GetOptions())
         {
-          //No payoff
-          //f << i << "->" << option.GetNextChapter() << " [ label = \"Choice\"];\n";
           f << i << "->" << option.GetNextChapter() << " [ label = \""
             << GetPayoff(option.GetText()) <<  "\"];\n";
         }
@@ -114,7 +112,7 @@ void Ai::CreateGraph() const noexcept
     }
     catch (const std::logic_error&)
     {
-      //f << i << ": FAIL" << std::endl;
+      //Ignore chapters that do not exist
     }
   }
   f << "}\n";
@@ -170,29 +168,6 @@ double Ai::CalcFinalPayoff(const Character& character) const noexcept
     ,2.0)
   };
   if (GetCurrentChapter(character) == 400) { std::clog << "Finished game" << std::endl; }
-
-  /*
-  if (!character.HasItem(Item::black_pearls)) return 0.0;
-  //if (!character.HasItem(Item::potion_of_mind_control)) return 4.0;
-  if (!character.HasItem(Item::silver_arrow)) return 4.0;
-  if (!character.HasItem(Item::hags_hair)) return 16.0;
-  if (!character.HasItem(Item::lotus_flower)) return 64.0;
-  if (!character.HasItem(Item::tattoo)) return 256.0;
-  if (!GetCurrentChapter(character) == 400) return 1024.0;
-  return 4096.0;
-  */
-  /*
-  const double final_payoff{
-    std::pow(
-        (character.HasItem(Item::black_pearls) ? 1.0 : 0.0)
-      + (character.HasItem(Item::lotus_flower) ? 1.0 : 0.0)
-      + (character.HasItem(Item::hags_hair)    ? 1.0 : 0.0)
-      + (character.HasItem(Item::tattoo)       ? 1.0 : 0.0)
-      + (character.HasItem(Item::silver_arrow) ? 1.0 : 0.0)
-      + (GetCurrentChapter(character) == 400  ? 1.0 : 0.0) //Won the game
-    ,2.0)
-  };
-  */
   return final_payoff;
 }
 
@@ -220,7 +195,6 @@ double Ai::GetPayoff(const std::string& option_text) const noexcept
 
 void Ai::SetFinalPayoff(const Payoff& final_payoff)
 {
-  const bool verbose{false};
   assert(!m_keys.empty());
   double weight{1.0};
   for (int i=0; ; ++i)
@@ -233,13 +207,6 @@ void Ai::SetFinalPayoff(const Payoff& final_payoff)
       current_key_payoff + (weight * (final_payoff - current_key_payoff))
     };
     assert(Helper().IsBetween(new_chapter_payoff,current_key_payoff,final_payoff));
-    if (verbose)
-    {
-      std::clog << "Assign payoff to key: " << key << std::endl;
-      std::clog << " * Final payoff: " << final_payoff << std::endl;
-      std::clog << " * Previous payoff: " << current_key_payoff << std::endl;
-      std::clog << " * New payoff: " << new_chapter_payoff << std::endl;
-    }
     SetPayoff(key,new_chapter_payoff);
     m_keys.pop_back();
     if (m_keys.empty()) break;
@@ -279,8 +246,6 @@ void Ai::Start(const int max_n_games)
     m_game = &game; /// !OCLINT game is only used in scope
 
     game.SetObserver(this);
-
-    //game.SetChapter(259);
 
     while (1)
     {

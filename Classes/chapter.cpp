@@ -1,11 +1,14 @@
 #include "chapter.h"
 
+#include <algorithm>
 #include <cassert>
+#include <cctype>
 #include <cstdlib>
 #include <iterator>
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
+#include <utility>
 
 #include "ai.h"
 #include "dice.h"
@@ -13,7 +16,6 @@
 #include "helper.h"
 
 namespace {
-
 ///Read the text of a chapter of the actual game
 std::string ReadChapterText(const int chapter_number)
 {
@@ -33,12 +35,39 @@ std::string ReadChapterText(const int chapter_number)
   #endif
 }
 
+///Read 'goto' and the chapter it leads to
+int ReadGoto(std::stringstream& s)
+{
+  const std::string word{Helper().ReadString(s)};
+  assert(word == "goto");
+  const int chapter{Helper().ReadInt(s)};
+  assert(chapter > 1);
+  return chapter;
+}
+
+///Read a consequence, such as 'change gold -1 goto 123' or only 'goto 123'
+Consequence ReadConsequenceWithGoto(std::stringstream& s)
+{
+  Consequence consequence;
+  const auto start = s.tellg();
+  if (Helper().ReadString(s) == "change") { consequence = ParseConsequence(s); }
+  else { s.seekg(start); }
+  consequence.SetNextChapter(ReadGoto(s));
+  return consequence;
+}
+
+std::string ReadNonEmptyText(std::stringstream& s)
+{
+  const std::string text{Helper().ReadText(s)};
+  assert(!text.empty());
+  return text;
+}
+
 } //~namespace
 
 Chapter::Chapter(const int chapter_number)
   : Chapter(chapter_number, ReadChapterText(chapter_number))
 {
-
 }
 
 Chapter::Chapter(const int chapter_number, const std::string& chapter_text)
@@ -59,13 +88,9 @@ Chapter::Chapter(const int chapter_number, const std::string& chapter_text)
     m_pill_game_chapter{*this},
     m_shop_chapter{this},
     m_skill_chapter{*this},
-    m_text{},
-    m_verbose{false}
+    m_text{}
 {
-  if (m_verbose) { std::clog << __func__ << std::endl; }
-  Helper h;
-
-  if (m_verbose) { std::clog << __func__ << std::endl; }
+  const Helper h;
 
   std::stringstream s;
   s << chapter_text << " ";
@@ -74,216 +99,181 @@ Chapter::Chapter(const int chapter_number, const std::string& chapter_text)
 
   m_chapter_type = ReadChapterType(s);
 
-  switch (m_chapter_type)
-  {
-    case ChapterType::game_lost: return;
-    case ChapterType::game_won: return;
-    default: break;
-  }
+  if (m_chapter_type == ChapterType::game_lost || m_chapter_type == ChapterType::game_won) { return; }
 
   while (!s.eof())
   {
-    const std::string str{h.ReadString(s)};
-    if (str.empty())
-    {
-      break;
-    }
-    else if (str == "attack_strength")
-    {
-      GetFighting().SetAttackStrengthChange(h.ReadInt(s));
-    }
-    else if (str == "Bye" || str == "bye")
-    {
-      m_bye_text = h.ReadText(s);
-    }
-    else if (str == "Change" || str == "change")
-    {
-      m_consequence.Add(ParseConsequence(s));
-    }
-    else if (str == "Escape" || str == "escape")
-    {
-      GetFighting().SetRoundsToEscape(h.ReadInt(s));
-      GetFighting().SetEscapeToChapter(h.ReadInt(s));
-    }
-    else if (str == "Fight_both" || str == "fight_both")
-    {
-      GetFighting().SetFightSequentially(false);
-    }
-    else if (str == "Luck" || str == "luck")
-    {
-      assert(this->m_chapter_type == ChapterType::test_your_luck);
-      const std::string luck_text{h.ReadText(s)};
-      assert(!luck_text.empty());
-      GetLuck().SetLuckText(luck_text);
-      const std::string goto_str{h.ReadString(s)};
-      assert(goto_str == "goto");
-      const int luck_chapter{h.ReadInt(s)};
-      assert(luck_chapter > 1);
-      GetLuck().SetLuckChapter(luck_chapter);
-    }
-    else if (str == "max_rounds")
-    {
-      const int max_rounds{h.ReadInt(s)};
-      GetFighting().SetMaxRounds(max_rounds, h.ReadInt(s));
-    }
-    else if (str == "Monster" || str == "monster")
-    {
-      this->m_chapter_type = ChapterType::fight;
-      const Monster monster{ParseMonster(s)};
-      GetFighting().AddMonster(monster);
-    }
-    else if (str == "Next_chapter" || str == "goto")
-    {
-      m_consequence.SetNextChapter(h.ReadInt(s));
-    }
-    else if (str == "No_luck" || str == "no_luck")
-    {
-      assert(this->m_chapter_type == ChapterType::test_your_luck);
-      //s << std::noskipws; //Obligatory
-      //Parse(s,' '); //You expect a space after a word
-      const std::string no_luck_text{h.ReadText(s)};
-      assert(!no_luck_text.empty());
-      GetLuck().SetNoLuckText(no_luck_text);
-      const std::string then{h.ReadString(s)};
-      if (then == "change")
-      {
-        const Consequence no_luck_consequence{ParseConsequence(s)};
-        GetLuck().SetNoLuckConsequence(no_luck_consequence);
-        const std::string goto_str{h.ReadString(s)};
-        assert(goto_str == "goto");
-      }
-      else
-      {
-        assert(then == "goto");
-      }
-      const int no_luck_chapter{h.ReadInt(s)};
-      assert(no_luck_chapter > 1);
-      GetLuck().SetNoLuckChapter(no_luck_chapter);
-    }
-    else if (str == "No_skill" || str == "no_skill")
-    {
-      assert(this->m_chapter_type == ChapterType::test_your_skill);
-      //Parse(s,' '); //You expect a space after a word
-      const std::string no_skill_text{h.ReadText(s)};
-      assert(!no_skill_text.empty());
-      GetSkill().SetNoSkillText(no_skill_text);
-      const std::string then_str{h.ReadString(s)};
-      Consequence consequence;
-      if (then_str == "goto")
-      {
-        consequence.SetNextChapter(h.ReadInt(s));
-      }
-      else
-      {
-        assert(then_str == "change");
-        consequence = ParseConsequence(s);
-        //Also read goto
-        const std::string goto_str{h.ReadString(s)};
-        assert(goto_str == "goto");
-        consequence.SetNextChapter(h.ReadInt(s));
-      }
-      GetSkill().SetNoSkillConsequence(consequence);
-    }
-    else if (str == "Option" || str == "option")
-    {
-      const std::string option_text{h.ReadText(s)};
-      const std::string t{h.ReadString(s)};
-      if (t == "if")
-      {
-        const Condition condition{ParseCondition(s)};
-
-        const std::string then_str{h.ReadString(s)};
-        Consequence consequence;
-        if (then_str == "goto")
-        {
-          consequence.SetNextChapter(h.ReadInt(s));
-        }
-        else
-        {
-          assert(then_str == "change");
-          consequence = ParseConsequence(s);
-          //Also read goto
-          const std::string goto_str{h.ReadString(s)};
-          assert(goto_str == "goto");
-          consequence.SetNextChapter(h.ReadInt(s));
-        }
-        Option option(option_text,consequence);
-        option.SetCondition(condition);
-        GetOptions().AddOption(option);
-      }
-      else if (t == "ifnot")
-      {
-        Condition condition;
-        const std::string what{h.ReadString(s)};
-        assert(IsItem(what));
-        condition.AddItemNotNeeded(ToItem(what));
-        const std::string str_goto{h.ReadString(s)};
-        assert(str_goto == "goto");
-        Consequence consequence;
-        consequence.SetNextChapter(h.ReadInt(s));
-        Option option(option_text,consequence);
-        option.SetCondition(condition);
-        GetOptions().AddOption(option);
-      }
-      else
-      {
-        assert(t == "goto");
-        Consequence consequence;
-        consequence.SetNextChapter(h.ReadInt(s));
-        const Option option(option_text,consequence);
-        GetOptions().AddOption(option);
-      }
-    }
-    else if (str == "Random_monsters" || str == "random_monsters")
-    {
-      std::vector<Monster> monsters{ParseMonsters(s)};
-      m_chapter_type = ChapterType::fight;
-      const int which_monster_index{Dice::Get()->Throw() - 1};
-      assert(which_monster_index >= 0);
-      assert(which_monster_index < static_cast<int>(monsters.size()));
-      const Monster monster{monsters[which_monster_index]};
-      m_fighting_chapter.SetRandomMonster(monster, which_monster_index);
-    }
-    else if (str == "Sell_items" || str == "sell_items")
-    {
-      assert(this->m_chapter_type == ChapterType::pawn_shop);
-      //m_chapter_type = ChapterType::pawn_shop;
-      m_pawn_shop_chapter = ParsePawnShopChapter(s,this);
-    }
-    else if (str == "Shop_items" || str == "shop_items")
-    {
-      assert(this->m_chapter_type == ChapterType::shop);
-      //m_chapter_type = ChapterType::shop;
-      m_shop_chapter = ParseShopChapter(s,this);
-    }
-    else
-    {
-      assert(str == "Skill" || str == "skill");
-      assert(this->m_chapter_type == ChapterType::test_your_skill);
-      this->m_chapter_type = ChapterType::test_your_skill;
-      //Parse(s,' '); //You expect a space after a word
-      const std::string skill_text{h.ReadText(s)};
-      assert(!skill_text.empty());
-      GetSkill().SetSkillText(skill_text);
-      const std::string then_str{h.ReadString(s)};
-      assert(then_str == "goto");
-      Consequence consequence;
-      consequence.SetNextChapter(h.ReadInt(s));
-      GetSkill().SetSkillConsequence(consequence);
-    }
+    const std::string keyword{h.ReadString(s)};
+    if (keyword.empty()) { break; }
+    ParseKeyword(keyword, s);
   }
+}
 
+void Chapter::ParseKeyword(std::string keyword, std::stringstream& s)
+{
+  using Parser = void (Chapter::*)(std::stringstream&);
+  static constexpr std::pair<const char*, Parser> parsers[]{
+    { "attack_strength", &Chapter::ParseAttackStrength },
+    { "bye", &Chapter::ParseBye },
+    { "change", &Chapter::ParseChange },
+    { "escape", &Chapter::ParseEscape },
+    { "fight_both", &Chapter::ParseFightBoth },
+    { "goto", &Chapter::ParseGoto },
+    { "luck", &Chapter::ParseLuck },
+    { "max_rounds", &Chapter::ParseMaxRounds },
+    { "monster", &Chapter::ParseSingleMonster },
+    { "next_chapter", &Chapter::ParseGoto },
+    { "no_luck", &Chapter::ParseNoLuck },
+    { "no_skill", &Chapter::ParseNoSkill },
+    { "option", &Chapter::ParseOption },
+    { "random_monsters", &Chapter::ParseRandomMonsters },
+    { "sell_items", &Chapter::ParseSellItems },
+    { "shop_items", &Chapter::ParseShopItems },
+    { "skill", &Chapter::ParseSkill }
+  };
+  //A keyword may start with an uppercase character
+  keyword[0] = static_cast<char>(std::tolower(keyword[0]));
+  const auto parser = std::find_if(std::begin(parsers), std::end(parsers),
+    [&keyword](const auto& p) { return keyword == p.first; }
+  );
+  if (parser == std::end(parsers))
+  {
+    throw std::runtime_error(
+      "ERROR: unknown keyword '" + keyword + "' in chapter " + Helper().ToStr(m_chapter_number)
+    );
+  }
+  (this->*(parser->second))(s);
+}
+
+void Chapter::ParseAttackStrength(std::stringstream& s)
+{
+  GetFighting().SetAttackStrengthChange(Helper().ReadInt(s));
+}
+
+void Chapter::ParseBye(std::stringstream& s)
+{
+  m_bye_text = Helper().ReadText(s);
+}
+
+void Chapter::ParseChange(std::stringstream& s)
+{
+  m_consequence.Add(ParseConsequence(s));
+}
+
+void Chapter::ParseEscape(std::stringstream& s)
+{
+  GetFighting().SetRoundsToEscape(Helper().ReadInt(s));
+  GetFighting().SetEscapeToChapter(Helper().ReadInt(s));
+}
+
+void Chapter::ParseFightBoth(std::stringstream& /* s */)
+{
+  GetFighting().SetFightSequentially(false);
+}
+
+void Chapter::ParseGoto(std::stringstream& s)
+{
+  m_consequence.SetNextChapter(Helper().ReadInt(s));
+}
+
+void Chapter::ParseLuck(std::stringstream& s)
+{
+  assert(m_chapter_type == ChapterType::test_your_luck);
+  GetLuck().SetLuckText(ReadNonEmptyText(s));
+  GetLuck().SetLuckChapter(ReadGoto(s));
+}
+
+void Chapter::ParseMaxRounds(std::stringstream& s)
+{
+  const int max_rounds{Helper().ReadInt(s)};
+  GetFighting().SetMaxRounds(max_rounds, Helper().ReadInt(s));
+}
+
+void Chapter::ParseNoLuck(std::stringstream& s)
+{
+  assert(m_chapter_type == ChapterType::test_your_luck);
+  GetLuck().SetNoLuckText(ReadNonEmptyText(s));
+  GetLuck().SetNoLuckConsequence(ReadConsequenceWithGoto(s));
+}
+
+void Chapter::ParseNoSkill(std::stringstream& s)
+{
+  assert(m_chapter_type == ChapterType::test_your_skill);
+  GetSkill().SetNoSkillText(ReadNonEmptyText(s));
+  GetSkill().SetNoSkillConsequence(ReadConsequenceWithGoto(s));
+}
+
+void Chapter::ParseOption(std::stringstream& s)
+{
+  const Helper h;
+  const std::string text{h.ReadText(s)};
+
+  //Read the word without using it up, as it can be the start of the consequence
+  const auto start = s.tellg();
+  const std::string word{h.ReadString(s)};
+  Condition condition;
+  if (word == "if")
+  {
+    condition = ParseCondition(s);
+  }
+  else if (word == "ifnot")
+  {
+    const std::string item_name{h.ReadString(s)};
+    assert(IsItem(item_name));
+    condition.AddItemNotNeeded(ToItem(item_name));
+  }
+  else
+  {
+    s.seekg(start);
+  }
+  Option option(text, ReadConsequenceWithGoto(s));
+  option.SetCondition(condition);
+  GetOptions().AddOption(option);
+}
+
+void Chapter::ParseRandomMonsters(std::stringstream& s)
+{
+  const std::vector<Monster> monsters{ParseMonsters(s)};
+  m_chapter_type = ChapterType::fight;
+  const int which_monster_index{Dice::Get()->Throw() - 1};
+  assert(which_monster_index >= 0);
+  assert(which_monster_index < static_cast<int>(monsters.size()));
+  m_fighting_chapter.SetRandomMonster(monsters[which_monster_index], which_monster_index);
+}
+
+void Chapter::ParseSellItems(std::stringstream& s)
+{
+  assert(m_chapter_type == ChapterType::pawn_shop);
+  m_pawn_shop_chapter = ParsePawnShopChapter(s, this);
+}
+
+void Chapter::ParseShopItems(std::stringstream& s)
+{
+  assert(m_chapter_type == ChapterType::shop);
+  m_shop_chapter = ParseShopChapter(s, this);
+}
+
+void Chapter::ParseSingleMonster(std::stringstream& s)
+{
+  m_chapter_type = ChapterType::fight;
+  GetFighting().AddMonster(ParseMonster(s));
+}
+
+void Chapter::ParseSkill(std::stringstream& s)
+{
+  assert(m_chapter_type == ChapterType::test_your_skill);
+  GetSkill().SetSkillText(ReadNonEmptyText(s));
+  Consequence consequence;
+  consequence.SetNextChapter(ReadGoto(s));
+  GetSkill().SetSkillConsequence(consequence);
 }
 
 void Chapter::Do(Character& character) const
 {
-  if (m_verbose) { std::clog << __func__ << std::endl; }
   Helper h;
 
   assert(m_observer);
   character.SetObserver(m_observer);
-
-  if (m_verbose) { std::clog << "The first text comes now" << std::endl; }
 
   ShowText("\n");
 
@@ -293,8 +283,6 @@ void Chapter::Do(Character& character) const
 
   //Display the text line by line
   ShowText(m_text + "\n");
-
-  if (m_verbose) { std::clog << "The first text has been" << std::endl; }
 
   //When there are options, resting is one of these.
   const bool is_last_chapter{
@@ -337,19 +325,13 @@ void Chapter::Do(Character& character) const
     assert(!GetOptions().GetValidOptions(character).empty());
     while (1)
     {
-      if (m_verbose) { std::clog << "Let the use choose a valid option" << std::endl; }
-
       auto options = GetOptions().GetValidOptions(character);
 
       //Also when the story has only one option
       AddRestOptions(options, character);
 
-      if (m_verbose) { std::clog << "Do the request" << std::endl; }
-
       SetQuestion( { QuestionType::chapter } );
       const auto chosen = RequestOption(options);
-
-      if (m_verbose) { std::clog << "Done the request" << std::endl; }
 
       ShowText("\n");
       if (DoRestOption(chosen, character)) { continue; }
@@ -490,8 +472,6 @@ bool Chapter::ShowsText() const
 
 void Chapter::ShowText(const std::string& text) const
 {
-  if (m_verbose) { Helper().CoutNl(__func__); }
-
   assert(m_observer);
   m_observer->ShowText(text);
 }

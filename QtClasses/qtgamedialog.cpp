@@ -162,19 +162,12 @@ void QtGameDialog::CharacterChanged(const Character &character)
     ).c_str()
   );
   ui->list_items->clear();
+  for (const auto item: character.GetItems())
   {
-    //std::stringstream text;
-    //text << "Items:\n";
-    for (const auto item: character.GetItems())
+    if (static_cast<int>(item) < 100)
     {
-      if (static_cast<int>(item) < 100)
-      {
-        ui->list_items->addItem(ToPrettyStr(item).c_str());
-        //text << " * " << ToPrettyStr(item) << "\n";
-      }
+      ui->list_items->addItem(ToPrettyStr(item).c_str());
     }
-    //std::string s{text.str()}; s.pop_back(); //Remove newline at end
-    //ui->label_items->setText(s.c_str());
   }
 }
 

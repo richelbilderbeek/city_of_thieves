@@ -13,14 +13,9 @@
 
 BOOST_AUTO_TEST_CASE(test_chapter)
 {
-  const bool verbose{false};
-  if (verbose) { std::clog << __func__ << std::endl; }
-
   Terminal d;
   d.SetAutoPlay(true);
   d.SetSilent(true);
-
-  if (verbose) { std::clog << "Sequential fight" << std::endl; }
   {
     const Chapter chapter(5);
     assert(chapter.GetType() == ChapterType::fight);
@@ -33,15 +28,10 @@ BOOST_AUTO_TEST_CASE(test_chapter)
 
     d.ConnectTo(chapter);
 
-    if (verbose) { std::clog << "Sequential fight, before do" << std::endl; }
-
     chapter.Do(character);
-
-    if (verbose) { std::clog << "Sequential fight, after do" << std::endl; }
 
     assert(character.HasFought(monster_name));
   }
-  if (verbose) { std::clog << "Chapter 326: Simulateous fight" << std::endl; }
   {
     const Chapter chapter(326);
     assert(!chapter.GetFighting().DoFightSequentially());
@@ -50,7 +40,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
 
     d.ConnectTo(chapter);
     chapter.Do(character);
-
   }
   //Chapter 323: blacksmith must attack with attack strength 3
   {
@@ -100,7 +89,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
 
     d.ConnectTo(chapter);
     chapter.Do(character);
-
   }
   //Chapter 223: pill game
   {
@@ -113,7 +101,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
 
     d.ConnectTo(chapter);
     chapter.Do(character);
-
   }
   //Chapter 378: ball game
   {
@@ -125,7 +112,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
 
     d.ConnectTo(chapter);
     chapter.Do(character);
-
   }
   //Chapter 1: options
   {
@@ -160,7 +146,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
 
     d.ConnectTo(chapter);
     chapter.Do(character);
-
 
     assert(character.GetLuck() > 0);
     assert(HasItem(character, Item::black_pearls));
@@ -199,7 +184,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
     d.ConnectTo(chapter);
     chapter.Do(character);
 
-
     assert(!HasItem(character, Item::shield));
     const int dex_after{character.GetSkill()};
     assert(dex_after < dex_before); //Due to losing shield
@@ -216,7 +200,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
     d.ConnectTo(chapter);
     chapter.Do(character);
 
-
     assert(!HasItem(character, Item::shield));
     const int dex_after{character.GetSkill()};
     assert(dex_after == dex_before - 1); //Due to losing shield
@@ -231,7 +214,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
 
     d.ConnectTo(chapter);
     chapter.Do(character);
-
 
     const int dex_after{character.GetSkill()};
     const int sta_after{character.GetCondition()};
@@ -257,7 +239,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
     d.ConnectTo(chapter);
     chapter.Do(character);
 
-
     assert(GetCurrentChapter(character) > -1);
   }
   //Chapter 18: Skill chapter must be parsed correctly
@@ -278,7 +259,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
     d.ConnectTo(chapter);
     chapter.Do(character);
 
-
     assert(GetCurrentChapter(character) > -1);
   }
   //Chapter 42: Must loose all provisions
@@ -289,7 +269,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
 
     d.ConnectTo(chapter);
     chapter.Do(character);
-
 
     assert(character.GetProvisions() == 0);
   }
@@ -302,7 +281,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
 
     d.ConnectTo(chapter);
     chapter.Do(character);
-
 
     const int n_items_after{static_cast<int>(character.GetItems().size())};
     const int gold_after{character.GetGold()};
@@ -317,7 +295,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
     d.ConnectTo(chapter);
     chapter.Do(character);
 
-
     const int n_items_after{static_cast<int>(character.GetItems().size())};
     assert(n_items_after == n_items_before - 2);
   }
@@ -330,7 +307,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
 
     d.ConnectTo(chapter);
     chapter.Do(character);
-
 
     assert(character.GetGold() == 0);
   }
@@ -371,7 +347,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
     assert(chapter.GetOptions().GetValidOptions(character).size() == 1);
     const int all_chapter{chapter.GetOptions().GetValidOptions(character)[0].GetNextChapter()};
     assert(not_all_chapter_1 != all_chapter);
-
   }
   //Chapter 53: Can only give if something silver, with direct consequence
   {
@@ -383,7 +358,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
 
     d.ConnectTo(chapter);
     chapter.Do(character);
-
 
     //WHat is the test?
   }
@@ -420,7 +394,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
     d.ConnectTo(chapter);
     chapter.Do(character); //Buy everything
 
-
     const int n_items_after{static_cast<int>(character.GetItems().size())};
     assert(n_items_after > n_items_before);
   }
@@ -437,7 +410,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
     d.ConnectTo(chapter);
     chapter.Do(character);
 
-
     const int n_items_after_again{static_cast<int>(character.GetItems().size())};
     assert(n_items_after_again == n_items_before); //Sold everything
   }
@@ -450,9 +422,7 @@ BOOST_AUTO_TEST_CASE(test_chapter)
 
     d.ConnectTo(chapter);
     chapter.Do(character);
-
   }
-
 
   //Chapter 392: Lizardine has fiery breath
   {
@@ -500,7 +470,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
 
     d.ConnectTo(fight_chapter);
     fight_chapter.Do(character);
-
 
     const std::string s{character.ShowInventory()};
     assert(!s.empty());
@@ -572,10 +541,6 @@ BOOST_AUTO_TEST_CASE(test_chapter)
         {
           f << i << ": incorrect Next_chapter" << std::endl;
         }
-        else
-        {
-          //f << i << ": OK" << std::endl;
-        }
       }
       catch (std::logic_error& e)
       {
@@ -583,7 +548,7 @@ BOOST_AUTO_TEST_CASE(test_chapter)
       }
       catch (std::runtime_error& e)
       {
-        //f << i << ": not present" << std::endl;
+        //Ignore chapters that do not exist
       }
     }
   }

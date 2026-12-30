@@ -42,7 +42,6 @@ Terminal::Terminal()
     m_wait_suspense{0.5}
 #endif
 {
-  if (m_verbose) { std::clog << __func__ << std::endl; }
 }
 
 void Terminal::ConnectTo(const Chapter& chapter)
@@ -137,7 +136,6 @@ int Terminal::SlotRequestInput(const std::vector<int>& valid_inputs)
 
 void Terminal::ShowText(const std::string& text)
 {
-  if (m_verbose) { std::clog << "Terminal::ShowText: showing " << text << std::endl; }
   if (m_silent) return;
 
   const std::string lines = Helper().StrToLines(text,GetNumberOfCharsPerLine());

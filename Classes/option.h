@@ -36,13 +36,11 @@ struct Option
 
   void SetCondition(const Condition& condition);
 
-
   private:
   Condition m_condition;
   Consequence m_consequence;
   std::string m_text;
 };
-
 
 Option CreateContinueOption();
 Option CreateDrinkPotionOption();

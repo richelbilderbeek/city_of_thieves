@@ -19,7 +19,6 @@ private:
 
   int m_key_pressed;
 
-
   std::vector<Option> m_options;
 
   PrintConsole m_screen_bottom;
@@ -40,8 +39,6 @@ private:
   void ProcessEvents();
 
   void UpdateStats();
-
-  static const bool m_verbose{false};
 };
 
 #endif // NDSGAMEDIALOG_H

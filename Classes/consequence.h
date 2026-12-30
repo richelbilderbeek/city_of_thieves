@@ -106,6 +106,4 @@ Consequence ParseConsequence(std::stringstream& s);
 
 bool operator==(const Consequence& lhs, const Consequence& rhs) noexcept;
 
-
-
 #endif // CONSEQUENCE_H

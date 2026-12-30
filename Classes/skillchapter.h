@@ -34,7 +34,6 @@ struct SkillChapter
   std::string m_skill_text;
   Consequence m_no_skill_consequence;
   std::string m_no_skill_text;
-
 };
 
 #endif // SKILLCHAPTER_H

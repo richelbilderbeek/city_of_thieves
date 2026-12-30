@@ -44,10 +44,6 @@ BOOST_AUTO_TEST_CASE(character_operator_minus)
   const Character a(skill, condition, luck, initial_item, auto_attack);
   const Character b(skill, condition, luck, initial_item, auto_attack);
   assert(a == b);
-  //const Character delta{b - a};
-  //assert(delta.GetInitialCondition() == 0);
-  //assert(delta.GetInitialLuck() == 0);
-  //assert(delta.GetInitialSkill() == 0);
 }
 
 BOOST_AUTO_TEST_CASE(TestGetBestCharacter)
