@@ -69,3 +69,7 @@ web_console_*.png
 
 # Singularity containers
 *.sif
+
+# Graph of all chapters, as created by the game. The one of the website is in docs/misc
+/Graph.dot
+/Graph.png

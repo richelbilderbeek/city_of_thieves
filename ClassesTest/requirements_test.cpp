@@ -378,6 +378,20 @@ BOOST_AUTO_TEST_CASE(runtime_speed_profile_has_a_plot)
   BOOST_CHECK(Contains(script, "Time (ms)"));
 }
 
+/// Tests R17.1: The game provides a page called 'Solution' that provides at least 1 solution
+BOOST_AUTO_TEST_CASE(website_has_a_solution)
+{
+  BOOST_CHECK(Contains(Read("zensical.toml"), "misc/solution.md"));
+  const std::string page{Read("docs/misc/solution.md")};
+  BOOST_CHECK(Contains(page, "# Solution\n"));
+  // The page has the same chapters as the walkthrough, up to the last chapter
+  std::vector<int> chapters;
+  for (const auto& chapter: FindAll(page, "\n\\| ([0-9]+) \\|")) { chapters.push_back(std::stoi(chapter)); }
+  BOOST_CHECK(chapters == GetWalkthroughForProfile().Run().GetChapters());
+  BOOST_REQUIRE(!chapters.empty());
+  BOOST_CHECK_EQUAL(chapters.back(), 400);
+}
+
 /// Tests R3.1: There is a console version
 /// Tests R3.2: There is a desktop version, which starts at full screen
 /// Tests R3.3: There is a Nintendo DS version

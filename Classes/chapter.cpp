@@ -502,7 +502,7 @@ std::string SummarizeChapter(const int chapter_number)
     case 26: return "Won pubfight";
     case 27: return "May play deadly game";
     case 28: return "Fought the rats";
-    case 29: return "On matrass";
+    case 29: return "On mattress";
     case 30: return "Halfway Stable Street";
     case 31: return "On the Catfish Bridge";
     case 32: return "She bites";
@@ -608,7 +608,7 @@ std::string SummarizeChapter(const int chapter_number)
     case 145: return "May buy flowers";
     case 146: return "May use skeleton key";
     case 147: return "16 gold and green liquid";
-    case 148: return "Loose 1 gold or item";
+    case 148: return "Lose 1 gold or item";
     case 149: return "Poison damage";
     case 150: return "There is no Pepper Street";
     case 151: return "In jail";
@@ -654,7 +654,7 @@ std::string SummarizeChapter(const int chapter_number)
     case 201: return "Letter from Nicodemus";
     case 202: return "Taken prisoner";
     case 204: return "Scorpion scurries away";
-    case 205: return "Eery silence";
+    case 205: return "Eerie silence";
     case 208: return "Get 2 gold and garlic and knucklebones";
     case 209: return "Get 12 gold";
     case 211: return "Eat plum";

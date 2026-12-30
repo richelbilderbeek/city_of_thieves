@@ -208,3 +208,5 @@ Het
 Roversnest
 gprof
 timepoint
+traveller
+Graphviz

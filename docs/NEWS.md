@@ -13,6 +13,9 @@
 - Remove code that was never used
 - Add [#40](https://github.com/richelbilderbeek/city_of_thieves/issues/40):
   the website shows a [run-time speed profile](misc/runtime_speed_profile.md)
+- Add [#41](https://github.com/richelbilderbeek/city_of_thieves/issues/41):
+  the website shows [a solution](misc/solution.md)
+  and [a graph of all chapters](misc/graph.md)
 
 ## 2026-12-29: Version 1.11
 

@@ -5,6 +5,7 @@
 - [Contributor Covenant Code of Conduct](../CODE_OF_CONDUCT.md)
 - [Devlogs](../devlogs/README.md)
 - [External links](../external_links.md)
+- [Graph of all chapters](graph.md)
 - [Items](items.md)
 - [Map](map.md)
 - [NEWS](../NEWS.md)
@@ -12,4 +13,5 @@
 - [Running](../run.md)
 - [Run-time speed profile](runtime_speed_profile.md)
 - [Simulation](simulation.md)
+- [Solution](solution.md)
 - [Videos](../videos.md)

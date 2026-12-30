@@ -36,6 +36,7 @@ nav = [
       "devlogs/zombies.md",
     ]},
     "external_links.md",
+    "misc/graph.md",
     "misc/items.md",
     "misc/map.md",
     "NEWS.md",
@@ -43,6 +44,7 @@ nav = [
     "run.md",
     "misc/runtime_speed_profile.md",
     "misc/simulation.md",
+    "misc/solution.md",
     "videos.md",
   ]},
 ]
