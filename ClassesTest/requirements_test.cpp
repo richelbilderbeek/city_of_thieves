@@ -397,8 +397,48 @@ BOOST_AUTO_TEST_CASE(solution_finishes_the_game)
   // The website shows the same chapters
   const std::string page{Read("docs/misc/solution.md")};
   std::vector<int> chapters;
-  for (const auto& chapter: FindAll(page, "\n\\| ([0-9]+) \\|")) { chapters.push_back(std::stoi(chapter)); }
+  for (const auto& chapter: FindAll(page, "\n\\| \\[([0-9]+)\\]")) { chapters.push_back(std::stoi(chapter)); }
   BOOST_CHECK(chapters == GetWalkthroughForProfile().Run().GetChapters());
+}
+
+/// Tests R17.5: Whenever the website mentions a chapter (e.g. '201'), it provides a direct link to the
+/// text file of that chapter (e.g. `Files/201.txt`)
+BOOST_AUTO_TEST_CASE(website_links_to_each_chapter_it_mentions)
+{
+  const std::string files{"https://github.com/richelbilderbeek/city_of_thieves/blob/main/Files/"};
+  // A chapter without a link, such as 'chapter 201', 'chapters 18, 168 and 190' or a table's '| 201 |'.
+  // For the later ones in an enumeration, the ones before it are links
+  const std::regex no_link(
+    "[Cc]hapters?\\s+[0-9]|\\.txt\\)(,|,? and|,? or)\\s+[0-9]|\n\\| [0-9]+ \\|"
+  );
+  // A link to a chapter: the text must be the number of the file
+  const std::regex link(R"(\[([^\]]*)\]\([^)]*/Files/([0-9]+)\.txt\))");
+  int n_links{0};
+  for (const auto& entry: std::filesystem::recursive_directory_iterator("docs"))
+  {
+    if (entry.path().extension() != ".md") { continue; }
+    const std::string page{Read(entry.path().string())};
+    std::smatch match;
+    BOOST_CHECK_MESSAGE(!std::regex_search(page, match, no_link),
+      entry.path().string() + " has no link at '" + match.str() + "'"
+    );
+    for (auto i = std::sregex_iterator(std::begin(page), std::end(page), link);
+      i != std::sregex_iterator(); ++i)
+    {
+      ++n_links;
+      BOOST_CHECK_EQUAL((*i)[1], (*i)[2]);
+      const std::string filename{"Files/" + (*i)[2].str() + ".txt"};
+      // Links to a chapter that has been removed go to an older version
+      BOOST_CHECK(std::filesystem::exists(filename) != !Contains((*i)[0], files));
+    }
+  }
+  BOOST_CHECK(n_links > 100);
+  // The graph of all chapters
+  const std::string graph{Read("docs/misc/graph.svg")};
+  for (int i = 1; i != 401; ++i)
+  {
+    BOOST_CHECK(Contains(graph, "\"" + files + std::to_string(i) + ".txt\""));
+  }
 }
 
 /// Tests R13.11: All files in `docs/misc`, except `README.md`, have a snake_case filename
