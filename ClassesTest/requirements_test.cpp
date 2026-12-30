@@ -399,8 +399,8 @@ BOOST_AUTO_TEST_CASE(text_is_wrapped)
 BOOST_AUTO_TEST_CASE(text_appears_by_character)
 {
   const std::regex waits(
-    "defined\\(__EMSCRIPTEN__\\)[^#]*m_wait_character_msec\\{0\\.0\\}[\\s\\S]*"
-    "#else\\s+m_wait_character_msec\\{0\\.05\\}"
+    "defined\\(__EMSCRIPTEN__\\)[^#]*m_wait_character_secs\\{0\\.0\\}[\\s\\S]*"
+    "#else\\s+m_wait_character_secs\\{0\\.05\\}"
   );
   BOOST_CHECK(std::regex_search(Read("Classes/terminal.cpp"), waits));
 }
@@ -517,6 +517,19 @@ BOOST_AUTO_TEST_CASE(singularity_container_is_at_the_github_container_registry)
   BOOST_CHECK(Contains(Read("docs/download.md"),
     "singularity pull oras://ghcr.io/richelbilderbeek/city_of_thieves:latest"
   ));
+}
+
+/// Tests R3.17: When the text of the story is displayed, this is slowed down to reading speed, with the
+/// goal to increase immersion
+BOOST_AUTO_TEST_CASE(text_is_shown_at_reading_speed)
+{
+  // The console version waits 0.05 seconds per character
+  BOOST_CHECK(Contains(Read("Classes/terminal.cpp"), "m_wait_character_secs{0.05}"));
+  BOOST_CHECK(Contains(Read("Classes/terminal.cpp"), "Helper().Wait(m_wait_character_secs);"));
+
+  // The desktop version waits 50 milliseconds per character
+  const std::regex desktop("#ifdef NDEBUG\\s+int n_msecs\\{50\\};[\\s\\S]*WaitForKey\\(n_msecs\\)");
+  BOOST_CHECK(std::regex_search(Read("QtClasses/qtgamedialog.cpp"), desktop));
 }
 
 /// Tests R4.5: Each new game has different dice rolls, except in debug versions

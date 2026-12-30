@@ -74,3 +74,14 @@ BOOST_AUTO_TEST_CASE(TestGetBestCharacter)
 }
 
 #pragma GCC diagnostic pop
+
+BOOST_AUTO_TEST_CASE(characters_with_a_different_initial_luck_are_different)
+{
+  // The current scores are the same, only the initial luck differs
+  const Character a(7, 20, 12, Item::luck_potion);
+  Character b(7, 20, 13, Item::luck_potion);
+  b.ChangeLuck(-1);
+  BOOST_REQUIRE_EQUAL(a.GetLuck(), b.GetLuck());
+  BOOST_CHECK(a == a);
+  BOOST_CHECK(!(a == b));
+}
