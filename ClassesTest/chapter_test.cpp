@@ -1,3 +1,4 @@
+#include <filesystem>
 #include <cassert>
 #include <fstream>
 #include <iostream>
@@ -529,28 +530,12 @@ BOOST_AUTO_TEST_CASE(test_chapter)
     assert(chapter.GetOptions().GetOptions()[option_index].GetCondition().GetGoldNeeded() == 1);
   }
 
-  //Parse chapters using Chapter
+  //Each chapter that has a text file can be read
+  for (int i=1; i!=450; ++i)
   {
-    std::ofstream f("TODO.txt");
-    for (int i=1; i!=450; ++i)
-    {
-      try
-      {
-        const Chapter chapter(i);
-        if (chapter.GetNextChapter() == 1)
-        {
-          f << i << ": incorrect Next_chapter" << std::endl;
-        }
-      }
-      catch (std::logic_error& e)
-      {
-        f << i << ": FAIL" << std::endl;
-      }
-      catch (std::runtime_error& e)
-      {
-        //Ignore chapters that do not exist
-      }
-    }
+    if (!std::filesystem::exists("Files/" + std::to_string(i) + ".txt")) { continue; }
+    const Chapter chapter(i);
+    BOOST_CHECK(chapter.GetNextChapter() != 1);
   }
 
   //Try all chapters
