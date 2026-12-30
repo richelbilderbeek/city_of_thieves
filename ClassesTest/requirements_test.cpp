@@ -10,6 +10,7 @@
 
 #include "getfile.h"
 #include "observer.h"
+#include "speedprofile.h"
 #include "terminal.h"
 
 // Boost.Test does not play well with -Weffc++
@@ -291,6 +292,90 @@ BOOST_AUTO_TEST_CASE(website_helps_users)
     BOOST_CHECK(!Read("docs/" + page).empty());
     BOOST_CHECK(Contains(navigation, page));
   }
+}
+
+/// Tests R16.1: The website has a page called 'Run-time speed profile', which shows where the game
+/// spends its time while it is played
+/// Tests R16.2: The page shows this by showing (1) how long the current version takes to calculate
+/// a chapter, (2) a flame graph for the current version, (3) a per-commit history of how long a
+/// chapter takes
+/// Tests R16.7: The page also shows a call graph
+BOOST_AUTO_TEST_CASE(website_has_a_runtime_speed_profile)
+{
+  BOOST_CHECK(Contains(Read("zensical.toml"), "misc/runtime_speed_profile.md"));
+  const std::string page{Read("docs/misc/runtime_speed_profile.md")};
+  BOOST_CHECK(Contains(page, "# Run-time speed profile\n"));
+  BOOST_CHECK(Contains(page, "\n## How long a chapter takes\n"));
+  BOOST_CHECK(Contains(page, "\n## Flame graph\n"));
+  BOOST_CHECK(Contains(page, "\n## History\n"));
+  BOOST_CHECK(Contains(page, "\n## Call graph\n"));
+  BOOST_CHECK(Contains(page, "<svg "));
+}
+
+/// Tests R16.3: How long a chapter takes is shown for the current version: the time for the
+/// average, median and slowest chapter. This is without the time that the text is shown and that
+/// the player thinks
+/// Tests R16.9: The profile is made by playing the route of the walkthrough, always with the same
+/// dice rolls, so that it does not give away how likely it is to win the game
+BOOST_AUTO_TEST_CASE(runtime_speed_profile_shows_how_long_a_chapter_takes)
+{
+  const auto durations = MeasureChapterDurations(3);
+  const auto chapters = GetWalkthroughForProfile().Run().GetChapters();
+  BOOST_CHECK_EQUAL(durations.size(), chapters.size());
+  for (const double duration: durations) { BOOST_CHECK(duration >= 0.0); }
+  BOOST_CHECK_EQUAL(
+    SummarizeChapterDurations( { 5.0, 1.0, 3.0 } ),
+    "Average chapter (ms): 3\nMedian chapter (ms): 3\nSlowest chapter (ms): 5\n"
+  );
+  // The same dice rolls result in the same route
+  BOOST_CHECK(chapters == GetWalkthroughForProfile().Run().GetChapters());
+}
+
+/// Tests R16.4: The page links to a table that is stored as a CSV file, called
+/// `runtime_speed_profiles.csv`. The table shows the commits that changed the run-time speed. The
+/// column names are 'Commit', 'Average chapter (ms)', 'Median chapter (ms)', 'Slowest chapter (ms)'
+/// and 'Commit message'
+BOOST_AUTO_TEST_CASE(runtime_speed_profile_has_a_history)
+{
+  const std::string page{Read("docs/misc/runtime_speed_profile.md")};
+  BOOST_CHECK(Contains(page, "(runtime_speed_profiles.csv)"));
+  const auto lines = ReadLines("docs/misc/runtime_speed_profiles.csv");
+  BOOST_REQUIRE(lines.size() >= 2);
+  BOOST_CHECK(StartsWith(lines[0],
+    "Commit,Average chapter (ms),Median chapter (ms),Slowest chapter (ms),Commit message"
+  ));
+}
+
+/// Tests R16.5: The page is updated by the CI script that builds the website, whenever the code
+/// changes
+BOOST_AUTO_TEST_CASE(runtime_speed_profile_is_updated_by_ci)
+{
+  const std::string build{Read(".github/workflows/check_online_versions.yaml")};
+  const auto profile = build.find("./scripts/create_runtime_speed_profile.sh");
+  BOOST_REQUIRE(profile != std::string::npos);
+  BOOST_CHECK(profile < build.find("zensical build"));
+  BOOST_CHECK(Contains(Read(".github/workflows/create_zensical_website.yaml"), "- 'Classes/**'"));
+}
+
+/// Tests R16.6: The table is displayed as a time plot, where each commit is a timepoint. The commit
+/// numbers are not visible. On the vertical axis it shows the time in milliseconds. Each of the
+/// three times (average, median and slowest) is shown by a differently colored line. The plot is
+/// created by a script
+/// Tests R16.8: The vertical axis of the plot goes up to the maximum time the calculation of a
+/// chapter can take, which is the 50 milliseconds in which one character of text is shown, so that
+/// the player never waits for it. This maximum is shown as a horizontal dashed line
+BOOST_AUTO_TEST_CASE(runtime_speed_profile_has_a_plot)
+{
+  BOOST_CHECK(Contains(Read("docs/misc/runtime_speed_profile.md"), "(runtime_speed_profiles.png)"));
+  BOOST_CHECK(std::filesystem::exists("docs/misc/runtime_speed_profiles.png"));
+  const std::string script{Read("scripts/create_runtime_speed_profile_plot.py")};
+  BOOST_CHECK(Contains(script, "\"Average chapter (ms)\""));
+  BOOST_CHECK(Contains(script, "\"Median chapter (ms)\""));
+  BOOST_CHECK(Contains(script, "\"Slowest chapter (ms)\""));
+  BOOST_CHECK(Contains(script, "MAX_CHAPTER_TIME = 50.0"));
+  BOOST_CHECK(Contains(script, "linestyle=\"--\""));
+  BOOST_CHECK(Contains(script, "set_xticks([])"));
+  BOOST_CHECK(Contains(script, "Time (ms)"));
 }
 
 /// Tests R3.1: There is a console version

@@ -1,6 +1,7 @@
 #include "terminal.h"
 #include "menudialog.h"
 #include "simulation.h"
+#include "speedprofile.h"
 
 #include <iostream>
 #include <stdexcept>
@@ -14,6 +15,12 @@ int main(int argc, char* argv[])
   {
     if (!arguments.empty())
     {
+      if (arguments[0] == "--profile")
+      {
+        const int n_games{1000};
+        std::cout << SummarizeChapterDurations(MeasureChapterDurations(n_games));
+        return 0;
+      }
       if (arguments[0] != "--simulate")
       {
         std::cerr << "ERROR: unknown argument '" << arguments[0] << "'\n";

@@ -32,6 +32,7 @@ SOURCES += \
     $$PWD/simulation.cpp \
     $$PWD/skill.cpp \
     $$PWD/skillchapter.cpp \
+    $$PWD/speedprofile.cpp \
     $$PWD/terminal.cpp \
     $$PWD/walkthrough.cpp \
     $$PWD/observer.cpp
@@ -68,6 +69,7 @@ HEADERS += \
     $$PWD/simulation.h \
     $$PWD/skill.h \
     $$PWD/skillchapter.h \
+    $$PWD/speedprofile.h \
     $$PWD/terminal.h \
     $$PWD/walkthrough.h \
     $$PWD/observer.h

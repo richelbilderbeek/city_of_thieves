@@ -17,12 +17,16 @@ on:
       - zensical.toml
       # The online versions of the game
       - 'Classes/**'
+      - 'Console/**'
       - 'Desktop/**'
       - 'Files/**'
       - 'QtClasses/**'
       - 'Web/**'
       - scripts/build_web.sh
       - scripts/build_web_desktop.sh
+      - scripts/create_runtime_speed_profile.sh
+      - scripts/create_runtime_speed_profile_page.py
+      - scripts/create_runtime_speed_profile_plot.py
       - scripts/test_web_versions.py
 
 permissions:

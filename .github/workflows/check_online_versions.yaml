@@ -46,7 +46,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
-      - run: pip install pillow playwright zensical
+      - run: pip install gprof2dot matplotlib pillow playwright zensical
+
+      # The history of the run-time speed is stored on the website.
+      # If it cannot be downloaded, the history starts anew
+      - name: Download the run-time speed history of the website
+        run: |
+          mkdir -p build/profile
+          curl --fail --silent --show-error --location \
+            https://richelbilderbeek.github.io/city_of_thieves/misc/runtime_speed_profiles.csv \
+            --output build/profile/runtime_speed_profiles.csv \
+            || rm -f build/profile/runtime_speed_profiles.csv
+      - run: sudo apt-get update && sudo apt-get install -y graphviz
+      - name: Create the run-time speed profile page
+        run: ./scripts/create_runtime_speed_profile.sh
+
       - run: playwright install --with-deps chromium
       - run: zensical build --clean --strict
 

@@ -11,6 +11,8 @@
 - Fix: characters that only differ in their initial luck are different
 - Split the code that reads a chapter into one function per keyword
 - Remove code that was never used
+- Add [#40](https://github.com/richelbilderbeek/city_of_thieves/issues/40):
+  the website shows a [run-time speed profile](misc/runtime_speed_profile.md)
 
 ## 2026-12-29: Version 1.11
 

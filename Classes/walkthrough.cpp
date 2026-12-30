@@ -27,14 +27,7 @@ int Walkthrough::GetNumberOfCharsPerLine() const noexcept
 
 Character Walkthrough::Run()
 {
-  while (1)
-  {
-    m_game.DoChapter();
-    if (m_game.HasWon() || m_game.HasLost()) break;
-    assert(m_game.GetCharacter().GetCondition() > 0);
-    assert(!IsDead(m_game.GetCharacter()));
-  }
-  assert(m_game.HasWon() || m_game.HasLost());
+  while (!IsDone()) { DoChapter(); }
   const Character final_character{m_game.GetCharacter()};
   return final_character;
 }

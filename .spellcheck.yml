@@ -17,6 +17,7 @@ matrix:
       - ':matches(code, pre)'
       - 'code'
       - 'pre'
+      - 'svg'
       - 'blockquote'
   sources:
   - 'docs/**/*.md'

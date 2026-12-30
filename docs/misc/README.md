@@ -10,5 +10,6 @@
 - [NEWS](../NEWS.md)
 - [Requirements](../requirements.md)
 - [Running](../run.md)
+- [Run-time speed profile](runtime_speed_profile.md)
 - [Simulation](simulation.md)
 - [Videos](../videos.md)

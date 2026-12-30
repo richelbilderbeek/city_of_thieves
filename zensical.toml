@@ -41,6 +41,7 @@ nav = [
     "NEWS.md",
     "requirements.md",
     "run.md",
+    "misc/runtime_speed_profile.md",
     "misc/simulation.md",
     "videos.md",
   ]},

@@ -23,6 +23,12 @@ struct Walkthrough final : public Observer
 
   int GetNumberOfCharsPerLine() const noexcept override;
 
+  /// Do the current chapter of the route
+  void DoChapter() { m_game.DoChapter(); }
+
+  /// Has the end of the route been reached?
+  bool IsDone() const noexcept { return m_game.HasWon() || m_game.HasLost(); }
+
   /// Run the route, get the change in character
   Character Run();
 
