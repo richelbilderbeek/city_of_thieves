@@ -87,15 +87,15 @@ BOOST_AUTO_TEST_CASE(graph_of_all_chapters_is_on_the_website)
   };
   Helper().CreateGraph();
   const std::string graph{read("Graph.dot")};
-  const std::string image{read("docs/misc/Graph.svg")};
+  const std::string image{read("docs/misc/graph.svg")};
   for (int i = 1; i != 401; ++i)
   {
     BOOST_CHECK(graph.find("\n" + std::to_string(i) + "[label=") != std::string::npos);
     BOOST_CHECK(image.find("<title>" + std::to_string(i) + "</title>") != std::string::npos);
   }
   // If this fails, the graph has changed: run ./scripts/update_graph.sh
-  BOOST_CHECK(graph == read("docs/misc/Graph.dot"));
-  BOOST_CHECK(read("docs/misc/graph.md").find("(Graph.svg)") != std::string::npos);
+  BOOST_CHECK(graph == read("docs/misc/graph.dot"));
+  BOOST_CHECK(read("docs/misc/graph.md").find("(graph.svg)") != std::string::npos);
   BOOST_CHECK(read("zensical.toml").find("misc/graph.md") != std::string::npos);
 }
 #pragma GCC diagnostic pop

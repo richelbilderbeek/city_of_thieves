@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <filesystem>
 #include <fstream>
+#include <iostream>
 #include <map>
 #include <regex>
 #include <set>
@@ -384,21 +385,39 @@ BOOST_AUTO_TEST_CASE(website_has_a_solution)
   BOOST_CHECK(Contains(Read("zensical.toml"), "misc/solution.md"));
   const std::string page{Read("docs/misc/solution.md")};
   BOOST_CHECK(Contains(page, "# Solution\n"));
-  // The page has the same chapters as the walkthrough, up to the last chapter
+}
+
+/// Tests R17.3: The game tests for a solution to work and finish the game
+/// Tests R17.4: The same solution is shown at the website
+BOOST_AUTO_TEST_CASE(solution_finishes_the_game)
+{
+  Walkthrough solution{GetWalkthroughForProfile()};
+  while (!solution.IsDone()) { solution.DoChapter(); }
+  BOOST_CHECK(solution.HasWon());
+  // The website shows the same chapters
+  const std::string page{Read("docs/misc/solution.md")};
   std::vector<int> chapters;
   for (const auto& chapter: FindAll(page, "\n\\| ([0-9]+) \\|")) { chapters.push_back(std::stoi(chapter)); }
   BOOST_CHECK(chapters == GetWalkthroughForProfile().Run().GetChapters());
-  BOOST_REQUIRE(!chapters.empty());
-  BOOST_CHECK_EQUAL(chapters.back(), 400);
+}
+
+/// Tests R13.11: All files in `docs/misc`, except `README.md`, have a snake_case filename
+BOOST_AUTO_TEST_CASE(files_in_misc_have_a_snake_case_filename)
+{
+  const std::regex snake_case("[a-z0-9]+(_[a-z0-9]+)*\\.[a-z0-9]+");
+  for (const auto& entry: std::filesystem::directory_iterator("docs/misc"))
+  {
+    const std::string filename{entry.path().filename().string()};
+    BOOST_CHECK_MESSAGE(filename == "README.md" || std::regex_match(filename, snake_case), filename);
+  }
 }
 
 /// Tests R3.1: There is a console version
 /// Tests R3.2: There is a desktop version, which starts at full screen
-/// Tests R3.3: There is a Nintendo DS version
 /// Tests R3.4: City of Thieves has two online playable versions: (1) the console version, (2) the desktop
 /// version. Both can be played in a browser, without installing anything
 /// Tests R3.5: All versions use the same game code and the same story
-BOOST_AUTO_TEST_CASE(there_are_four_versions)
+BOOST_AUTO_TEST_CASE(there_are_three_versions)
 {
   BOOST_CHECK(Contains(Read("Desktop/qtmain.cpp"), "Qt::WindowFullScreen"));
   BOOST_CHECK(Contains(Read("docs/play.md"), "src=\"play/game.html\""));
@@ -408,10 +427,8 @@ BOOST_AUTO_TEST_CASE(there_are_four_versions)
   {
     BOOST_CHECK(Contains(Read(file), "#include \"menudialog.h\""));
   }
-  for (const std::string file: { "QtClasses/qtgamedialog.cpp", "Nds/source/ndsgamedialog.cpp" })
-  {
-    BOOST_CHECK(Contains(Read(file), "\"menudialog.h\"") || Contains(Read(file), "\"game.h\""));
-  }
+  const std::string desktop{Read("QtClasses/qtgamedialog.cpp")};
+  BOOST_CHECK(Contains(desktop, "\"menudialog.h\"") || Contains(desktop, "\"game.h\""));
   for (const std::string file: { "Console/CityOfThievesConsole.pro", "Desktop/CityOfThievesDesktop.pro" })
   {
     BOOST_CHECK(Contains(Read(file), "include(../Classes/CityOfThievesConsole.pri)"));
@@ -472,17 +489,30 @@ BOOST_AUTO_TEST_CASE(website_describes_items_and_status_effects)
   BOOST_CHECK(get_items("Armour") == armour);
 }
 
-/// Tests R3.6: Text is wrapped at 80 characters per line, or at 31 characters per line on the Nintendo
-/// DS. The online console version wraps at the width of the screen instead, if that is narrower
+/// Tests R3.3: It is possible to quit the console version by pressing Ctrl+D or Ctrl+C. On Windows,
+/// this is Ctrl+Z followed by Enter, or Ctrl+C
+BOOST_AUTO_TEST_CASE(console_version_can_be_quit_by_keys)
+{
+  // Ctrl+D (Ctrl+Z and Enter on Windows) ends the input
+  std::istringstream no_input;
+  std::streambuf * const original{std::cin.rdbuf(no_input.rdbuf())};
+  Terminal terminal;
+  terminal.SetSilent(true);
+  BOOST_CHECK_THROW(terminal.SlotRequestInput( { 0, 1 } ), InputEnded);
+  std::cin.rdbuf(original);
+  std::cin.clear();
+  const std::string code{Read("Console/main.cpp")};
+  BOOST_CHECK(Contains(code, "catch (const InputEnded&)"));
+  // Ctrl+C stops any program that does not handle that signal itself
+  BOOST_CHECK(!Contains(code, "signal"));
+}
+
+/// Tests R3.6: Text is wrapped at 80 characters per line. The online console version wraps at the
+/// width of the screen instead, if that is narrower
 BOOST_AUTO_TEST_CASE(text_is_wrapped)
 {
   BOOST_CHECK_EQUAL(GetDefaultNumberOfCharsPerLine(), 80);
   BOOST_CHECK_EQUAL(Terminal().GetNumberOfCharsPerLine(), 80);
-  const std::regex both("#ifndef ARM9\\s+return 80;\\s+#else\\s+return 31;");
-  BOOST_CHECK(std::regex_search(Read("Classes/observer.cpp"), both));
-  BOOST_CHECK(Contains(Read("Nds/source/ndsgamedialog.h"),
-    "GetNumberOfCharsPerLine() const noexcept { return 31; }"
-  ));
   // Online, the web page wraps the text
   const std::regex online(
     "GetNumberOfCharsPerLine\\(\\) const noexcept\\s+\\{\\s+#ifdef __EMSCRIPTEN__[^#]*return 2000000000;"
