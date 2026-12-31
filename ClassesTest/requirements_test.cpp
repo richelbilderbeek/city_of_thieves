@@ -437,6 +437,14 @@ BOOST_AUTO_TEST_CASE(website_links_to_each_chapter_it_mentions)
       BOOST_CHECK(exists((*i)[3]));
     }
   }
+  // At the page with items, each number between brackets is a chapter
+  const std::string no_link_items{
+    "(?:\\(|, |(?:[Ss]tarts|[Ff]ound|[Ll]ost) at )([0-9]+)(?=[,). \n])"
+  };
+  for (const auto& chapter: FindAll(Read("docs/misc/items.md"), no_link_items))
+  {
+    BOOST_ERROR("The page with items mentions chapter " + chapter + " without a link");
+  }
   BOOST_CHECK(n_links > 100);
   // The graph of all chapters
   const std::string graph{Read("docs/misc/graph.svg")};
@@ -444,6 +452,51 @@ BOOST_AUTO_TEST_CASE(website_links_to_each_chapter_it_mentions)
   {
     BOOST_CHECK(Contains(graph, "\"" + files + std::to_string(i) + ".txt\""));
   }
+}
+
+/// Tests R17.6: The website has a page under 'Misc' called 'Encounters' that shows all chapters with
+/// their encounters, including the names and statuses of the monsters
+BOOST_AUTO_TEST_CASE(website_has_a_page_with_all_encounters)
+{
+  BOOST_CHECK(Contains(Read("zensical.toml"), "misc/encounters.md"));
+  BOOST_CHECK(Contains(Read("docs/misc/README.md"), "[Encounters](encounters.md)"));
+  const std::string page{Read("docs/misc/encounters.md")};
+  BOOST_CHECK(StartsWith(page, "# Encounters\n"));
+
+  // The monsters in the text files of the chapters, in the order of the chapters
+  std::string expected;
+  int n_monsters{0};
+  for (int i = 1; i != 450; ++i)
+  {
+    const std::string filename{"Files/" + std::to_string(i) + ".txt"};
+    if (!std::filesystem::exists(filename)) { continue; }
+    const std::string text{Read(filename)};
+    const std::regex monster("\n *[Mm]onster (\\S+) ([0-9]+) ([0-9]+) ([0-9]+)");
+    for (auto m = std::sregex_iterator(std::begin(text), std::end(text), monster);
+      m != std::sregex_iterator(); ++m)
+    {
+      std::string name{(*m)[1]};
+      std::replace(std::begin(name), std::end(name), '_', ' ');
+      name[0] = static_cast<char>(std::toupper(name[0]));
+      expected += std::to_string(i) + "," + name + "," + (*m)[2].str() + "," + (*m)[3].str()
+        + "," + (*m)[4].str() + "\n";
+      ++n_monsters;
+    }
+  }
+  BOOST_CHECK(n_monsters > 50);
+
+  // If this fails, the monsters have changed: run ./scripts/create_encounters_page.py
+  std::string shown;
+  const std::regex row(
+    "\n\\| \\[([0-9]+)\\]\\([^)]*\\) \\| ([^|]+) \\| ([0-9]+) \\| ([0-9]+) \\| ([0-9]+) \\|"
+  );
+  for (auto m = std::sregex_iterator(std::begin(page), std::end(page), row);
+    m != std::sregex_iterator(); ++m)
+  {
+    shown += (*m)[1].str() + "," + (*m)[2].str() + "," + (*m)[3].str() + "," + (*m)[4].str()
+      + "," + (*m)[5].str() + "\n";
+  }
+  BOOST_CHECK_EQUAL(shown, expected);
 }
 
 /// Tests R13.11: All files in `docs/misc`, except `README.md`, have a snake_case filename
