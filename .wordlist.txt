@@ -216,3 +216,4 @@ OCLint
 macOS
 Fatnose
 Sourbelly
+Zambar
