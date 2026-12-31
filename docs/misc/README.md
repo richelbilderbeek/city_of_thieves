@@ -4,6 +4,7 @@
 - [Contributing](../CONTRIBUTING.md)
 - [Contributor Covenant Code of Conduct](../CODE_OF_CONDUCT.md)
 - [Devlogs](../devlogs/README.md)
+- [Encounters](encounters.md)
 - [External links](../external_links.md)
 - [Graph of all chapters](graph.md)
 - [Items](items.md)

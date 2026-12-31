@@ -38,6 +38,7 @@ nav = [
       "devlogs/zombies.md",
     ]},
     "external_links.md",
+    "misc/encounters.md",
     "misc/graph.md",
     "misc/items.md",
     "misc/map.md",

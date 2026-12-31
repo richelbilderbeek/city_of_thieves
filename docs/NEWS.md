@@ -17,6 +17,7 @@
   the website shows [a solution](misc/solution.md)
   and [a graph of all chapters](misc/graph.md)
 - Each chapter that the website mentions links to the text file of that chapter
+- The website shows [all encounters](misc/encounters.md)
 - Remove files that were not used
 - Add [a Docker image](download.md#docker-image) with the latest console version
 - OCLint checks the code: the build fails if it finds a problem
