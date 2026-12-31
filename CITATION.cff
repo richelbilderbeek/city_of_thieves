@@ -13,8 +13,8 @@ keywords:
   - game
   - gamebook
   - text adventure
-version: "1.11"
-date-released: 2026-12-29
+version: "1.12"
+date-released: "2026-12-31"
 doi: 10.5281/zenodo.25760370
 license: GPL-3.0
 repository-code: "https://github.com/richelbilderbeek/city_of_thieves"

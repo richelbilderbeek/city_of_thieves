@@ -1,5 +1,5 @@
 City Of Thieves 
-version 1.11
+version 1.12
 
 (C) 2015-2026 Richel Bilderbeek.
 
