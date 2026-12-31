@@ -18,6 +18,7 @@
   and [a graph of all chapters](misc/graph.md)
 - Each chapter that the website mentions links to the text file of that chapter
 - The website shows [all encounters](misc/encounters.md)
+- Fix 15 typos in the story
 - Remove files that were not used
 - Add [a Docker image](download.md#docker-image) with the latest console version
 - OCLint checks the code: the build fails if it finds a problem

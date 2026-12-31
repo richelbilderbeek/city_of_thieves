@@ -2,4 +2,4 @@ You pay for the smoking mixture and leave the shop. Outside you pack your pipe w
 normal
 change condition -2
 option Go back to the herbalist to complain @ goto 101
-option Do not compain and walk north @ goto 93
+option Do not complain and walk north @ goto 93

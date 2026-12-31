@@ -1068,7 +1068,7 @@ digraph CityOfThieves {
 365->35 [ label="Attack him with your sword"];
 365->339 [ label="Apologize and tell him that you are a lost traveller"];
 366[label="366 The mixture is awful" shape=ellipse color=black];
-366->93 [ label="Do not compain and walk north"];
+366->93 [ label="Do not complain and walk north"];
 366->101 [ label="Go back to the herbalist to complain"];
 367[label="367 Lose most gold to get out" shape=ellipse color=black];
 367->299 [ label="No"];

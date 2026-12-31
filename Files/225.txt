@@ -1,4 +1,4 @@
-Each vagabond boasts that he can kill you singlehanded. They decide to fight you one at a time. @
+Each vagabond boasts that he can kill you single-handed. They decide to fight you one at a time. @
 normal
 monster first_vagabond 7 6 2
 monster second_vagabond 6 7 2
