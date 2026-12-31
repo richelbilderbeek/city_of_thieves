@@ -33,11 +33,13 @@ docker pull richelbilderbeek314/city_of_thieves
 
 | Tag | Description |
 | --- | --- |
-| `latest` | The newest version, updated at each change of the code |
+| `latest` | The newest version, for all computers below |
+| `amd64` | For most computers |
+| `arm64` | For a 64-bit Raspberry Pi and newer Apple computers |
 
-The image is for computers with an x86-64 processor, is based on Ubuntu 24.04
-and only contains the console version.
-It is built and tested by
+The images are updated at each change of the code.
+They are based on Ubuntu 24.04 and only contain the console version.
+They are built and tested by
 [GitHub Actions](https://github.com/richelbilderbeek/city_of_thieves/actions/workflows/create_docker_image.yaml),
 from [this Dockerfile](https://github.com/richelbilderbeek/city_of_thieves/blob/main/Dockerfile).
 

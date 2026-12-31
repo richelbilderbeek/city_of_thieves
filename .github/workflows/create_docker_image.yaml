@@ -1,5 +1,7 @@
 # Build the Docker image of the console version, play the game in it
 # and upload it to Docker Hub.
+# This is done for both common types of processors: amd64 (most computers)
+# and arm64 (such as a Raspberry Pi and newer Apple computers).
 # The page at Docker Hub shows .github/docker_hub_overview.md
 #
 # The upload needs these secrets of the repository:
@@ -18,7 +20,14 @@ permissions:
 
 jobs:
   create_docker_image:
-    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        include:
+          - processor: amd64
+            runner: ubuntu-24.04
+          - processor: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
     env:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -38,7 +47,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: city_of_thieves_docker_image
+          name: city_of_thieves_docker_image_${{ matrix.processor }}
           path: city_of_thieves_docker_image.tar.gz
 
       - name: Upload the image to Docker Hub, warn if one cannot log in
@@ -48,7 +57,30 @@ jobs:
             echo "::warning::Cannot log in to Docker Hub: update the secrets DOCKERHUB_USERNAME and DOCKERHUB_TOKEN"
             exit 0
           fi
-          docker tag city_of_thieves "${DOCKERHUB_USERNAME}/city_of_thieves:latest"
-          docker push "${DOCKERHUB_USERNAME}/city_of_thieves:latest"
+          docker tag city_of_thieves "${DOCKERHUB_USERNAME}/city_of_thieves:${{ matrix.processor }}"
+          docker push "${DOCKERHUB_USERNAME}/city_of_thieves:${{ matrix.processor }}"
           docker logout
+
+  # Let 'latest' be the image that fits the processor of the user
+  combine_docker_images:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: create_docker_image
+    runs-on: ubuntu-24.04
+    env:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Combine the images, warn if one cannot log in
+        run: |
+          if ! docker login --username "${DOCKERHUB_USERNAME}" --password-stdin <<< "${DOCKERHUB_TOKEN}"; then
+            echo "::warning::Cannot log in to Docker Hub: update the secrets DOCKERHUB_USERNAME and DOCKERHUB_TOKEN"
+            exit 0
+          fi
+          image="${DOCKERHUB_USERNAME}/city_of_thieves"
+          docker buildx imagetools create --tag "${image}:latest" "${image}:amd64" "${image}:arm64"
+          docker buildx imagetools inspect "${image}:latest"
+          docker logout
+          ./scripts/test_docker_image.sh "${image}:latest"
           python3 scripts/update_docker_hub_page.py || echo "::warning::Cannot update the page at Docker Hub, see the log"
