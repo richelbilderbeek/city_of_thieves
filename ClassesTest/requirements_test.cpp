@@ -678,8 +678,8 @@ BOOST_AUTO_TEST_CASE(website_shows_the_versions_of_the_downloads)
   BOOST_CHECK_EQUAL(versions.size() + 2, rows.size());
 }
 
-/// Tests R3.16: The game provides a Singularity container hosted on the GitHub Container Registry that
-/// contains the console version of the game
+/// Tests R3.16: The game provides a Singularity container for its console version, so that it can be
+/// played on HPC clusters. It is hosted on the GitHub Container Registry
 BOOST_AUTO_TEST_CASE(singularity_container_is_at_the_github_container_registry)
 {
   const std::string recipe{Read("Singularity")};
@@ -698,6 +698,34 @@ BOOST_AUTO_TEST_CASE(singularity_container_is_at_the_github_container_registry)
   // The website shows how to download it
   BOOST_CHECK(Contains(Read("docs/download.md"),
     "singularity pull oras://ghcr.io/richelbilderbeek/city_of_thieves:latest"
+  ));
+  BOOST_CHECK(Contains(Read("docs/download.md"), "HPC clusters"));
+}
+
+/// Tests R3.18: The game provides a Docker container for its console version, so that it can be played
+/// everywhere
+BOOST_AUTO_TEST_CASE(docker_container_is_at_docker_hub)
+{
+  const std::string recipe{Read("Dockerfile")};
+  BOOST_CHECK(Contains(recipe, "RUN make console"));
+  BOOST_CHECK(Contains(recipe, "\"/usr/local/bin/CityOfThievesConsole\"]"));
+
+  // The CI script builds the container, plays the game in it and uploads it
+  const std::string script{Read(".github/workflows/create_docker_image.yaml")};
+  const auto build = script.find("./scripts/build_docker_image.sh");
+  const auto play = script.find("./scripts/test_docker_image.sh city_of_thieves");
+  const auto upload = script.find("docker push ");
+  BOOST_REQUIRE(upload != std::string::npos);
+  BOOST_CHECK(build < play);
+  BOOST_CHECK(play < upload);
+
+  // It works on both common types of processors
+  BOOST_CHECK(Contains(script, "runner: ubuntu-24.04\n"));
+  BOOST_CHECK(Contains(script, "runner: ubuntu-24.04-arm\n"));
+
+  // The website shows how to play it
+  BOOST_CHECK(Contains(Read("docs/download.md"),
+    "docker run --rm --interactive --tty richelbilderbeek314/city_of_thieves"
   ));
 }
 
