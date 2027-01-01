@@ -69,6 +69,7 @@ Where the game can be played.
 | R3.16 | The game provides a Singularity container for its console version, so that it can be played on HPC clusters. It is hosted on the GitHub Container Registry | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L734) |
 | R3.17 | When the text of the story is displayed, this is slowed down to reading speed, with the goal to increase immersion. The exception is the online console version | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L785) |
 | R3.18 | The game provides a [Docker container](https://hub.docker.com/r/richelbilderbeek314/city_of_thieves) for its console version, so that it can be played everywhere | Done | [1](https://github.com/richelbilderbeek/city_of_thieves/blob/main/ClassesTest/requirements_test.cpp#L758) |
+| R3.19 | Upon a new release, the devlog post is posted to LinkedIn | To do | [1](https://github.com/richelbilderbeek/city_of_thieves/issues/47) |
 
 ## 4. Main menu
 
